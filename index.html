@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick Board</title>
+<style>
+:root{--bg:#edf1f1;--card:#f8faf9;--ink:#2b3a42;--mut:#74868c;--ac:#5f8f8b;--win:#5f9a7a;--loss:#b87f8e;--line:#dbe3e3}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2527;--card:#263033;--ink:#e3ebeb;--mut:#92a5aa;--ac:#7fb0ab;--win:#7fb596;--loss:#cf98a6;--line:#34414a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:16px;max-width:620px;margin:auto}
+h1{font-size:1.35rem;margin:4px 0 12px}h2{font-size:1.05rem;margin:20px 0 8px}
+nav{display:flex;gap:6px;margin-bottom:14px}nav button{flex:1;padding:10px;border:1px solid var(--line);background:none;color:var(--mut);border-radius:10px;font:inherit}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.c b{display:block}.m{color:var(--mut);font-size:.88rem}.r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.p{font-weight:600;color:var(--ac)}.won{color:var(--win)}.scratched{color:var(--mut)}.pb{margin-top:8px;padding:6px 12px;border:1px solid var(--ac);background:none;color:var(--ac);border-radius:10px;font:inherit}.pb.on{background:var(--ac);color:#fff}.lost{color:var(--loss)}label{display:flex;gap:10px;align-items:flex-start}
+input{margin-top:5px;accent-color:var(--ac)}:focus-visible{outline:2px solid var(--ac)}.note{font-size:.82rem;color:var(--mut)}
+</style></head><body>
+<h1>Pick Board</h1>
+<nav><button class="on" data-t="week">This week</button><button data-t="slip">My slip</button><button data-t="hist">History</button><button data-t="placed">Placed</button></nav>
+<main id="v"></main>
+<p class="note">Probabilities come from the consensus of many sportsbooks with the vig removed. They are estimates, not guarantees. Bet only what you can afford to lose. Help: 1-800-GAMBLER.</p>
+<script>
+const $=s=>document.querySelector(s),pc=x=>(x*100).toFixed(0)+"%",od=a=>a>0?"+"+a:a;
+const dec=a=>a>0?1+a/100:1+100/-a,esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let P={},H=[],HA=[],LN={},tab="week",sel=new Set();
+const ex=p=>{const a=[];if(p.replaces)a.push("Replaces "+esc(p.replaces));if(p.wx)a.push(esc(p.wx));if(p.gwx)a.push(esc(p.gwx.text));if(p.rest_note)a.push(esc(p.rest_note));if(p.inj)a.push("Injury watch: "+esc(p.inj));
+if(p.now_price!=null&&(p.now_price!==p.open_price||p.now_point!==p.open_point))a.push(`Opened ${p.open_point!=null?p.open_point+" ":""}${od(p.open_price)}, now ${p.now_point!=null?p.now_point+" ":""}${od(p.now_price)} (${esc(p.move||"")})`);
+return a.length?"<br>"+a.join(" &middot; "):""};
+const SC=()=>(P.scratched||[]).map(x=>`<div class="c m">Scratched: ${esc(x.pick)} (${esc(x.reason)})</div>`).join("")+(P.parlay_scratched?`<div class="c m">Parlay scratched: ${esc(P.parlay_scratched)}</div>`:"");
+const name=p=>`${esc(p.pick)}${p.point!=null&&p.market!=="outrights"?" "+(p.market==="spreads"&&p.point>0?"+":"")+p.point:""}${p.market==="h2h"?" to win":p.market==="outrights"?" to win outright":""}`;
+const card=(p,box)=>`<div class="c"><label>${box?`<input type="checkbox" data-id="${esc(p.id)}" ${sel.has(p.id)?"checked":""}>`:""}<span style="flex:1"><span class="r"><b>${name(p)}</b><span class="p">${pc(p.fair_p)}</span></span>
+<span class="m">${esc(p.event)} &middot; ${esc(p.book)} ${od(p.price)} &middot; edge +${(p.edge*100).toFixed(1)} pts${ex(p)}</span></span></label>${box?"":pbtn([p.id])}</div>`;
+const PL={get(){try{return JSON.parse(localStorage.getItem("placed")||"[]")}catch(e){return[]}},set(a){try{localStorage.setItem("placed",JSON.stringify(a))}catch(e){}}};
+const pbtn=l=>{const k=l.join("~"),on=PL.get().some(b=>b.k===k);return`<button class="pb${on?" on":""}" data-pl="${esc(k)}">${on?"Placed - tap to undo":l.length>1?"I bet this parlay":"I bet this"}</button>`};
+function placed(){const A=PL.get();if(!A.length)return`<div class="c">Tap "I bet this" on a pick and it shows up here with the result.</div>`;
+const by=Object.fromEntries(HA.map(p=>[p.id,p]));let w=0,l=0,u=0;
+const rows=[...A].reverse().map(b=>{const L=b.legs.map(i=>by[i]).filter(Boolean),st=L.map(x=>x.status);
+const s=!L.length?"unknown":st.includes("lost")?"lost":st.includes("pending")?"pending":st.includes("scratched")?"scratched":st.every(x=>x==="push")?"push":"won";
+const d=L.filter(x=>x.status!=="push").reduce((a,x)=>a*dec(x.price),1);
+if(s==="won"){w++;u+=d-1}if(s==="lost"){l++;u-=1}
+const t=L.length>1?`Parlay, ${L.length} legs (pays about $${d.toFixed(2)} per $1)`:L[0]?name(L[0]):"Pick no longer in history";
+return`<div class="c"><div class="r"><b>${t}</b><span class="${s}">${s}</span></div>${L.length>1?L.map(x=>`<div class="m">${name(x)} &middot; ${esc(x.event)} <span class="${x.status}">${x.status}</span></div>`).join(""):L[0]?`<div class="m">${esc(L[0].event)} &middot; ${esc(L[0].book)} ${od(L[0].price)}</div>`:""}${s==="scratched"?`<div class="m">A leg was scratched before the game. Check your book for the result.</div>`:""}<button class="pb" data-rm="${esc(b.k)}">Remove</button></div>`}).join("");
+return`<div class="c"><b>${w}-${l} on bets you placed</b><span class="m">${u>=0?"+":""}${u.toFixed(2)} units at 1 unit per bet, using the prices when the pick was made. Your real price may differ. Saved on this device.</span></div>`+rows}
+function week(){const s=P.singles||[],sc=SC();if(!s.length)return sc+`<div class="c">No picks yet. Picks refresh every Tuesday, and weeks with no good bets stay empty.</div>`;
+const pl=P.parlay;return sc+`<h2>Singles</h2>${s.map(p=>card(p)).join("")}<h2>Parlay</h2>`+(pl?`<div class="c">${pl.legs.map(l=>`<div class="r"><span>${name(l)}</span><span class="m">${od(l.price)}</span></div>`).join("")}
+<hr style="border:0;border-top:1px solid var(--line)"><div class="r"><b>Chance all hit</b><span class="p">${pc(pl.hit_prob)}</span></div><div class="m">$1 pays about $${pl.payout_per_1}. ${pl.note}</div>${pbtn(pl.legs.map(l=>l.id))}</div>`:`<div class="c">Not enough strong legs this week.</div>`)+`<p class="note">Updated ${new Date(P.generated).toLocaleDateString()}</p>`}
+function slip(){const b=P.board||[];const L=b.filter(x=>sel.has(x.id));let h=`<h2>Pick up to 5 legs</h2>`;
+if(L.length){const p=L.reduce((a,x)=>a*x.fair_p,1),d=L.reduce((a,x)=>a*dec(x.price),1),ev=p*d-1;
+h+=`<div class="c"><div class="r"><b>Chance all ${L.length} hit</b><span class="p">${pc(p)}</span></div><div class="m">$1 pays about $${d.toFixed(2)}. Expected value per $1: ${ev>=0?"+":""}${ev.toFixed(2)}. ${ev>=0?"The price beats the model.":"Books are charging more than the true odds here."} ${L.length>1?"Same-game legs are correlated, so treat this as rough.":""}</div>${pbtn(L.map(x=>x.id))}</div>`}
+return h+(b.length?b.map(x=>card(x,1)).join(""):`<div class="c">The board fills after the first Tuesday run.</div>`)}
+function hist(){const d=H.filter(p=>["won","lost","push"].includes(p.status)),w=d.filter(p=>p.status==="won").length,n=d.filter(p=>p.status!=="push").length;
+const exp=d.filter(p=>p.status!=="push").reduce((a,p)=>a+p.fair_p,0);
+let h=n?`<div class="c"><b>${w} of ${n} hit (${pc(w/n)})</b><span class="m">The model expected about ${pc(exp/n)}. If these drift apart over many bets, the model needs adjusting.</span></div>`:"";
+const R=LN.report||[],lc=R.length?`<h2>What the model is learning</h2><div class="c">${R.map(r=>`<div class="r"><span>${esc(r.label)}</span><span class="m">hit ${pc(r.hit)} vs expected ${pc(r.exp)} (${r.n})</span></div>`).join("")}<div class="m" style="margin-top:6px">Weather weight ${LN.weather_weight} and rest/travel weight ${LN.rest_weight}. Both start at 0.4 and move as they prove right or wrong. ${LN.clv&&LN.clv.n?`The line moved toward your pick ${pc(LN.clv.toward/LN.clv.n)} of the time (${LN.clv.n} picks); beating the closing line is the best sign of real skill.`:""}${(LN.blocked||[]).length?" Paused for missing too often: "+LN.blocked.map(esc).join(", ")+".":""}</div></div>`:"";
+return h+lc+(H.length?[...H].reverse().map(p=>`<div class="c"><div class="r"><b>${name(p)}</b><span class="${p.status}">${p.status}</span></div><div class="m">${esc(p.event)} &middot; ${od(p.price)} &middot; ${pc(p.fair_p)}</div>${p.scratch_reason?`<div class="m">${esc(p.scratch_reason)}</div>`:""}${p.review?`<div class="m">${esc(p.review)}</div>`:""}${p.market==="outrights"&&p.status==="pending"?`<div class="m">Golf results are not graded automatically yet.</div>`:""}</div>`).join(""):`<div class="c">Past picks and results appear here automatically.</div>`)}
+function draw(){$("#v").innerHTML={week,slip,hist,placed}[tab]();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab))}
+document.querySelector("nav").onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;draw()}};
+$("#v").onclick=e=>{const b=e.target.closest("[data-pl]"),r=e.target.closest("[data-rm]");if(!b&&!r)return;let A=PL.get();
+if(b){const k=b.dataset.pl;A=A.some(x=>x.k===k)?A.filter(x=>x.k!==k):[...A,{k,legs:k.split("~"),at:Date.now()}]}else A=A.filter(x=>x.k!==r.dataset.rm);
+PL.set(A);const y=scrollY;draw();scrollTo(0,y)};
+$("#v").onchange=e=>{const i=e.target.dataset.id;if(!i)return;if(e.target.checked){if(sel.size>=5){e.target.checked=false;return}sel.add(i)}else sel.delete(i);const y=scrollY;draw();scrollTo(0,y)};
+Promise.all([fetch("picks.json").then(r=>r.json()),fetch("history.json").then(r=>r.json()),fetch("learn.json").then(r=>r.json()).catch(()=>({}))]).then(([a,b,c])=>{P=a;HA=b;H=b.filter(p=>p.picked!==false);LN=c;draw()}).catch(()=>{$("#v").innerHTML='<div class="c">Could not load picks yet.</div>'});
+</script></body></html>
