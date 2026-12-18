@@ -16,8 +16,9 @@ def get(path, **q):
 
 def imp(a): return 100 / (a + 100) if a > 0 else -a / (-a + 100)
 def dec(a): return 1 + a / 100 if a > 0 else 1 + 100 / -a
+HERE = os.path.dirname(os.path.abspath(__file__))
 def load(f, d):
-    try: return json.load(open(f))
+    try: return json.load(open(os.path.join(HERE, f)))
     except Exception: return d
 
 def candidates(L):
@@ -75,11 +76,15 @@ def candidates(L):
                     inj=inj, inj_block=blk, rest_pts=round(rp, 2), rest_note=rnote if rp else None, gwx=gw and dict(text=gw["text"], sig=gw["sig"])))
     return out
 
+REC = ("americanfootball_nfl", "americanfootball_ncaaf")
+def rec_ok(x): return x["sport"] in REC or x["sport"].startswith("golf_")  # basketball/baseball: own tabs only, never recommended
+def fam(x): return "nfl" if x["sport"] == "americanfootball_nfl" else "cfb" if x["sport"] == "americanfootball_ncaaf" else "golf" if x["sport"].startswith("golf_") else "cbb"
+
 def choose(c, L):
     c = [x for x in c if f"{x['sport']}|{x['market']}" not in L["blocked"] and not x.get("inj_block")]
-    team = sorted([x for x in c if x["market"] != "outrights" and x["edge"] > 0.015 and x["fair_p"] >= 0.45], key=lambda x: -x["edge"])
-    golf = sorted([x for x in c if x["market"] == "outrights" and x["edge"] > 0.005 and x["fair_p"] >= 0.03], key=lambda x: -x["edge"] / x["fair_p"])
-    singles = (team[:4] + golf[:1]) if golf else team[:5]
+    r = [x for x in c if rec_ok(x)]
+    team = sorted([x for x in r if x["market"] != "outrights" and x["edge"] > 0.015 and x["fair_p"] >= 0.45], key=lambda x: -x["edge"])
+    golf = sorted([x for x in r if x["market"] == "outrights" and x["edge"] > 0.005 and x["fair_p"] >= 0.03], key=lambda x: -x["edge"] / x["fair_p"])
     legs, seen = [], set()
     for x in sorted([t for t in team if t["fair_p"] >= 0.55], key=lambda x: -x["fair_p"] * (1 + x["edge"])):
         if x["event_id"] in seen: continue
@@ -87,10 +92,17 @@ def choose(c, L):
         if len(legs) == 5: break
     parlay = None
     if len(legs) >= 2:
-        p = 1; d = 1
+        p = d = 1
         for l in legs: p *= l["fair_p"]; d *= dec(l["price"])
-        parlay = dict(legs=legs, hit_prob=round(p, 4), payout_per_1=round(d, 2), note="Assumes legs are independent.")
-    return singles, parlay, sorted(c, key=lambda x: -x["edge"])[:60]
+        if p * d - 1 > 0.05:  # only if the combined price actually beats the combined odds
+            parlay = dict(legs=legs, hit_prob=round(p, 4), payout_per_1=round(d, 2), note="Assumes legs are independent.")
+    used = {l["id"] for l in legs} if parlay else set()
+    pool = [x for x in team if x["id"] not in used]
+    n = 5 - (1 if parlay else 0)  # the parlay counts as one of the five bets
+    singles = (pool[:n - 1] + golf[:1]) if golf and n > 1 else pool[:n]
+    board = []
+    for f in ("nfl", "cfb", "golf", "cbb"): board += sorted([x for x in c if fam(x) == f], key=lambda x: -x["edge"])[:25]
+    return singles, parlay, board
 
 def grade(h):
     pend = [p for p in h if p["status"] == "pending" and p["market"] != "outrights"]
@@ -219,7 +231,7 @@ def refresh(cur, hist):
             if c["id"] in taken or c.get("inj_block") or dt.datetime.fromisoformat(c["start"].replace("Z", "+00:00")) <= NOW: continue
             if (c["market"] == "outrights") != (p["market"] == "outrights"): continue
             if c["market"] != "outrights" and (c["fair_p"] < .45 or c["edge"] < .015 or c["event_id"] in {x["event_id"] for x in cur["singles"]}): continue
-            if scratch_reason(c): continue
+            if not rec_ok(c) or scratch_reason(c): continue
             c = dict(c, replaces=f"{p['pick']} {p['point'] or ''}".strip()); cur["singles"].append(c); taken.add(c["id"])
             if c["id"] in byid: byid[c["id"]].update(picked=True, replaces=c["replaces"])
             break
@@ -235,9 +247,9 @@ def notify(msg):  # optional free phone push via ntfy.sh (no account)
 
 if __name__ == "__main__":
     dflt = dict(weather_weight=.4, rest_weight=.4, bias=0, blocked=[], report=[], clv=dict(n=0, toward=0))
-    hist = grade(load("docs/history.json", []))
-    L = learn_update(hist, {**dflt, **load("docs/learn.json", {})})
-    cur = load("docs/picks.json", {})
+    hist = grade(load("history.json", []))
+    L = learn_update(hist, {**dflt, **load("learn.json", {})})
+    cur = load("picks.json", {})
     if (NOW.weekday() == 1 and cur.get("generated", "")[:10] != NOW.strftime("%Y-%m-%d")) or not cur:  # Tuesday: new slate = opening lines
         singles, parlay, board = choose(candidates(L), L)
         cur = dict(generated=NOW.isoformat(), singles=singles, parlay=parlay, board=board, scratched=[])
@@ -249,4 +261,4 @@ if __name__ == "__main__":
         n = len(cur.get("scratched", [])); cur = refresh(cur, hist)
         if len(cur["scratched"]) > n: notify("Scratched: " + "; ".join(f"{x['pick']} ({x['reason']})" for x in cur["scratched"][n:]))
     cur["credits_left"] = CREDITS.get("left")
-    for f, o in (("picks", cur), ("history", hist), ("learn", L)): json.dump(o, open(f"docs/{f}.json", "w"), indent=1)
+    for f, o in (("picks", cur), ("history", hist), ("learn", L)): json.dump(o, open(os.path.join(HERE, f"{f}.json"), "w"), indent=1)
