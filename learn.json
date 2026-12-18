@@ -1,0 +1,13 @@
+{
+ "weather_weight": 0.4,
+ "rest_weight": 0.4,
+ "bias": 0,
+ "blocked": [],
+ "report": [],
+ "clv": {
+  "n": 0,
+  "toward": 0
+ },
+ "weather_n": 0,
+ "rest_n": 0
+}
