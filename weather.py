@@ -185,3 +185,21 @@ def finals(sport):
             except Exception: continue
         _fin[sport] = out
     return _fin[sport]
+
+_div = {}
+def _teams(group):
+    if group not in _div:
+        a = dt.date.today() - dt.timedelta(days=1); b = a + dt.timedelta(days=12); out = set()
+        try:
+            j = requests.get("https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
+                params={"dates": f"{a:%Y%m%d}-{b:%Y%m%d}", "groups": group, "limit": 400}, timeout=30).json()
+            for e in j.get("events", []):
+                for t in e["competitions"][0]["competitors"]: out.add(norm(t["team"]["displayName"]))
+        except Exception: pass
+        _div[group] = out
+    return _div[group]
+
+def is_fbs(ev):
+    """False only when a team is listed as FCS (ESPN group 81) and not as FBS (group 80). If ESPN can't be reached, nothing is dropped."""
+    fcs, fbs = _teams(81), _teams(80)
+    return not any(norm(t) in fcs and norm(t) not in fbs for t in (ev.get("home_team"), ev.get("away_team")) if t)
