@@ -485,7 +485,7 @@ def main():
         fresh = daily.get("generated") and (NOW - parse(daily["generated"])).total_seconds() < 3 * 3600
         fams = enabled - {"golf"}  # golf is outrights only, so it lives on the weekly slip
         if fams and can_pull(S) and not fresh:
-            c, pulled, skipped = candidates(L, S, fams, 24, capped=True)
+            c, pulled, skipped = candidates(L, S, fams, 30, capped=bool(sch))  # a manual run (no schedule) ignores the daily cap
             if not pulled and daily.get("bets") and daily.get("date") == TODAY:  # nothing pulled: keep the slip we already have
                 daily["note"] = "Today's credit allowance is used up, so this is the earlier slip. Picks for games that have started are marked."
             else:
