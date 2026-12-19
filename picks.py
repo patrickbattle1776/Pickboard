@@ -1,5 +1,5 @@
 import os, json, datetime as dt, requests
-from weather import forecast, sched, adv, golf_forecast, seed_prior, form, finals, norm, SCHED
+from weather import forecast, sched, adv, golf_forecast, seed_prior, form, finals, norm, SCHED, is_fbs
 import injuries
 
 K = os.environ.get("ODDS_API_KEY", ""); API = "https://api.the-odds-api.com/v4"
@@ -101,6 +101,7 @@ def inj_risk(ev, key, sport):
 
 def ev_cands(ev, s, f, L):
     sk = s["key"]; golf = f == "golf"; res = []
+    if f == "cfb" and not is_fbs(ev): return res  # FBS only: skip FCS and smaller schools
     wx = forecast(sk, ev) if f in ("nfl", "cfb") else None
     gw = golf_forecast(s["title"], ev["commence_time"]) if golf else None
     if golf and (not gw or gw["sig"][0] >= 3 or gw["sig"][1] == 2): return res  # no forecast or rough weather: skip golf
