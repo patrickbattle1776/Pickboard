@@ -195,7 +195,8 @@ def candidates(L, S, fams, hours, capped=False):
         except Exception as e: print("skip", s["key"], e); continue
         pulled.add(f)
         for ev in events:
-            if NOW < parse(ev["commence_time"]) < end:
+            lo = NOW - dt.timedelta(days=3) if golf else NOW  # golf can still be bet during the first days of a tournament
+            if lo < parse(ev["commence_time"]) < end:
                 try: out += ev_cands(ev, s, f, L)
                 except Exception as e: print("candidate error", ev.get("id"), e)
     return out, pulled, skipped
@@ -463,7 +464,10 @@ def main():
 
     if morning:
         wk = enabled & {"nfl", "cfb", "golf"}
-        if wk and can_pull(S) and ((NOW.weekday() == 1 and cur.get("generated", "")[:10] != TODAY) or not cur.get("generated")):
+        changed = cur.get("fams") != sorted(wk)  # e.g. you just switched golf on
+        tue = NOW.weekday() == 1 and cur.get("generated", "")[:10] != TODAY
+        if wk and can_pull(S) and cur.get("checked") != TODAY and (tue or changed):
+            cur["fams"] = sorted(wk); cur["checked"] = TODAY
             c, pulled, _ = candidates(L, S, wk, 192)
             if c:
                 save_boards(c, pulled)
