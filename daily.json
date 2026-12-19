@@ -1,38 +1,38 @@
 {
- "generated": "2026-12-19T07:35:01.122658+00:00",
+ "generated": "2026-12-19T23:12:05.721890+00:00",
  "date": "2026-12-19",
  "bets": [
   {
    "kind": "single",
    "legs": [
     {
-     "id": "D|202612190735|ad9e7de64b9213e3108c88985fab0bfa|h2h|Dayton Flyers|None",
-     "event_id": "ad9e7de64b9213e3108c88985fab0bfa",
-     "sport": "basketball_ncaab",
-     "fam": "cbb",
-     "sport_name": "NCAAB",
-     "event": "Dayton Flyers @ Liberty Flames",
-     "start": "2026-12-19T23:00:00Z",
+     "id": "D|202612192312|8656fcbe77822d6ef8d0f33ed0424fda|h2h|Tampa Bay Lightning|None",
+     "event_id": "8656fcbe77822d6ef8d0f33ed0424fda",
+     "sport": "icehockey_nhl",
+     "fam": "nhl",
+     "sport_name": "NHL",
+     "event": "Tampa Bay Lightning @ Detroit Red Wings",
+     "start": "2026-12-20T22:10:00Z",
      "market": "h2h",
-     "pick": "Dayton Flyers",
+     "pick": "Tampa Bay Lightning",
      "point": null,
      "book": "FanDuel",
-     "price": -106,
+     "price": -120,
      "lines": {
-      "FanDuel": -106,
-      "DraftKings": -122
+      "DraftKings": -135,
+      "FanDuel": -120
      },
-     "fair_p": 0.5092,
-     "edge": -0.0054,
-     "books": 6,
+     "fair_p": 0.5436,
+     "edge": -0.0019,
+     "books": 5,
      "wx": null,
      "wx_shift": 0,
      "status": "pending",
-     "home": "Liberty Flames",
-     "away": "Dayton Flyers",
-     "open_price": -106,
+     "home": "Detroit Red Wings",
+     "away": "Tampa Bay Lightning",
+     "open_price": -120,
      "open_point": null,
-     "now_price": -106,
+     "now_price": -120,
      "now_point": null,
      "inj": null,
      "inj_block": false,
@@ -40,48 +40,48 @@
      "rest_note": null,
      "gwx": null,
      "why": [
-      "6 sportsbooks average 51% for this; FanDuel pays as if it's 51%.",
-      "Best price: FanDuel -106, DraftKings -122."
+      "5 sportsbooks average 54% for this; FanDuel pays as if it's 55%.",
+      "Best price: FanDuel -120, DraftKings -135."
      ],
-     "ev": -0.0104
+     "ev": -0.0034
     }
    ],
-   "hit_prob": 0.5092,
-   "payout_per_1": 1.94,
-   "ev": -0.0104,
+   "hit_prob": 0.5436,
+   "payout_per_1": 1.83,
+   "ev": -0.0034,
    "label": "Lean"
   },
   {
    "kind": "single",
    "legs": [
     {
-     "id": "D|202612190735|196a7ef8299d841014dbdbc938adbffa|h2h|Rhode Island Rams|None",
-     "event_id": "196a7ef8299d841014dbdbc938adbffa",
-     "sport": "basketball_ncaab",
-     "fam": "cbb",
-     "sport_name": "NCAAB",
-     "event": "Rhode Island Rams @ Northeastern Huskies",
-     "start": "2026-12-19T18:00:00Z",
+     "id": "D|202612192312|1cb23c83ae4af84cffcdae6b31d06e83|h2h|New York Giants|None",
+     "event_id": "1cb23c83ae4af84cffcdae6b31d06e83",
+     "sport": "americanfootball_nfl",
+     "fam": "nfl",
+     "sport_name": "NFL",
+     "event": "Cleveland Browns @ New York Giants",
+     "start": "2026-12-20T18:00:00Z",
      "market": "h2h",
-     "pick": "Rhode Island Rams",
+     "pick": "New York Giants",
      "point": null,
-     "book": "FanDuel",
-     "price": -166,
+     "book": "DraftKings",
+     "price": -144,
      "lines": {
-      "FanDuel": -166,
-      "DraftKings": -188
+      "DraftKings": -144,
+      "FanDuel": -156
      },
-     "fair_p": 0.6151,
-     "edge": -0.0089,
-     "books": 8,
+     "fair_p": 0.5874,
+     "edge": -0.0027,
+     "books": 9,
      "wx": null,
      "wx_shift": 0,
      "status": "pending",
-     "home": "Northeastern Huskies",
-     "away": "Rhode Island Rams",
-     "open_price": -166,
+     "home": "New York Giants",
+     "away": "Cleveland Browns",
+     "open_price": -144,
      "open_point": null,
-     "now_price": -166,
+     "now_price": -144,
      "now_point": null,
      "inj": null,
      "inj_block": false,
@@ -89,19 +89,19 @@
      "rest_note": null,
      "gwx": null,
      "why": [
-      "8 sportsbooks average 62% for this; FanDuel pays as if it's 62%.",
-      "Best price: FanDuel -166, DraftKings -188."
+      "9 sportsbooks average 59% for this; DraftKings pays as if it's 59%.",
+      "Best price: DraftKings -144, FanDuel -156."
      ],
-     "ev": -0.0144
+     "ev": -0.0047
     }
    ],
-   "hit_prob": 0.6151,
-   "payout_per_1": 1.6,
-   "ev": -0.0144,
+   "hit_prob": 0.5874,
+   "payout_per_1": 1.69,
+   "ev": -0.0047,
    "label": "Lean"
   }
  ],
- "note": "Today's credit allowance is used up, so this is the earlier slip. Picks for games that have started are marked.",
+ "note": "Weak slate: nothing cleared the confidence bar, so both are Leans. Skipping is a fine choice.",
  "bar": 0.58,
  "sports": [
   "cbb",
