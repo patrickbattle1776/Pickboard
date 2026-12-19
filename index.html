@@ -41,6 +41,7 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let P={},D={},H=[],LN={},BD={},BUD={},S={sports:{nfl:1,cfb:1,cbb:1,nba:1,nhl:1,mlb:1,golf:1,tennis:0},paused:false,pause_until:null,reset_day:18,floor:25};
 let tab="daily",sp="nfl",hv="daily",sel=new Set(),msg="";
 const ago=s=>s?new Date(s).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const started=p=>new Date(p.start)<new Date();
 const when=s=>new Date(s).toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"});
 const pt=p=>p.point!=null&&p.market!=="outrights"?" "+(p.market==="spreads"&&p.point>0?"+":"")+p.point:"";
 const name=p=>`${esc(p.pick)}${pt(p)}${p.market==="h2h"?" to win":p.market==="outrights"?" to win outright":""}`;
@@ -62,13 +63,13 @@ if(!(S.paused)&&BUD.per_sport&&n>(left??500))h+=`<div class="banner"><b>Exceedin
 $("#ban").innerHTML=h}
 /* ---------- tabs ---------- */
 const betCard=(b,k)=>{const L=b.legs,key=L.map(l=>l.id);return`<div class="c"><div class="r"><span><span class="tag${b.label==="Lean"?" lean":""}">${esc(b.label)}</span><b>${b.kind==="parlay"?`Parlay, ${L.length} legs`:name(L[0])}</b></span><span class="p">${pc(b.hit_prob)}</span></div>
-${L.map(l=>`<div class="${b.kind==="parlay"?"r":""}">${b.kind==="parlay"?`<span>${name(l)}</span><span class="m">${pc(l.fair_p)}</span>`:""}</div><div class="m">${esc(l.event)} &middot; ${when(l.start)} &middot; ${lines(l)}${ex(l)}</div>${why(l)}`).join(b.kind==="parlay"?"<hr>":"")}
+${L.map(l=>`<div class="${b.kind==="parlay"?"r":""}">${b.kind==="parlay"?`<span>${name(l)}</span><span class="m">${pc(l.fair_p)}</span>`:""}</div><div class="m">${started(l)?'<span class="tag lean">Started</span>':""}${esc(l.event)} &middot; ${when(l.start)} &middot; ${lines(l)}${ex(l)}</div>${why(l)}`).join(b.kind==="parlay"?"<hr>":"")}
 <div class="m" style="margin-top:6px">${b.kind==="parlay"?"Chance all legs hit":"Chance to hit"} ${pc(b.hit_prob)} &middot; $1 pays about $${b.payout_per_1} &middot; value ${b.ev>=0?"+":""}${(b.ev*100).toFixed(1)}%</div>${pbtn(key)}</div>`};
 function daily(){const bets=D.bets||[];let h=`<h2>Today's slip</h2><p class="note">${D.generated?"Built "+ago(D.generated)+". ":""}Two bets, ready around 3 PM Mountain. Pick = cleared the confidence bar. Lean = best available, lower confidence.${D.bar?` Bar today: ${pc(D.bar)} chance to hit.`:""}</p>`;
 if(D.note)h+=`<div class="c">${esc(D.note)}</div>`;
 return h+(bets.length?bets.map(b=>betCard(b)).join(""):D.generated?"":`<div class="c">No daily slip yet. It builds each afternoon from the sports you switched on in Options.</div>`)}
 const card=(p,box)=>`<div class="c"><label class="row">${box?`<input type="checkbox" data-id="${esc(p.id)}" ${sel.has(p.id)?"checked":""}>`:""}<span style="flex:1"><span class="r"><b>${name(p)}</b><span class="p">${pc(p.fair_p)}</span></span>
-<span class="m">${esc(p.event)} &middot; ${when(p.start)} &middot; ${lines(p)} &middot; edge ${edge(p.edge)}${ex(p)}</span>${box?why(p):""}</span></label>${box?"":why(p)+pbtn([p.id])}</div>`;
+<span class="m">${started(p)?'<span class="tag lean">Started</span>':""}${esc(p.event)} &middot; ${when(p.start)} &middot; ${lines(p)} &middot; edge ${edge(p.edge)}${ex(p)}</span>${box?why(p):""}</span></label>${box?"":why(p)+pbtn([p.id])}</div>`;
 const SC=()=>(P.scratched||[]).map(x=>`<div class="c m">Scratched: ${esc(x.pick)} (${esc(x.reason)})</div>`).join("")+(P.parlay_scratched?`<div class="c m">Parlay scratched: ${esc(P.parlay_scratched)}</div>`:"");
 function week(){const s=P.singles||[],pl=P.parlay,sc=SC();if(!s.length&&!pl)return sc+`<div class="c">No weekly picks yet. They refresh every Tuesday morning for NFL, college football and golf, and a week with no good bets stays empty.</div>`;
 return sc+`<h2>Weekly picks (${s.length+(pl?1:0)} of up to 5)</h2><p class="note">NFL, college football and golf only. A parlay counts as one bet.</p>${s.map(p=>card(p)).join("")}<h2>Parlay</h2>`+(pl?`<div class="c">${pl.legs.map(l=>`<div class="r"><span>${name(l)}</span><span class="m">${od(l.price)}</span></div>`).join("")}<hr><div class="r"><b>Chance all hit</b><span class="p">${pc(pl.hit_prob)}</span></div><div class="m">$1 pays about $${pl.payout_per_1}. ${esc(pl.note)}</div>${pbtn(pl.legs.map(l=>l.id))}</div>`:`<div class="c">No parlay this week: nothing combines into a good price.</div>`)+`<p class="note">Updated ${ago(P.generated)}</p>`}

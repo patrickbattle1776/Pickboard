@@ -56,6 +56,17 @@ def get(path, fam=None, **q):
         d = BUD.setdefault("log", {}).setdefault(TODAY, {}); d[fam] = d.get(fam, 0) + CREDITS["last"]
     return r.json()
 
+PRIORITY = ["nfl", "cfb", "nba", "cbb", "nhl", "mlb", "tennis", "golf"]  # who gets credits first on a busy day
+
+def spent_today(): return sum(BUD.get("log", {}).get(TODAY, {}).values())
+
+def allowance(S):
+    """Credits the daily slip may spend today: what's left spread evenly over the days until reset, minus a reserve for the weekly slip."""
+    left = CREDITS.get("remaining", BUD.get("left"))
+    if left is None: return 99
+    reserve = 8 / 7  # about 8 credits a week for the Tuesday slip
+    return max(0.0, (left + spent_today() - S["floor"]) / max(1, days_left(S)) - reserve)
+
 def days_left(S):
     day = max(1, min(28, int(S["reset_day"]))); t = NOW.date()
     nxt = dt.date(t.year, t.month, day)
@@ -160,12 +171,14 @@ def ev_cands(ev, s, f, L):
             gwx=gw and dict(text=gw["text"], sig=gw["sig"]), why=why))
     return res
 
-def candidates(L, S, fams, hours):
-    """Pull odds only for switched-on sports that have games in the window. Checking for games is free."""
-    out, pulled = [], set()
+def candidates(L, S, fams, hours, capped=False):
+    """Pull odds only for switched-on sports that have games in the window. Checking for games is free.
+    capped=True (daily slip) also stops once today's credit allowance is spent, dropping the lowest-priority sports first."""
+    out, pulled, skipped = [], set(), set()
     try: sports = get("/sports")
-    except Exception as e: print("sports list failed", e); return out, pulled
+    except Exception as e: print("sports list failed", e); return out, pulled, skipped
     end = NOW + dt.timedelta(hours=hours)
+    sports = sorted(sports, key=lambda s: PRIORITY.index(fam_of(s["key"])) if fam_of(s["key"]) in PRIORITY else 99)
     for s in sports:
         f = fam_of(s["key"])
         if not f or f not in fams or not s["active"] or not can_pull(S): continue
@@ -174,6 +187,8 @@ def candidates(L, S, fams, hours):
             try: soon = [e for e in get(f"/sports/{s['key']}/events") if NOW < parse(e["commence_time"]) < end]
             except Exception as e: print("events failed", s["key"], e); continue
             if not soon: continue
+        if capped and spent_today() + (1 if f in ("golf", "tennis") else 3) > allowance(S):
+            skipped.add(f); continue  # over today's allowance
         try:
             events = get(f"/sports/{s['key']}/odds", fam=f, regions="us", oddsFormat="american",
                          markets="outrights" if golf else "h2h" if f == "tennis" else "h2h,spreads,totals")
@@ -183,7 +198,7 @@ def candidates(L, S, fams, hours):
             if NOW < parse(ev["commence_time"]) < end:
                 try: out += ev_cands(ev, s, f, L)
                 except Exception as e: print("candidate error", ev.get("id"), e)
-    return out, pulled
+    return out, pulled, skipped
 
 def save_boards(c, pulled):
     b = load("board.json", {})
@@ -449,7 +464,7 @@ def main():
     if morning:
         wk = enabled & {"nfl", "cfb", "golf"}
         if wk and can_pull(S) and ((NOW.weekday() == 1 and cur.get("generated", "")[:10] != TODAY) or not cur.get("generated")):
-            c, pulled = candidates(L, S, wk, 192)
+            c, pulled, _ = candidates(L, S, wk, 192)
             if c:
                 save_boards(c, pulled)
                 singles, parlay, board = choose(c, L)
@@ -466,22 +481,28 @@ def main():
         fresh = daily.get("generated") and (NOW - parse(daily["generated"])).total_seconds() < 3 * 3600
         fams = enabled - {"golf"}  # golf is outrights only, so it lives on the weekly slip
         if fams and can_pull(S) and not fresh:
-            c, pulled = candidates(L, S, fams, 24)
-            if pulled: save_boards(c, pulled)
-            wk_ids = {l["id"] for l in cur.get("singles", []) + (cur.get("parlay") or {}).get("legs", [])}
-            bets, shadow, note, bar = daily_slip(c, L, wk_ids)
-            for h in hist:  # a rebuilt slip replaces any earlier one from today
-                if h.get("slip") == "daily" and h.get("date") == TODAY and h["status"] == "pending": h["picked"] = False; h["superseded"] = True
-            stamp = NOW.strftime("%Y%m%d%H%M"); known = {p["id"] for p in hist}
-            for i, b in enumerate(bets):
-                for l in b["legs"]:
-                    wk_dup = l["id"] in wk_ids
-                    l["id"] = f"D|{stamp}|{l['id']}"
-                    hist.append(dict(l, slip="daily", date=TODAY, picked=True, bet_id=f"{stamp}-{i}", bet_kind=b["kind"], bet_label=b["label"], dup=wk_dup))
-            for x in shadow:
-                hist.append(dict(x, id=f"D|{stamp}|{x['id']}", slip="daily", date=TODAY, picked=False))
-            daily = dict(generated=NOW.isoformat(), date=TODAY, bets=bets, note=note, bar=round(bar, 3), sports=sorted(pulled))
-            if bets: notify("Daily slip:\n" + "\n".join(f"{b['label']}: " + " + ".join(label(l) for l in b["legs"]) for b in bets))
+            c, pulled, skipped = candidates(L, S, fams, 24, capped=True)
+            if not pulled and daily.get("bets") and daily.get("date") == TODAY:  # nothing pulled: keep the slip we already have
+                daily["note"] = "Today's credit allowance is used up, so this is the earlier slip. Picks for games that have started are marked."
+            else:
+                if pulled: save_boards(c, pulled)
+                wk_ids = {l["id"] for l in cur.get("singles", []) + (cur.get("parlay") or {}).get("legs", [])}
+                bets, shadow, note, bar = daily_slip(c, L, wk_ids)
+                for h in hist:  # a rebuilt slip replaces any earlier one from today
+                    if h.get("slip") == "daily" and h.get("date") == TODAY and h["status"] == "pending": h["picked"] = False; h["superseded"] = True
+                stamp = NOW.strftime("%Y%m%d%H%M"); known = {p["id"] for p in hist}
+                for i, b in enumerate(bets):
+                    for l in b["legs"]:
+                        wk_dup = l["id"] in wk_ids
+                        l["id"] = f"D|{stamp}|{l['id']}"
+                        hist.append(dict(l, slip="daily", date=TODAY, picked=True, bet_id=f"{stamp}-{i}", bet_kind=b["kind"], bet_label=b["label"], dup=wk_dup))
+                for x in shadow:
+                    hist.append(dict(x, id=f"D|{stamp}|{x['id']}", slip="daily", date=TODAY, picked=False))
+                if skipped:
+                    cut = ", ".join(LABEL[f] for f in sorted(skipped, key=PRIORITY.index))
+                    note = (note + " " if note else "") + f"Skipped {cut} today to protect your monthly credits."
+                daily = dict(generated=NOW.isoformat(), date=TODAY, bets=bets, note=note, bar=round(bar, 3), sports=sorted(pulled))
+                if bets: notify("Daily slip:\n" + "\n".join(f"{b['label']}: " + " + ".join(label(l) for l in b["legs"]) for b in bets))
         elif paused(S): daily["note"] = "Paused. No new daily picks until you turn it back on in Options."
 
     cur["credits_left"] = CREDITS.get("remaining", BUD.get("left"))
