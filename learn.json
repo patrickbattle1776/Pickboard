@@ -8,6 +8,13 @@
   "n": 0,
   "toward": 0
  },
+ "bar_bump": 0,
  "weather_n": 0,
- "rest_n": 0
+ "rest_n": 0,
+ "tags": {},
+ "calibration": [],
+ "learned": [
+  "Only 0 graded bets so far. It needs about 30 before it changes any weights, so early results are mostly data-gathering."
+ ],
+ "learned_at": "2026-12-19T07:35:01.122658+00:00"
 }

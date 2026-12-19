@@ -1,1 +1,113 @@
-{}
+{
+ "generated": "2026-12-19T07:35:01.122658+00:00",
+ "date": "2026-12-19",
+ "bets": [
+  {
+   "kind": "single",
+   "legs": [
+    {
+     "id": "D|202612190735|ad9e7de64b9213e3108c88985fab0bfa|h2h|Dayton Flyers|None",
+     "event_id": "ad9e7de64b9213e3108c88985fab0bfa",
+     "sport": "basketball_ncaab",
+     "fam": "cbb",
+     "sport_name": "NCAAB",
+     "event": "Dayton Flyers @ Liberty Flames",
+     "start": "2026-12-19T23:00:00Z",
+     "market": "h2h",
+     "pick": "Dayton Flyers",
+     "point": null,
+     "book": "FanDuel",
+     "price": -106,
+     "lines": {
+      "FanDuel": -106,
+      "DraftKings": -122
+     },
+     "fair_p": 0.5092,
+     "edge": -0.0054,
+     "books": 6,
+     "wx": null,
+     "wx_shift": 0,
+     "status": "pending",
+     "home": "Liberty Flames",
+     "away": "Dayton Flyers",
+     "open_price": -106,
+     "open_point": null,
+     "now_price": -106,
+     "now_point": null,
+     "inj": null,
+     "inj_block": false,
+     "rest_pts": 0,
+     "rest_note": null,
+     "gwx": null,
+     "why": [
+      "6 sportsbooks average 51% for this; FanDuel pays as if it's 51%.",
+      "Best price: FanDuel -106, DraftKings -122."
+     ],
+     "ev": -0.0104
+    }
+   ],
+   "hit_prob": 0.5092,
+   "payout_per_1": 1.94,
+   "ev": -0.0104,
+   "label": "Lean"
+  },
+  {
+   "kind": "single",
+   "legs": [
+    {
+     "id": "D|202612190735|196a7ef8299d841014dbdbc938adbffa|h2h|Rhode Island Rams|None",
+     "event_id": "196a7ef8299d841014dbdbc938adbffa",
+     "sport": "basketball_ncaab",
+     "fam": "cbb",
+     "sport_name": "NCAAB",
+     "event": "Rhode Island Rams @ Northeastern Huskies",
+     "start": "2026-12-19T18:00:00Z",
+     "market": "h2h",
+     "pick": "Rhode Island Rams",
+     "point": null,
+     "book": "FanDuel",
+     "price": -166,
+     "lines": {
+      "FanDuel": -166,
+      "DraftKings": -188
+     },
+     "fair_p": 0.6151,
+     "edge": -0.0089,
+     "books": 8,
+     "wx": null,
+     "wx_shift": 0,
+     "status": "pending",
+     "home": "Northeastern Huskies",
+     "away": "Rhode Island Rams",
+     "open_price": -166,
+     "open_point": null,
+     "now_price": -166,
+     "now_point": null,
+     "inj": null,
+     "inj_block": false,
+     "rest_pts": 0,
+     "rest_note": null,
+     "gwx": null,
+     "why": [
+      "8 sportsbooks average 62% for this; FanDuel pays as if it's 62%.",
+      "Best price: FanDuel -166, DraftKings -188."
+     ],
+     "ev": -0.0144
+    }
+   ],
+   "hit_prob": 0.6151,
+   "payout_per_1": 1.6,
+   "ev": -0.0144,
+   "label": "Lean"
+  }
+ ],
+ "note": "Weak slate: nothing cleared the confidence bar, so both are Leans. Skipping is a fine choice.",
+ "bar": 0.58,
+ "sports": [
+  "cbb",
+  "cfb",
+  "nba",
+  "nfl",
+  "nhl"
+ ]
+}
