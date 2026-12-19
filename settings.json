@@ -1,12 +1,12 @@
 {
  "sports": {
-  "nfl": true,
-  "cfb": true,
-  "cbb": true,
+  "nfl": 0,
+  "cfb": 0,
+  "cbb": 0,
   "nba": true,
   "nhl": true,
   "mlb": true,
-  "golf": true,
+  "golf": 0,
   "tennis": false
  },
  "paused": false,
