@@ -1,8 +1,11 @@
 name: refresh
 on:
-  schedule: [{cron: "0 14 * * *"}]
+  schedule:
+    - cron: "0 14 * * *"
+    - cron: "0 22 * * *"
   workflow_dispatch:
 permissions: {contents: write}
+concurrency: {group: refresh, cancel-in-progress: false}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -12,7 +15,12 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install requests
       - run: python picks.py
-        env: {ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}", NTFY_TOPIC: "${{ secrets.NTFY_TOPIC }}"}
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SCHEDULE: ${{ github.event.schedule }}
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add picks.json history.json learn.json; git commit -m "update picks" || exit 0; git push
+          git add picks.json daily.json history.json learn.json board.json budget.json
+          git commit -m "update picks" || exit 0
+          git pull --rebase -q; git push
