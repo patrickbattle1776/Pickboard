@@ -1,7 +1,8 @@
 import re, datetime as dt, requests
 ESPN = {"americanfootball_nfl": "football/nfl", "americanfootball_ncaaf": "football/college-football"}
 STATES = dict(x.split(" ", 1) for x in "AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware,FL Florida,GA Georgia,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas,KY Kentucky,LA Louisiana,ME Maine,MD Maryland,MA Massachusetts,MI Michigan,MN Minnesota,MS Mississippi,MO Missouri,MT Montana,NE Nebraska,NV Nevada,NH New Hampshire,NJ New Jersey,NM New Mexico,NY New York,NC North Carolina,ND North Dakota,OH Ohio,OK Oklahoma,OR Oregon,PA Pennsylvania,RI Rhode Island,SC South Carolina,SD South Dakota,TN Tennessee,TX Texas,UT Utah,VT Vermont,VA Virginia,WA Washington,WV West Virginia,WI Wisconsin,WY Wyoming,DC District of Columbia".split(","))
-SCHED = {**ESPN, "basketball_ncaab": "basketball/mens-college-basketball"}  # rest/fatigue also for hoops
+SCHED = {**ESPN, "basketball_ncaab": "basketball/mens-college-basketball", "basketball_nba": "basketball/nba",
+         "icehockey_nhl": "hockey/nhl", "baseball_mlb": "baseball/mlb"}  # rest, form and grading data
 _games, _geo_c = {}, {}
 
 def norm(s): return re.sub(r"[^a-z]", "", s.lower())
@@ -59,22 +60,32 @@ def forecast(sport, ev):
     return dict(shift=shift(w), text=txt)
 
 _past_c = {}
+def _extra(path): return {"groups": 80} if "college-football" in path else {"groups": 50} if "mens-college-basketball" in path else {}
+
 def _past(sport):
+    """Last completed game date, home city, and recent results for every team (ESPN, free)."""
     if sport not in _past_c:
         b = dt.date.today(); a = b - dt.timedelta(days=21)
-        path = SCHED[sport]; extra = {"groups": 80} if "college-football" in path else {"groups": 50} if "basketball" in path else {}
-        last, loc = {}, {}
+        path = SCHED[sport]
+        last, loc, res = {}, {}, {}
         try:
             j = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard",
-                params={"dates": f"{a:%Y%m%d}-{b:%Y%m%d}", "limit": 600, **extra}, timeout=30).json()
+                params={"dates": f"{a:%Y%m%d}-{b:%Y%m%d}", "limit": 600, **_extra(path)}, timeout=30).json()
         except Exception: j = {}
         for e in j.get("events", []):
-            d = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).date()
-            for t in e["competitions"][0]["competitors"]:
-                k = norm(t["team"]["displayName"])
-                if d > last.get(k, dt.date.min): last[k] = d
-                loc[k] = t["team"].get("location")
-        _past_c[sport] = (last, loc)
+            try:
+                if not e["status"]["type"]["completed"]: continue
+                d = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00")).date()
+                cs = e["competitions"][0]["competitors"]
+                sc = {norm(t["team"]["displayName"]): float(t.get("score") or 0) for t in cs}
+                for t in cs:
+                    k = norm(t["team"]["displayName"])
+                    if d > last.get(k, dt.date.min): last[k] = d
+                    loc[k] = t["team"].get("location")
+                    opp = [v for kk, v in sc.items() if kk != k]
+                    if opp: res.setdefault(k, []).append((d, sc[k], opp[0]))
+            except Exception: continue
+        _past_c[sport] = (last, loc, res)
     return _past_c[sport]
 
 def _find(d, name):
@@ -84,7 +95,7 @@ def _find(d, name):
 def sched(sport, ev):
     """Rest days for each team and time zones the away team crosses."""
     if sport not in SCHED: return None
-    last, loc = _past(sport)
+    last, loc, _ = _past(sport)
     kick = dt.datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).date()
     hl, al = _find(last, ev["home_team"]), _find(last, ev["away_team"])
     tz = None
@@ -144,3 +155,33 @@ def seed_prior(ev, team):
             s = list(m.values())[0]
             return PRI[s] if s <= 8 else 1 - PRI[17 - s]
     return None
+
+def form(sport, team):
+    """Plain-English recent form from the last 3 completed games."""
+    if sport not in SCHED: return None
+    r = _find(_past(sport)[2], team)
+    if not r or len(r) < 2: return None
+    r = sorted(r)[-3:]
+    wins = sum(pf > pa for _, pf, pa in r); m = sum(pf - pa for _, pf, pa in r) / len(r)
+    return f"{team.split()[-1]} are {wins}-{len(r) - wins} in their last {len(r)} (average margin {m:+.1f})"
+
+_fin = {}
+def finals(sport):
+    """Completed games from the last week with final scores (ESPN, free, no odds credits)."""
+    if sport not in _fin:
+        b = dt.date.today() + dt.timedelta(days=1); a = b - dt.timedelta(days=7)
+        path = SCHED[sport]; out = []
+        try:
+            j = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard",
+                params={"dates": f"{a:%Y%m%d}-{b:%Y%m%d}", "limit": 600, **_extra(path)}, timeout=30).json()
+        except Exception: j = {}
+        for e in j.get("events", []):
+            try:
+                if not e["status"]["type"]["completed"]: continue
+                cs = e["competitions"][0]["competitors"]
+                h = next(t for t in cs if t["homeAway"] == "home"); v = next(t for t in cs if t["homeAway"] == "away")
+                out.append(dict(home=norm(h["team"]["displayName"]), away=norm(v["team"]["displayName"]),
+                                hs=float(h.get("score") or 0), as_=float(v.get("score") or 0)))
+            except Exception: continue
+        _fin[sport] = out
+    return _fin[sport]

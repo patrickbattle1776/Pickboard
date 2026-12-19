@@ -2,18 +2,21 @@ import requests
 from weather import norm
 _c = {}
 LIVE = ("out", "doubtful", "questionable", "day-to-day")
+PATH = {"americanfootball_nfl": "football/nfl", "basketball_nba": "basketball/nba",
+        "icehockey_nhl": "hockey/nhl", "baseball_mlb": "baseball/mlb"}
 
-def team(name):
-    """NFL injury report (ESPN, free): [(player, position, status)] for a team."""
-    if not _c:
-        try: j = requests.get("https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries", timeout=30).json()
+def team(name, sport="americanfootball_nfl"):
+    """ESPN injury report (free): [(player, position, status)] for a team. NFL, NBA, NHL, MLB."""
+    if sport not in PATH: return []
+    if sport not in _c:
+        _c[sport] = {}
+        try: j = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/{PATH[sport]}/injuries", timeout=30).json()
         except Exception: j = {}
         for t in j.get("injuries", []):
-            _c[norm(t.get("displayName", ""))] = [((i.get("athlete") or {}).get("displayName", "?"),
+            _c[sport][norm(t.get("displayName", ""))] = [((i.get("athlete") or {}).get("displayName", "?"),
                 ((i.get("athlete") or {}).get("position") or {}).get("abbreviation", ""), i.get("status", ""))
                 for i in t.get("injuries", []) if i.get("status", "").lower() in LIVE]
-        _c.setdefault("_", [])
-    return _c.get(norm(name), [])
+    return _c[sport].get(norm(name), [])
 
 _n = {}
 KW = ("opt out", "opts out", "opting out", "transfer portal", "enters portal", "entering the portal", "ruled out",

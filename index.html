@@ -1,60 +1,151 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pick Board</title>
 <style>
-:root{--bg:#edf1f1;--card:#f8faf9;--ink:#2b3a42;--mut:#74868c;--ac:#5f8f8b;--win:#5f9a7a;--loss:#b87f8e;--line:#dbe3e3}
-@media(prefers-color-scheme:dark){:root{--bg:#1d2527;--card:#263033;--ink:#e3ebeb;--mut:#92a5aa;--ac:#7fb0ab;--win:#7fb596;--loss:#cf98a6;--line:#34414a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:16px;max-width:620px;margin:auto}
-h1{font-size:1.35rem;margin:4px 0 12px}h2{font-size:1.05rem;margin:20px 0 8px}
-nav{display:flex;gap:6px;margin-bottom:14px}nav button{flex:1;padding:10px;border:1px solid var(--line);background:none;color:var(--mut);border-radius:10px;font:inherit}
-nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+:root{--bg:#edf1f1;--card:#f8faf9;--ink:#2b3a42;--mut:#6b7e84;--ac:#5f8f8b;--win:#4f8a6c;--loss:#b0707f;--line:#dbe3e3;--warn:#b0707f}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2527;--card:#263033;--ink:#e3ebeb;--mut:#92a5aa;--ac:#7fb0ab;--win:#7fb596;--loss:#cf98a6;--line:#34414a;--warn:#8f4f5f}}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:16px;max-width:640px}
+h1{font-size:1.35rem;margin:4px 0}h2{font-size:1.05rem;margin:20px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:.82rem;color:var(--mut)}
+nav{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px}
+nav button,.sub button{flex:0 0 auto;white-space:nowrap;padding:9px 14px;border:1px solid var(--line);background:none;color:var(--mut);border-radius:10px;font:inherit}
+nav button.on,.sub button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.sub{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}.sub button{padding:6px 12px;font-size:.9rem}
 .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.c b{display:block}.m{color:var(--mut);font-size:.88rem}.r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.p{font-weight:600;color:var(--ac)}.won{color:var(--win)}.scratched{color:var(--mut)}.pb{margin-top:8px;padding:6px 12px;border:1px solid var(--ac);background:none;color:var(--ac);border-radius:10px;font:inherit}.pb.on{background:var(--ac);color:#fff}.lost{color:var(--loss)}label{display:flex;gap:10px;align-items:flex-start}
-input{margin-top:5px;accent-color:var(--ac)}:focus-visible{outline:2px solid var(--ac)}.note{font-size:.82rem;color:var(--mut)}
+.r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.m{color:var(--mut);font-size:.88rem}
+.p{font-weight:600;color:var(--ac)}.won{color:var(--win)}.lost{color:var(--loss)}.scratched,.ungraded,.push,.pending{color:var(--mut)}
+.tag{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:999px;border:1px solid var(--ac);color:var(--ac);margin-right:6px}
+.tag.lean{border-color:var(--mut);color:var(--mut)}
+.banner{background:var(--warn);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.note{font-size:.82rem;color:var(--mut)}label.row{display:flex;gap:10px;align-items:flex-start}
+input[type=checkbox]{margin-top:5px;accent-color:var(--ac);width:18px;height:18px}
+input[type=text],input[type=password],input[type=date],input[type=number]{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.pb,.btn{margin-top:8px;padding:7px 14px;border:1px solid var(--ac);background:none;color:var(--ac);border-radius:10px;font:inherit}
+.pb.on,.btn.on{background:var(--ac);color:#fff}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.sw:last-child{border:0}
+.sw input{flex:0 0 auto;width:24px;height:24px}details summary{cursor:pointer;color:var(--ac);font-size:.9rem;margin-top:6px}
+ul.w{margin:6px 0 0;padding-left:18px;font-size:.88rem;color:var(--mut)}:focus-visible{outline:2px solid var(--ac)}
+hr{border:0;border-top:1px solid var(--line);margin:8px 0}
 </style></head><body>
-<h1>Pick Board</h1>
-<nav><button class="on" data-t="week">This week</button><button data-t="slip">My slip</button><button data-t="hist">History</button><button data-t="placed">Placed</button></nav>
+<div class="top"><h1>Pick Board</h1><span class="chip" id="cr"></span></div>
+<div id="ban"></div>
+<nav id="nav"></nav>
 <main id="v"></main>
-<p class="note">Probabilities come from the consensus of many sportsbooks with the vig removed. They are estimates, not guarantees. Bet only what you can afford to lose. Help: 1-800-GAMBLER.</p>
+<p class="note">Probabilities come from the consensus of many sportsbooks with the vig removed, adjusted for weather, injuries, rest and form. They are estimates, not guarantees. Bet only what you can afford to lose. Help: 1-800-GAMBLER.</p>
 <script>
-const $=s=>document.querySelector(s),pc=x=>(x*100).toFixed(0)+"%",od=a=>a>0?"+"+a:a;
-const dec=a=>a>0?1+a/100:1+100/-a,esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-let P={},H=[],HA=[],LN={},tab="week",sel=new Set();
+const $=s=>document.querySelector(s),pc=x=>(x*100).toFixed(0)+"%",od=a=>a>0?"+"+a:a,dec=a=>a>0?1+a/100:1+100/-a;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const FAM=[["nfl","NFL"],["cfb","NCAA Football"],["cbb","NCAA Basketball"],["golf","PGA Golf"],["nba","NBA"],["nhl","NHL"],["mlb","MLB"],["tennis","Tennis"]];
+const TABS=[["daily","Daily"],["week","Weekly"],["sports","Sports"],["slip","My slip"],["hist","History"],["placed","Placed"],["opt","Options"]];
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let P={},D={},H=[],LN={},BD={},BUD={},S={sports:{nfl:1,cfb:1,cbb:1,nba:1,nhl:1,mlb:1,golf:1,tennis:0},paused:false,pause_until:null,reset_day:18,floor:25};
+let tab="daily",sp="nfl",hv="daily",sel=new Set(),msg="";
+const ago=s=>s?new Date(s).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const when=s=>new Date(s).toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"});
+const pt=p=>p.point!=null&&p.market!=="outrights"?" "+(p.market==="spreads"&&p.point>0?"+":"")+p.point:"";
+const name=p=>`${esc(p.pick)}${pt(p)}${p.market==="h2h"?" to win":p.market==="outrights"?" to win outright":""}`;
+const edge=e=>`${e>=0?"+":"-"}${Math.abs(e*100).toFixed(1)} pts`;
+const lines=p=>p.lines?Object.entries(p.lines).sort((a,b)=>b[1]-a[1]).map(([b,v],i)=>`${esc(b)} ${od(v)}${i===0&&Object.keys(p.lines).length>1?" (best)":""}`).join(" &middot; "):`${esc(p.book)} ${od(p.price)}`;
 const ex=p=>{const a=[];if(p.replaces)a.push("Replaces "+esc(p.replaces));if(p.wx)a.push(esc(p.wx));if(p.gwx)a.push(esc(p.gwx.text));if(p.rest_note)a.push(esc(p.rest_note));if(p.inj)a.push("Injury watch: "+esc(p.inj));
-if(p.now_price!=null&&(p.now_price!==p.open_price||p.now_point!==p.open_point))a.push(`Opened ${p.open_point!=null?p.open_point+" ":""}${od(p.open_price)}, now ${p.now_point!=null?p.now_point+" ":""}${od(p.now_price)} (${esc(p.move||"")})`);
-return a.length?"<br>"+a.join(" &middot; "):""};
-const SC=()=>(P.scratched||[]).map(x=>`<div class="c m">Scratched: ${esc(x.pick)} (${esc(x.reason)})</div>`).join("")+(P.parlay_scratched?`<div class="c m">Parlay scratched: ${esc(P.parlay_scratched)}</div>`:"");
-const name=p=>`${esc(p.pick)}${p.point!=null&&p.market!=="outrights"?" "+(p.market==="spreads"&&p.point>0?"+":"")+p.point:""}${p.market==="h2h"?" to win":p.market==="outrights"?" to win outright":""}`;
-const card=(p,box)=>`<div class="c"><label>${box?`<input type="checkbox" data-id="${esc(p.id)}" ${sel.has(p.id)?"checked":""}>`:""}<span style="flex:1"><span class="r"><b>${name(p)}</b><span class="p">${pc(p.fair_p)}</span></span>
-<span class="m">${esc(p.event)} &middot; ${esc(p.book)} ${od(p.price)} &middot; edge +${(p.edge*100).toFixed(1)} pts${ex(p)}</span></span></label>${box?"":pbtn([p.id])}</div>`;
-const PL={get(){try{return JSON.parse(localStorage.getItem("placed")||"[]")}catch(e){return[]}},set(a){try{localStorage.setItem("placed",JSON.stringify(a))}catch(e){}}};
+if(p.now_price!=null&&(p.now_price!==p.open_price||p.now_point!==p.open_point))a.push(`Opened ${p.open_point!=null?p.open_point+" ":""}${od(p.open_price)}, now ${p.now_point!=null?p.now_point+" ":""}${od(p.now_price)} (${esc(p.move||"")})`);return a.length?"<br>"+a.join(" &middot; "):""};
+const why=p=>p.why&&p.why.length?`<details><summary>Why</summary><ul class="w">${p.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>`:"";
+/* ---------- placed bets (saved on this device) ---------- */
+const PL={get(){try{return JSON.parse(LS.get("placed")||"[]")}catch(e){return[]}},set(a){LS.set("placed",JSON.stringify(a))}};
 const pbtn=l=>{const k=l.join("~"),on=PL.get().some(b=>b.k===k);return`<button class="pb${on?" on":""}" data-pl="${esc(k)}">${on?"Placed - tap to undo":l.length>1?"I bet this parlay":"I bet this"}</button>`};
-function placed(){const A=PL.get();if(!A.length)return`<div class="c">Tap "I bet this" on a pick and it shows up here with the result.</div>`;
-const by=Object.fromEntries(HA.map(p=>[p.id,p]));let w=0,l=0,u=0;
-const rows=[...A].reverse().map(b=>{const L=b.legs.map(i=>by[i]).filter(Boolean),st=L.map(x=>x.status);
-const s=!L.length?"unknown":st.includes("lost")?"lost":st.includes("pending")?"pending":st.includes("scratched")?"scratched":st.every(x=>x==="push")?"push":"won";
-const d=L.filter(x=>x.status!=="push").reduce((a,x)=>a*dec(x.price),1);
-if(s==="won"){w++;u+=d-1}if(s==="lost"){l++;u-=1}
-const t=L.length>1?`Parlay, ${L.length} legs (pays about $${d.toFixed(2)} per $1)`:L[0]?name(L[0]):"Pick no longer in history";
-return`<div class="c"><div class="r"><b>${t}</b><span class="${s}">${s}</span></div>${L.length>1?L.map(x=>`<div class="m">${name(x)} &middot; ${esc(x.event)} <span class="${x.status}">${x.status}</span></div>`).join(""):L[0]?`<div class="m">${esc(L[0].event)} &middot; ${esc(L[0].book)} ${od(L[0].price)}</div>`:""}${s==="scratched"?`<div class="m">A leg was scratched before the game. Check your book for the result.</div>`:""}<button class="pb" data-rm="${esc(b.k)}">Remove</button></div>`}).join("");
-return`<div class="c"><b>${w}-${l} on bets you placed</b><span class="m">${u>=0?"+":""}${u.toFixed(2)} units at 1 unit per bet, using the prices when the pick was made. Your real price may differ. Saved on this device.</span></div>`+rows}
-function week(){const s=P.singles||[],sc=SC();if(!s.length)return sc+`<div class="c">No picks yet. Picks refresh every Tuesday, and weeks with no good bets stay empty.</div>`;
-const pl=P.parlay;return sc+`<h2>Singles</h2>${s.map(p=>card(p)).join("")}<h2>Parlay</h2>`+(pl?`<div class="c">${pl.legs.map(l=>`<div class="r"><span>${name(l)}</span><span class="m">${od(l.price)}</span></div>`).join("")}
-<hr style="border:0;border-top:1px solid var(--line)"><div class="r"><b>Chance all hit</b><span class="p">${pc(pl.hit_prob)}</span></div><div class="m">$1 pays about $${pl.payout_per_1}. ${pl.note}</div>${pbtn(pl.legs.map(l=>l.id))}</div>`:`<div class="c">Not enough strong legs this week.</div>`)+`<p class="note">Updated ${new Date(P.generated).toLocaleDateString()}</p>`}
-function slip(){const b=P.board||[];const L=b.filter(x=>sel.has(x.id));let h=`<h2>Pick up to 5 legs</h2>`;
+const status=L=>{if(!L.length)return"unknown";const st=L.map(x=>x.status);return st.includes("lost")?"lost":st.includes("pending")?"pending":st.includes("scratched")?"scratched":st.includes("ungraded")?"ungraded":st.every(x=>x==="push")?"push":"won"};
+const units=(L,s)=>s==="won"?L.filter(x=>x.status!=="push").reduce((a,x)=>a*dec(x.price),1)-1:s==="lost"?-1:0;
+/* ---------- budget ---------- */
+function need(){const b=BUD.per_sport||{};let d=BUD.overhead||1;for(const[k]of FAM)if(S.sports[k]&&b[k]&&b[k].in_season)d+=b[k].est_daily;return d*(BUD.days_left||30)}
+function head(){const left=BUD.left,n=need();$("#cr").textContent=left!=null?`Credits left: ${left}${BUD.days_left?` (resets in ${BUD.days_left} days)`:""}`:"Credits: not checked yet";
+let h="";if(S.paused||S.pause_until&&new Date().toISOString().slice(0,10)<=S.pause_until)h+=`<div class="c">Paused${S.pause_until&&!S.paused?" until "+esc(S.pause_until):""}. No new picks and no credits spent. Grading still runs.</div>`;
+if(!(S.paused)&&BUD.per_sport&&n>(left??500))h+=`<div class="banner"><b>Exceeding monthly API limit.</b> Your switched-on sports need about ${Math.round(n)} credits and you have ${left??500} until reset in ${BUD.days_left||"?"} days. Turn some off in Options.</div>`;
+$("#ban").innerHTML=h}
+/* ---------- tabs ---------- */
+const betCard=(b,k)=>{const L=b.legs,key=L.map(l=>l.id);return`<div class="c"><div class="r"><span><span class="tag${b.label==="Lean"?" lean":""}">${esc(b.label)}</span><b>${b.kind==="parlay"?`Parlay, ${L.length} legs`:name(L[0])}</b></span><span class="p">${pc(b.hit_prob)}</span></div>
+${L.map(l=>`<div class="${b.kind==="parlay"?"r":""}">${b.kind==="parlay"?`<span>${name(l)}</span><span class="m">${pc(l.fair_p)}</span>`:""}</div><div class="m">${esc(l.event)} &middot; ${when(l.start)} &middot; ${lines(l)}${ex(l)}</div>${why(l)}`).join(b.kind==="parlay"?"<hr>":"")}
+<div class="m" style="margin-top:6px">${b.kind==="parlay"?"Chance all legs hit":"Chance to hit"} ${pc(b.hit_prob)} &middot; $1 pays about $${b.payout_per_1} &middot; value ${b.ev>=0?"+":""}${(b.ev*100).toFixed(1)}%</div>${pbtn(key)}</div>`};
+function daily(){const bets=D.bets||[];let h=`<h2>Today's slip</h2><p class="note">${D.generated?"Built "+ago(D.generated)+". ":""}Two bets, ready around 3 PM Mountain. Pick = cleared the confidence bar. Lean = best available, lower confidence.${D.bar?` Bar today: ${pc(D.bar)} chance to hit.`:""}</p>`;
+if(D.note)h+=`<div class="c">${esc(D.note)}</div>`;
+return h+(bets.length?bets.map(b=>betCard(b)).join(""):D.generated?"":`<div class="c">No daily slip yet. It builds each afternoon from the sports you switched on in Options.</div>`)}
+const card=(p,box)=>`<div class="c"><label class="row">${box?`<input type="checkbox" data-id="${esc(p.id)}" ${sel.has(p.id)?"checked":""}>`:""}<span style="flex:1"><span class="r"><b>${name(p)}</b><span class="p">${pc(p.fair_p)}</span></span>
+<span class="m">${esc(p.event)} &middot; ${when(p.start)} &middot; ${lines(p)} &middot; edge ${edge(p.edge)}${ex(p)}</span>${box?why(p):""}</span></label>${box?"":why(p)+pbtn([p.id])}</div>`;
+const SC=()=>(P.scratched||[]).map(x=>`<div class="c m">Scratched: ${esc(x.pick)} (${esc(x.reason)})</div>`).join("")+(P.parlay_scratched?`<div class="c m">Parlay scratched: ${esc(P.parlay_scratched)}</div>`:"");
+function week(){const s=P.singles||[],pl=P.parlay,sc=SC();if(!s.length&&!pl)return sc+`<div class="c">No weekly picks yet. They refresh every Tuesday morning for NFL, college football and golf, and a week with no good bets stays empty.</div>`;
+return sc+`<h2>Weekly picks (${s.length+(pl?1:0)} of up to 5)</h2><p class="note">NFL, college football and golf only. A parlay counts as one bet.</p>${s.map(p=>card(p)).join("")}<h2>Parlay</h2>`+(pl?`<div class="c">${pl.legs.map(l=>`<div class="r"><span>${name(l)}</span><span class="m">${od(l.price)}</span></div>`).join("")}<hr><div class="r"><b>Chance all hit</b><span class="p">${pc(pl.hit_prob)}</span></div><div class="m">$1 pays about $${pl.payout_per_1}. ${esc(pl.note)}</div>${pbtn(pl.legs.map(l=>l.id))}</div>`:`<div class="c">No parlay this week: nothing combines into a good price.</div>`)+`<p class="note">Updated ${ago(P.generated)}</p>`}
+const boardAll=()=>Object.entries(BD).flatMap(([f,v])=>(v.items||[]).map(x=>({...x,fam:f})));
+function sports(){const b=(BD[sp]||{}).items||[],on=S.sports[sp];
+let h=`<div class="sub">${FAM.map(([k,l])=>`<button class="${k===sp?"on":""}" data-sp="${k}">${l}</button>`).join("")}<button class="${sp==="baseball"?"on":""}" data-sp="baseball">NCAA Baseball</button></div>`;
+if(sp==="baseball")return h+`<div class="c">No picks yet. The free odds service doesn't carry college baseball, and the season starts in February. A source has to be found first.</div>`;
+const l=FAM.find(x=>x[0]===sp)[1];h+=`<h2>${l}</h2>`;
+if(!on)h+=`<div class="c">Switched off in Options, so no new odds are pulled for ${l}.</div>`;
+if(sp==="golf")h+=`<p class="note">Golf picks are outright winners and appear on the weekly slip, not the daily one.</p>`;
+if(b.length)h+=`<p class="note">Best-value bets as of ${ago((BD[sp]||{}).pulled)}. Tick up to 5 to check them in My slip.</p>`+b.map(x=>card({...x,fam:sp},1)).join("");
+else if(on)h+=`<div class="c">Nothing on the board for ${l} right now. It may be out of season, or there are no games in range.</div>`;
+return h}
+function slip(){const b=boardAll(),L=b.filter(x=>sel.has(x.id));let h=`<h2>Pick up to 5 legs</h2>`;
 if(L.length){const p=L.reduce((a,x)=>a*x.fair_p,1),d=L.reduce((a,x)=>a*dec(x.price),1),ev=p*d-1;
 h+=`<div class="c"><div class="r"><b>Chance all ${L.length} hit</b><span class="p">${pc(p)}</span></div><div class="m">$1 pays about $${d.toFixed(2)}. Expected value per $1: ${ev>=0?"+":""}${ev.toFixed(2)}. ${ev>=0?"The price beats the model.":"Books are charging more than the true odds here."} ${L.length>1?"Same-game legs are correlated, so treat this as rough.":""}</div>${pbtn(L.map(x=>x.id))}</div>`}
-return h+(b.length?b.map(x=>card(x,1)).join(""):`<div class="c">The board fills after the first Tuesday run.</div>`)}
-function hist(){const d=H.filter(p=>["won","lost","push"].includes(p.status)),w=d.filter(p=>p.status==="won").length,n=d.filter(p=>p.status!=="push").length;
-const exp=d.filter(p=>p.status!=="push").reduce((a,p)=>a+p.fair_p,0);
-let h=n?`<div class="c"><b>${w} of ${n} hit (${pc(w/n)})</b><span class="m">The model expected about ${pc(exp/n)}. If these drift apart over many bets, the model needs adjusting.</span></div>`:"";
-const R=LN.report||[],lc=R.length?`<h2>What the model is learning</h2><div class="c">${R.map(r=>`<div class="r"><span>${esc(r.label)}</span><span class="m">hit ${pc(r.hit)} vs expected ${pc(r.exp)} (${r.n})</span></div>`).join("")}<div class="m" style="margin-top:6px">Weather weight ${LN.weather_weight} and rest/travel weight ${LN.rest_weight}. Both start at 0.4 and move as they prove right or wrong. ${LN.clv&&LN.clv.n?`The line moved toward your pick ${pc(LN.clv.toward/LN.clv.n)} of the time (${LN.clv.n} picks); beating the closing line is the best sign of real skill.`:""}${(LN.blocked||[]).length?" Paused for missing too often: "+LN.blocked.map(esc).join(", ")+".":""}</div></div>`:"";
-return h+lc+(H.length?[...H].reverse().map(p=>`<div class="c"><div class="r"><b>${name(p)}</b><span class="${p.status}">${p.status}</span></div><div class="m">${esc(p.event)} &middot; ${od(p.price)} &middot; ${pc(p.fair_p)}</div>${p.scratch_reason?`<div class="m">${esc(p.scratch_reason)}</div>`:""}${p.review?`<div class="m">${esc(p.review)}</div>`:""}${p.market==="outrights"&&p.status==="pending"?`<div class="m">Golf results are not graded automatically yet.</div>`:""}</div>`).join(""):`<div class="c">Past picks and results appear here automatically.</div>`)}
-function draw(){$("#v").innerHTML={week,slip,hist,placed}[tab]();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab))}
-document.querySelector("nav").onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;draw()}};
-$("#v").onclick=e=>{const b=e.target.closest("[data-pl]"),r=e.target.closest("[data-rm]");if(!b&&!r)return;let A=PL.get();
-if(b){const k=b.dataset.pl;A=A.some(x=>x.k===k)?A.filter(x=>x.k!==k):[...A,{k,legs:k.split("~"),at:Date.now()}]}else A=A.filter(x=>x.k!==r.dataset.rm);
-PL.set(A);const y=scrollY;draw();scrollTo(0,y)};
-$("#v").onchange=e=>{const i=e.target.dataset.id;if(!i)return;if(e.target.checked){if(sel.size>=5){e.target.checked=false;return}sel.add(i)}else sel.delete(i);const y=scrollY;draw();scrollTo(0,y)};
-Promise.all([fetch("picks.json").then(r=>r.json()),fetch("history.json").then(r=>r.json()),fetch("learn.json").then(r=>r.json()).catch(()=>({}))]).then(([a,b,c])=>{P=a;HA=b;H=b.filter(p=>p.picked!==false);LN=c;draw()}).catch(()=>{$("#v").innerHTML='<div class="c">Could not load picks yet.</div>'});
+return h+(b.length?b.map(x=>card(x,1)).join(""):`<div class="c">The board fills after the first run.</div>`)}
+function hist(){const un=(v)=>v>=0?"+"+v.toFixed(2):v.toFixed(2);
+const wk=H.filter(p=>p.slip!=="daily"&&p.picked!==false),dl=H.filter(p=>p.slip==="daily"&&p.picked);
+const bets=(()=>{const m={};dl.forEach(p=>(m[p.bet_id]=m[p.bet_id]||[]).push(p));return Object.entries(m).map(([id,L])=>({id,L,s:status(L),label:L[0].bet_label,date:L[0].date}))})();
+const rec=a=>{let w=0,l=0,u=0;a.forEach(x=>{if(x.s==="won"){w++;u+=units(x.L,"won")}if(x.s==="lost"){l++;u-=1}});return `${w}-${l}, ${un(u)} units`};
+const wkb=wk.map(p=>({L:[p],s:p.status}));
+let h=`<div class="sub"><button class="${hv==="daily"?"on":""}" data-hv="daily">Daily slip</button><button class="${hv==="weekly"?"on":""}" data-hv="weekly">Weekly slip</button></div>`;
+const R=LN.learned||[],cal=LN.calibration||[];
+h+=`<div class="c"><b>${hv==="daily"?"Daily":"Weekly"} record: ${rec(hv==="daily"?bets:wkb)}</b><div class="m">1 unit per bet at the price when it was made. Placed bets are on their own tab.</div></div>`;
+if(R.length)h+=`<h2>What I learned</h2><div class="c"><ul class="w" style="margin:0">${R.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="m" style="margin-top:6px">Weather weight ${LN.weather_weight}, rest/travel weight ${LN.rest_weight}. Daily bar +${pc(LN.bar_bump||0)}.${(LN.blocked||[]).length?" Paused for missing too often: "+LN.blocked.map(esc).join(", ")+".":""}</div>${cal.length?`<div class="m" style="margin-top:6px">Calibration: ${cal.map(c=>`${c.band} said, hit ${pc(c.hit)} (${c.n})`).join(" &middot; ")}</div>`:""}</div>`;
+if(hv==="daily"){h+=bets.length?[...bets].reverse().map(b=>{const t=b.L.length>1?`Parlay, ${b.L.length} legs`:name(b.L[0]);return`<div class="c"><div class="r"><b><span class="tag${b.label==="Lean"?" lean":""}">${esc(b.label)}</span>${t}</b><span class="${b.s}">${b.s}</span></div>
+${b.L.map(x=>`<div class="m">${name(x)} &middot; ${esc(x.event)} &middot; ${od(x.price)} <span class="${x.status}">${x.status}</span>${x.tag?` &middot; ${esc(x.tag)}`:""}</div>${x.review?`<div class="m">${esc(x.review)}</div>`:""}`).join("")}<div class="m">${esc(b.date)}</div></div>`}).join(""):`<div class="c">Daily picks and their results appear here automatically.</div>`}
+else h+=wk.length?[...wk].reverse().map(p=>`<div class="c"><div class="r"><b>${name(p)}</b><span class="${p.status}">${p.status}</span></div><div class="m">${esc(p.event)} &middot; ${od(p.price)} &middot; ${pc(p.fair_p)}${p.tag?" &middot; "+esc(p.tag):""}</div>${p.scratch_reason?`<div class="m">${esc(p.scratch_reason)}</div>`:""}${p.review?`<div class="m">${esc(p.review)}</div>`:""}${p.market==="outrights"&&p.status==="pending"?`<div class="m">Golf results are not graded automatically.</div>`:""}</div>`).join(""):`<div class="c">Weekly picks and their results appear here automatically.</div>`;
+return h}
+function placed(){const A=PL.get();if(!A.length)return`<div class="c">Tap "I bet this" on a pick and it shows up here with the result.</div>`;
+const by=Object.fromEntries(H.map(p=>[p.id,p]));let w=0,l=0,u=0;
+const rows=[...A].reverse().map(b=>{const L=b.legs.map(i=>by[i]).filter(Boolean),s=status(L);
+if(s==="won"){w++;u+=units(L,"won")}if(s==="lost"){l++;u-=1}
+const d=L.filter(x=>x.status!=="push").reduce((a,x)=>a*dec(x.price),1);
+const t=L.length>1?`Parlay, ${L.length} legs (pays about $${d.toFixed(2)} per $1)`:L[0]?name(L[0]):"Pick no longer in history";
+return`<div class="c"><div class="r"><b>${t}</b><span class="${s}">${s}</span></div>${L.length>1?L.map(x=>`<div class="m">${name(x)} &middot; ${esc(x.event)} <span class="${x.status}">${x.status}</span></div>`).join(""):L[0]?`<div class="m">${esc(L[0].event)} &middot; ${esc(L[0].book)} ${od(L[0].price)}</div>`:""}${s==="scratched"?`<div class="m">A leg was scratched before the game. Check your book for the result.</div>`:""}<button class="pb" data-rm="${esc(b.k)}">Remove</button></div>`}).join("");
+return`<div class="c"><b>${w}-${l} on bets you placed</b><div class="m">${u>=0?"+":""}${u.toFixed(2)} units at 1 unit per bet, using the prices when the pick was made. Your real price may differ. Saved on this device.</div></div>`+rows}
+/* ---------- options ---------- */
+function opt(){const b=BUD.per_sport||{},n=need(),tok=!!LS.get("gh_token");
+return`<h2>Sports</h2><div class="c">${FAM.map(([k,l])=>{const i=b[k];return`<div class="sw"><span>${l}<br><span class="m">${i?(i.in_season?`In season, about ${i.est_daily} credits a day`:"Off season, costs nothing"):"No data yet"}${k==="golf"?". Weekly slip only":""}</span></span><input type="checkbox" data-sw="${k}" ${S.sports[k]?"checked":""}></div>`}).join("")}</div>
+<div class="m">Estimated need: about ${Math.round(n)} credits until reset. Credits left: ${BUD.left??"not checked yet"}.</div>
+<h2>Presets</h2><div class="c"><button class="btn" data-pre="all">All on</button> <button class="btn" data-pre="foot">Football and golf</button> <button class="btn" data-pre="mm">March Madness</button> <button class="btn" data-pre="none">All off</button></div>
+<h2>Pause</h2><div class="c"><div class="sw"><span>Pause everything<br><span class="m">No new picks, no credits spent. Grading keeps running.</span></span><input type="checkbox" id="pz" ${S.paused?"checked":""}></div>
+<label class="m">Or pause until (inclusive)</label><input type="date" id="pu" value="${esc(S.pause_until||"")}"><div style="margin-top:8px"><button class="btn" id="pc">Clear date</button></div></div>
+<h2>Credits reset day</h2><div class="c"><input type="number" id="rd" min="1" max="28" value="${S.reset_day}"><div class="m">Day of the month your odds credits renew.</div></div>
+<h2>Saving</h2><div class="c"><div class="m">${tok?"A token is saved on this device, so switches save themselves and take effect on the next run.":"Without a token, switches only change this page. Paste a GitHub token so they save to your repo."}</div>
+<input type="password" id="tk" placeholder="${tok?"Token saved (paste a new one to replace)":"GitHub token"}" autocomplete="off" style="margin-top:8px"><div style="margin-top:8px"><button class="btn" id="tks">Save token</button> ${tok?`<button class="btn" id="tkx">Remove token</button>`:""}</div>
+<div class="m" style="margin-top:6px">The token stays on this phone and only works on this repo.</div>${msg?`<div class="m" style="margin-top:6px"><b>${esc(msg)}</b></div>`:""}</div>`}
+let tm;function persist(){LS.set("s_local",JSON.stringify({t:Date.now(),s:S}));head();clearTimeout(tm);tm=setTimeout(push,900)}
+async function push(){const tok=LS.get("gh_token");if(!tok){msg="Saved on this page only. Add a token to make it stick.";draw();return}
+const o=location.hostname.split(".")[0],r=location.pathname.split("/")[1],u=`https://api.github.com/repos/${o}/${r}/contents/settings.json`,h={Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"};
+try{let sha;const g=await fetch(u,{headers:h});if(g.ok)sha=(await g.json()).sha;
+const w=await fetch(u,{method:"PUT",headers:h,body:JSON.stringify({message:"update settings",content:btoa(unescape(encodeURIComponent(JSON.stringify(S,null,1)))),sha})});
+msg=w.ok?"Saved. It takes effect on the next run.":"Could not save ("+w.status+"). Check that the token has Contents: Read and write for this repo."}catch(e){msg="Could not reach GitHub. Try again."}
+if(tab==="opt")draw()}
+const PRE={all:["nfl","cfb","cbb","golf","nba","nhl","mlb","tennis"],foot:["nfl","cfb","golf"],mm:["cbb"],none:[]};
+/* ---------- wiring ---------- */
+function draw(){head();$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-t="${k}">${l}</button>`).join("");$("#v").innerHTML=({daily,week,sports,slip,hist,placed,opt})[tab]()}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const y=scrollY;
+if(t.dataset.t){tab=t.dataset.t;draw();scrollTo(0,0);return}
+if(t.dataset.sp){sp=t.dataset.sp;draw();return}if(t.dataset.hv){hv=t.dataset.hv;draw();return}
+if(t.dataset.pl||t.dataset.rm){let A=PL.get();if(t.dataset.pl){const k=t.dataset.pl;A=A.some(x=>x.k===k)?A.filter(x=>x.k!==k):[...A,{k,legs:k.split("~"),at:Date.now()}]}else A=A.filter(x=>x.k!==t.dataset.rm);PL.set(A);draw();scrollTo(0,y);return}
+if(t.dataset.pre){const on=PRE[t.dataset.pre];FAM.forEach(([k])=>S.sports[k]=on.includes(k));persist();draw();return}
+if(t.id==="pc"){S.pause_until=null;persist();draw();return}
+if(t.id==="tks"){const v=$("#tk").value.trim();if(v){LS.set("gh_token",v);msg="Token saved. Saving your settings now.";persist()}draw();return}
+if(t.id==="tkx"){LS.del("gh_token");msg="Token removed.";draw()}});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.dataset.sw){S.sports[t.dataset.sw]=t.checked?1:0;persist();return}
+if(t.dataset.id){if(t.checked){if(sel.size>=5){t.checked=false;return}sel.add(t.dataset.id)}else sel.delete(t.dataset.id);const y=scrollY;draw();scrollTo(0,y);return}
+if(t.id==="pz"){S.paused=t.checked;persist();draw();return}
+if(t.id==="pu"){S.pause_until=t.value||null;persist();return}
+if(t.id==="rd"){S.reset_day=Math.max(1,Math.min(28,+t.value||18));persist()}});
+const J=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).catch(()=>null);
+Promise.all(["picks","daily","history","learn","board","budget","settings"].map(f=>J(f+".json"))).then(([a,d,h,l,b,u,s])=>{
+P=a||{};D=d||{};H=h||[];LN=l||{};BD=b||{};BUD=u||{};
+if(s&&s.sports)S={...S,...s,sports:{...S.sports,...s.sports}};
+try{const loc=JSON.parse(LS.get("s_local")||"null");if(loc&&Date.now()-loc.t<600000)S=loc.s}catch(e){}  // a just-saved change shows at once while the site catches up
+draw()}).catch(()=>{$("#v").innerHTML='<div class="c">Could not load yet. Run the refresh job once, then reload.</div>'});
 </script></body></html>
