@@ -1,61 +1,14 @@
 {
- "generated": "2026-12-19T23:12:05.721890+00:00",
- "date": "2026-12-19",
+ "generated": "2026-12-20T02:58:23.332830+00:00",
+ "date": "2026-12-20",
+ "for_date": "2026-12-20",
+ "for_label": "Sunday, Dec 20",
  "bets": [
   {
    "kind": "single",
    "legs": [
     {
-     "id": "D|202612192312|8656fcbe77822d6ef8d0f33ed0424fda|h2h|Tampa Bay Lightning|None",
-     "event_id": "8656fcbe77822d6ef8d0f33ed0424fda",
-     "sport": "icehockey_nhl",
-     "fam": "nhl",
-     "sport_name": "NHL",
-     "event": "Tampa Bay Lightning @ Detroit Red Wings",
-     "start": "2026-12-20T22:10:00Z",
-     "market": "h2h",
-     "pick": "Tampa Bay Lightning",
-     "point": null,
-     "book": "FanDuel",
-     "price": -120,
-     "lines": {
-      "DraftKings": -135,
-      "FanDuel": -120
-     },
-     "fair_p": 0.5436,
-     "edge": -0.0019,
-     "books": 5,
-     "wx": null,
-     "wx_shift": 0,
-     "status": "pending",
-     "home": "Detroit Red Wings",
-     "away": "Tampa Bay Lightning",
-     "open_price": -120,
-     "open_point": null,
-     "now_price": -120,
-     "now_point": null,
-     "inj": null,
-     "inj_block": false,
-     "rest_pts": 0,
-     "rest_note": null,
-     "gwx": null,
-     "why": [
-      "5 sportsbooks average 54% for this; FanDuel pays as if it's 55%.",
-      "Best price: FanDuel -120, DraftKings -135."
-     ],
-     "ev": -0.0034
-    }
-   ],
-   "hit_prob": 0.5436,
-   "payout_per_1": 1.83,
-   "ev": -0.0034,
-   "label": "Lean"
-  },
-  {
-   "kind": "single",
-   "legs": [
-    {
-     "id": "D|202612192312|1cb23c83ae4af84cffcdae6b31d06e83|h2h|New York Giants|None",
+     "id": "D|202612200258|1cb23c83ae4af84cffcdae6b31d06e83|h2h|New York Giants|None",
      "event_id": "1cb23c83ae4af84cffcdae6b31d06e83",
      "sport": "americanfootball_nfl",
      "fam": "nfl",
@@ -66,22 +19,22 @@
      "pick": "New York Giants",
      "point": null,
      "book": "DraftKings",
-     "price": -144,
+     "price": -146,
      "lines": {
-      "DraftKings": -144,
+      "DraftKings": -146,
       "FanDuel": -156
      },
-     "fair_p": 0.5874,
-     "edge": -0.0027,
+     "fair_p": 0.5871,
+     "edge": -0.0064,
      "books": 9,
      "wx": null,
      "wx_shift": 0,
      "status": "pending",
      "home": "New York Giants",
      "away": "Cleveland Browns",
-     "open_price": -144,
+     "open_price": -146,
      "open_point": null,
-     "now_price": -144,
+     "now_price": -146,
      "now_point": null,
      "inj": null,
      "inj_block": false,
@@ -90,24 +43,70 @@
      "gwx": null,
      "why": [
       "9 sportsbooks average 59% for this; DraftKings pays as if it's 59%.",
-      "Best price: DraftKings -144, FanDuel -156."
+      "Best price: DraftKings -146, FanDuel -156."
      ],
-     "ev": -0.0047
+     "ev": -0.0108
     }
    ],
-   "hit_prob": 0.5874,
-   "payout_per_1": 1.69,
-   "ev": -0.0047,
+   "hit_prob": 0.5871,
+   "payout_per_1": 1.68,
+   "ev": -0.0108,
+   "label": "Lean"
+  },
+  {
+   "kind": "single",
+   "legs": [
+    {
+     "id": "D|202612200258|3b696c07ff6a1ef461d023a73db17584|h2h|Indianapolis Colts|None",
+     "event_id": "3b696c07ff6a1ef461d023a73db17584",
+     "sport": "americanfootball_nfl",
+     "fam": "nfl",
+     "sport_name": "NFL",
+     "event": "Indianapolis Colts @ Tennessee Titans",
+     "start": "2026-12-20T18:00:00Z",
+     "market": "h2h",
+     "pick": "Indianapolis Colts",
+     "point": null,
+     "book": "DraftKings",
+     "price": -105,
+     "lines": {
+      "DraftKings": -105,
+      "FanDuel": -108
+     },
+     "fair_p": 0.5005,
+     "edge": -0.0117,
+     "books": 6,
+     "wx": null,
+     "wx_shift": 0,
+     "status": "pending",
+     "home": "Tennessee Titans",
+     "away": "Indianapolis Colts",
+     "open_price": -105,
+     "open_point": null,
+     "now_price": -105,
+     "now_point": null,
+     "inj": null,
+     "inj_block": false,
+     "rest_pts": 0,
+     "rest_note": null,
+     "gwx": null,
+     "why": [
+      "6 sportsbooks average 50% for this; DraftKings pays as if it's 51%.",
+      "Best price: DraftKings -105, FanDuel -108."
+     ],
+     "ev": -0.0228
+    }
+   ],
+   "hit_prob": 0.5005,
+   "payout_per_1": 1.95,
+   "ev": -0.0228,
    "label": "Lean"
   }
  ],
  "note": "Weak slate: nothing cleared the confidence bar, so both are Leans. Skipping is a fine choice.",
  "bar": 0.58,
  "sports": [
-  "cbb",
-  "cfb",
   "nba",
-  "nfl",
-  "nhl"
+  "nfl"
  ]
 }

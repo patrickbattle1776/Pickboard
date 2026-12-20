@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T23:12:05.721890+00:00",
+ "generated": "2026-12-20T02:58:23.332830+00:00",
  "singles": [],
  "parlay": null,
  "board": [
@@ -44,45 +44,6 @@
    ]
   },
   {
-   "id": "1cb23c83ae4af84cffcdae6b31d06e83|h2h|New York Giants|None",
-   "event_id": "1cb23c83ae4af84cffcdae6b31d06e83",
-   "sport": "americanfootball_nfl",
-   "fam": "nfl",
-   "sport_name": "NFL",
-   "event": "Cleveland Browns @ New York Giants",
-   "start": "2026-12-20T18:00:00Z",
-   "market": "h2h",
-   "pick": "New York Giants",
-   "point": null,
-   "book": "DraftKings",
-   "price": -144,
-   "lines": {
-    "DraftKings": -144,
-    "FanDuel": -156
-   },
-   "fair_p": 0.5874,
-   "edge": -0.0027,
-   "books": 9,
-   "wx": null,
-   "wx_shift": 0,
-   "status": "pending",
-   "home": "New York Giants",
-   "away": "Cleveland Browns",
-   "open_price": -144,
-   "open_point": null,
-   "now_price": -144,
-   "now_point": null,
-   "inj": null,
-   "inj_block": false,
-   "rest_pts": 0,
-   "rest_note": null,
-   "gwx": null,
-   "why": [
-    "9 sportsbooks average 59% for this; DraftKings pays as if it's 59%.",
-    "Best price: DraftKings -144, FanDuel -156."
-   ]
-  },
-  {
    "id": "ca8982dccb6c3ae01525800317287f02|spreads|Indianapolis Colts|7.5",
    "event_id": "ca8982dccb6c3ae01525800317287f02",
    "sport": "americanfootball_nfl",
@@ -123,6 +84,45 @@
    ]
   },
   {
+   "id": "1cb23c83ae4af84cffcdae6b31d06e83|h2h|New York Giants|None",
+   "event_id": "1cb23c83ae4af84cffcdae6b31d06e83",
+   "sport": "americanfootball_nfl",
+   "fam": "nfl",
+   "sport_name": "NFL",
+   "event": "Cleveland Browns @ New York Giants",
+   "start": "2026-12-20T18:00:00Z",
+   "market": "h2h",
+   "pick": "New York Giants",
+   "point": null,
+   "book": "DraftKings",
+   "price": -146,
+   "lines": {
+    "DraftKings": -146,
+    "FanDuel": -156
+   },
+   "fair_p": 0.5871,
+   "edge": -0.0064,
+   "books": 9,
+   "wx": null,
+   "wx_shift": 0,
+   "status": "pending",
+   "home": "New York Giants",
+   "away": "Cleveland Browns",
+   "open_price": -146,
+   "open_point": null,
+   "now_price": -146,
+   "now_point": null,
+   "inj": null,
+   "inj_block": false,
+   "rest_pts": 0,
+   "rest_note": null,
+   "gwx": null,
+   "why": [
+    "9 sportsbooks average 59% for this; DraftKings pays as if it's 59%.",
+    "Best price: DraftKings -146, FanDuel -156."
+   ]
+  },
+  {
    "id": "5931eee49f5f2656a5344e1388a68816|h2h|Atlanta Falcons|None",
    "event_id": "5931eee49f5f2656a5344e1388a68816",
    "sport": "americanfootball_nfl",
@@ -136,11 +136,11 @@
    "book": "FanDuel",
    "price": 215,
    "lines": {
-    "DraftKings": 209,
+    "DraftKings": 208,
     "FanDuel": 215
    },
-   "fair_p": 0.3101,
-   "edge": -0.0074,
+   "fair_p": 0.3102,
+   "edge": -0.0073,
    "books": 9,
    "wx": null,
    "wx_shift": 0,
@@ -158,7 +158,7 @@
    "gwx": null,
    "why": [
     "9 sportsbooks average 31% for this; FanDuel pays as if it's 32%.",
-    "Best price: FanDuel +215, DraftKings +209."
+    "Best price: FanDuel +215, DraftKings +208."
    ]
   },
   {
@@ -277,42 +277,81 @@
    ]
   },
   {
-   "id": "126f27c71e8130ef87de0d137e833d9b|totals|Under|47.5",
-   "event_id": "126f27c71e8130ef87de0d137e833d9b",
+   "id": "2f4b1899c1c278947920e0254b682d90|h2h|Baltimore Ravens|None",
+   "event_id": "2f4b1899c1c278947920e0254b682d90",
    "sport": "americanfootball_nfl",
    "fam": "nfl",
    "sport_name": "NFL",
-   "event": "Buffalo Bills @ Denver Broncos",
-   "start": "2026-12-25T21:30:00Z",
-   "market": "totals",
-   "pick": "Under",
-   "point": 47.5,
-   "book": "DraftKings",
-   "price": -104,
+   "event": "Baltimore Ravens @ Pittsburgh Steelers",
+   "start": "2026-12-20T18:00:00Z",
+   "market": "h2h",
+   "pick": "Baltimore Ravens",
+   "point": null,
+   "book": "FanDuel",
+   "price": 124,
    "lines": {
-    "DraftKings": -104,
-    "FanDuel": -115
+    "DraftKings": 119,
+    "FanDuel": 124
    },
-   "fair_p": 0.5,
-   "edge": -0.0098,
-   "books": 5,
+   "fair_p": 0.4351,
+   "edge": -0.0113,
+   "books": 9,
    "wx": null,
    "wx_shift": 0,
    "status": "pending",
-   "home": "Denver Broncos",
-   "away": "Buffalo Bills",
-   "open_price": -104,
-   "open_point": 47.5,
-   "now_price": -104,
-   "now_point": 47.5,
+   "home": "Pittsburgh Steelers",
+   "away": "Baltimore Ravens",
+   "open_price": 124,
+   "open_point": null,
+   "now_price": 124,
+   "now_point": null,
    "inj": null,
    "inj_block": false,
    "rest_pts": 0,
    "rest_note": null,
    "gwx": null,
    "why": [
-    "5 sportsbooks average 50% for this; DraftKings pays as if it's 51%.",
-    "Best price: DraftKings -104, FanDuel -115."
+    "9 sportsbooks average 44% for this; FanDuel pays as if it's 45%.",
+    "Best price: FanDuel +124, DraftKings +119."
+   ]
+  },
+  {
+   "id": "3b696c07ff6a1ef461d023a73db17584|h2h|Indianapolis Colts|None",
+   "event_id": "3b696c07ff6a1ef461d023a73db17584",
+   "sport": "americanfootball_nfl",
+   "fam": "nfl",
+   "sport_name": "NFL",
+   "event": "Indianapolis Colts @ Tennessee Titans",
+   "start": "2026-12-20T18:00:00Z",
+   "market": "h2h",
+   "pick": "Indianapolis Colts",
+   "point": null,
+   "book": "DraftKings",
+   "price": -105,
+   "lines": {
+    "DraftKings": -105,
+    "FanDuel": -108
+   },
+   "fair_p": 0.5005,
+   "edge": -0.0117,
+   "books": 6,
+   "wx": null,
+   "wx_shift": 0,
+   "status": "pending",
+   "home": "Tennessee Titans",
+   "away": "Indianapolis Colts",
+   "open_price": -105,
+   "open_point": null,
+   "now_price": -105,
+   "now_point": null,
+   "inj": null,
+   "inj_block": false,
+   "rest_pts": 0,
+   "rest_note": null,
+   "gwx": null,
+   "why": [
+    "6 sportsbooks average 50% for this; DraftKings pays as if it's 51%.",
+    "Best price: DraftKings -105, FanDuel -108."
    ]
   },
   {
@@ -355,42 +394,42 @@
    ]
   },
   {
-   "id": "126f27c71e8130ef87de0d137e833d9b|totals|Over|47.5",
-   "event_id": "126f27c71e8130ef87de0d137e833d9b",
-   "sport": "americanfootball_nfl",
-   "fam": "nfl",
-   "sport_name": "NFL",
-   "event": "Buffalo Bills @ Denver Broncos",
-   "start": "2026-12-25T21:30:00Z",
-   "market": "totals",
-   "pick": "Over",
-   "point": 47.5,
+   "id": "8bf72d4cb8d7d39f79e05702829dedd9|h2h|Middle Tennessee Blue Raiders|None",
+   "event_id": "8bf72d4cb8d7d39f79e05702829dedd9",
+   "sport": "americanfootball_ncaaf",
+   "fam": "cfb",
+   "sport_name": "NCAAF",
+   "event": "Appalachian State Mountaineers @ Middle Tennessee Blue Raiders",
+   "start": "2026-12-21T16:00:00Z",
+   "market": "h2h",
+   "pick": "Middle Tennessee Blue Raiders",
+   "point": null,
    "book": "FanDuel",
-   "price": -105,
+   "price": 235,
    "lines": {
-    "DraftKings": -115,
-    "FanDuel": -105
+    "FanDuel": 235,
+    "DraftKings": 220
    },
-   "fair_p": 0.5,
-   "edge": -0.0122,
-   "books": 5,
+   "fair_p": 0.2985,
+   "edge": 0.0,
+   "books": 8,
    "wx": null,
    "wx_shift": 0,
    "status": "pending",
-   "home": "Denver Broncos",
-   "away": "Buffalo Bills",
-   "open_price": -105,
-   "open_point": 47.5,
-   "now_price": -105,
-   "now_point": 47.5,
+   "home": "Middle Tennessee Blue Raiders",
+   "away": "Appalachian State Mountaineers",
+   "open_price": 235,
+   "open_point": null,
+   "now_price": 235,
+   "now_point": null,
    "inj": null,
    "inj_block": false,
    "rest_pts": 0,
    "rest_note": null,
    "gwx": null,
    "why": [
-    "5 sportsbooks average 50% for this; FanDuel pays as if it's 51%.",
-    "Best price: FanDuel -105, DraftKings -115."
+    "8 sportsbooks average 30% for this; FanDuel pays as if it's 30%.",
+    "Best price: FanDuel +235, DraftKings +220."
    ]
   },
   {
@@ -433,6 +472,45 @@
    ]
   },
   {
+   "id": "ebb4c46adec63fa370e60207b51e0400|h2h|Toledo Rockets|None",
+   "event_id": "ebb4c46adec63fa370e60207b51e0400",
+   "sport": "americanfootball_ncaaf",
+   "fam": "cfb",
+   "sport_name": "NCAAF",
+   "event": "Toledo Rockets @ Georgia Southern Eagles",
+   "start": "2026-12-22T22:00:00Z",
+   "market": "h2h",
+   "pick": "Toledo Rockets",
+   "point": null,
+   "book": "FanDuel",
+   "price": 340,
+   "lines": {
+    "FanDuel": 340,
+    "DraftKings": 330
+   },
+   "fair_p": 0.2214,
+   "edge": -0.0058,
+   "books": 6,
+   "wx": null,
+   "wx_shift": 0,
+   "status": "pending",
+   "home": "Georgia Southern Eagles",
+   "away": "Toledo Rockets",
+   "open_price": 340,
+   "open_point": null,
+   "now_price": 340,
+   "now_point": null,
+   "inj": null,
+   "inj_block": false,
+   "rest_pts": 0,
+   "rest_note": null,
+   "gwx": null,
+   "why": [
+    "6 sportsbooks average 22% for this; FanDuel pays as if it's 23%.",
+    "Best price: FanDuel +340, DraftKings +330."
+   ]
+  },
+  {
    "id": "81b0c9d71581164c4ad3a7649eb2eb90|h2h|Illinois Fighting Illini|None",
    "event_id": "81b0c9d71581164c4ad3a7649eb2eb90",
    "sport": "americanfootball_ncaaf",
@@ -472,42 +550,40 @@
    ]
   },
   {
-   "id": "ebb4c46adec63fa370e60207b51e0400|h2h|Toledo Rockets|None",
-   "event_id": "ebb4c46adec63fa370e60207b51e0400",
+   "id": "8bf72d4cb8d7d39f79e05702829dedd9|spreads|Middle Tennessee Blue Raiders|6.5",
+   "event_id": "8bf72d4cb8d7d39f79e05702829dedd9",
    "sport": "americanfootball_ncaaf",
    "fam": "cfb",
    "sport_name": "NCAAF",
-   "event": "Toledo Rockets @ Georgia Southern Eagles",
-   "start": "2026-12-22T22:00:00Z",
-   "market": "h2h",
-   "pick": "Toledo Rockets",
-   "point": null,
+   "event": "Appalachian State Mountaineers @ Middle Tennessee Blue Raiders",
+   "start": "2026-12-21T16:00:00Z",
+   "market": "spreads",
+   "pick": "Middle Tennessee Blue Raiders",
+   "point": 6.5,
    "book": "FanDuel",
-   "price": 340,
+   "price": 106,
    "lines": {
-    "FanDuel": 340,
-    "DraftKings": 330
+    "FanDuel": 106
    },
-   "fair_p": 0.2206,
-   "edge": -0.0066,
-   "books": 6,
+   "fair_p": 0.4775,
+   "edge": -0.0079,
+   "books": 4,
    "wx": null,
    "wx_shift": 0,
    "status": "pending",
-   "home": "Georgia Southern Eagles",
-   "away": "Toledo Rockets",
-   "open_price": 340,
-   "open_point": null,
-   "now_price": 340,
-   "now_point": null,
+   "home": "Middle Tennessee Blue Raiders",
+   "away": "Appalachian State Mountaineers",
+   "open_price": 106,
+   "open_point": 6.5,
+   "now_price": 106,
+   "now_point": 6.5,
    "inj": null,
    "inj_block": false,
    "rest_pts": 0,
    "rest_note": null,
    "gwx": null,
    "why": [
-    "6 sportsbooks average 22% for this; FanDuel pays as if it's 23%.",
-    "Best price: FanDuel +340, DraftKings +330."
+    "4 sportsbooks average 48% for this; FanDuel pays as if it's 49%."
    ]
   },
   {
@@ -547,6 +623,45 @@
    "why": [
     "7 sportsbooks average 50% for this; DraftKings pays as if it's 50%.",
     "Best price: DraftKings -102, FanDuel -106."
+   ]
+  },
+  {
+   "id": "af8900e946a6840c2f6e9b3af9282d8e|h2h|UTSA Roadrunners|None",
+   "event_id": "af8900e946a6840c2f6e9b3af9282d8e",
+   "sport": "americanfootball_ncaaf",
+   "fam": "cfb",
+   "sport_name": "NCAAF",
+   "event": "UTSA Roadrunners @ Air Force Falcons",
+   "start": "2026-12-23T22:30:00Z",
+   "market": "h2h",
+   "pick": "UTSA Roadrunners",
+   "point": null,
+   "book": "DraftKings",
+   "price": 280,
+   "lines": {
+    "FanDuel": 265,
+    "DraftKings": 280
+   },
+   "fair_p": 0.2541,
+   "edge": -0.0091,
+   "books": 6,
+   "wx": null,
+   "wx_shift": 0,
+   "status": "pending",
+   "home": "Air Force Falcons",
+   "away": "UTSA Roadrunners",
+   "open_price": 280,
+   "open_point": null,
+   "now_price": 280,
+   "now_point": null,
+   "inj": null,
+   "inj_block": false,
+   "rest_pts": 0,
+   "rest_note": null,
+   "gwx": null,
+   "why": [
+    "6 sportsbooks average 25% for this; DraftKings pays as if it's 26%.",
+    "Best price: DraftKings +280, FanDuel +265."
    ]
   },
   {
@@ -628,45 +743,6 @@
    ]
   },
   {
-   "id": "8bf72d4cb8d7d39f79e05702829dedd9|h2h|Middle Tennessee Blue Raiders|None",
-   "event_id": "8bf72d4cb8d7d39f79e05702829dedd9",
-   "sport": "americanfootball_ncaaf",
-   "fam": "cfb",
-   "sport_name": "NCAAF",
-   "event": "Appalachian State Mountaineers @ Middle Tennessee Blue Raiders",
-   "start": "2026-12-21T16:00:00Z",
-   "market": "h2h",
-   "pick": "Middle Tennessee Blue Raiders",
-   "point": null,
-   "book": "DraftKings",
-   "price": 220,
-   "lines": {
-    "FanDuel": 210,
-    "DraftKings": 220
-   },
-   "fair_p": 0.3019,
-   "edge": -0.0106,
-   "books": 8,
-   "wx": null,
-   "wx_shift": 0,
-   "status": "pending",
-   "home": "Middle Tennessee Blue Raiders",
-   "away": "Appalachian State Mountaineers",
-   "open_price": 220,
-   "open_point": null,
-   "now_price": 220,
-   "now_point": null,
-   "inj": null,
-   "inj_block": false,
-   "rest_pts": 0,
-   "rest_note": null,
-   "gwx": null,
-   "why": [
-    "8 sportsbooks average 30% for this; DraftKings pays as if it's 31%.",
-    "Best price: DraftKings +220, FanDuel +210."
-   ]
-  },
-  {
    "id": "e69eb022c3cc916714a48e311539e72e|h2h|Virginia Cavaliers|None",
    "event_id": "e69eb022c3cc916714a48e311539e72e",
    "sport": "americanfootball_ncaaf",
@@ -704,86 +780,8 @@
     "5 sportsbooks average 44% for this; DraftKings pays as if it's 45%.",
     "Best price: DraftKings +120, FanDuel +114."
    ]
-  },
-  {
-   "id": "d677fdea16b36a6b8db435d9decff508|h2h|Arizona State Sun Devils|None",
-   "event_id": "d677fdea16b36a6b8db435d9decff508",
-   "sport": "americanfootball_ncaaf",
-   "fam": "cfb",
-   "sport_name": "NCAAF",
-   "event": "Arizona State Sun Devils @ Washington Huskies",
-   "start": "2026-12-23T01:30:00Z",
-   "market": "h2h",
-   "pick": "Arizona State Sun Devils",
-   "point": null,
-   "book": "DraftKings",
-   "price": 260,
-   "lines": {
-    "FanDuel": 250,
-    "DraftKings": 260
-   },
-   "fair_p": 0.2658,
-   "edge": -0.012,
-   "books": 6,
-   "wx": null,
-   "wx_shift": 0,
-   "status": "pending",
-   "home": "Washington Huskies",
-   "away": "Arizona State Sun Devils",
-   "open_price": 260,
-   "open_point": null,
-   "now_price": 260,
-   "now_point": null,
-   "inj": null,
-   "inj_block": false,
-   "rest_pts": 0,
-   "rest_note": null,
-   "gwx": null,
-   "why": [
-    "6 sportsbooks average 27% for this; DraftKings pays as if it's 28%.",
-    "Best price: DraftKings +260, FanDuel +250."
-   ]
-  },
-  {
-   "id": "1d8ed3ff037e6fa3ff36d672ef0468ee|totals|Over|45.5",
-   "event_id": "1d8ed3ff037e6fa3ff36d672ef0468ee",
-   "sport": "americanfootball_ncaaf",
-   "fam": "cfb",
-   "sport_name": "NCAAF",
-   "event": "Wyoming Cowboys @ Tulane Green Wave",
-   "start": "2026-12-24T19:30:00Z",
-   "market": "totals",
-   "pick": "Over",
-   "point": 45.5,
-   "book": "FanDuel",
-   "price": -104,
-   "lines": {
-    "FanDuel": -104,
-    "DraftKings": -108
-   },
-   "fair_p": 0.4972,
-   "edge": -0.0126,
-   "books": 8,
-   "wx": null,
-   "wx_shift": 0,
-   "status": "pending",
-   "home": "Tulane Green Wave",
-   "away": "Wyoming Cowboys",
-   "open_price": -104,
-   "open_point": 45.5,
-   "now_price": -104,
-   "now_point": 45.5,
-   "inj": null,
-   "inj_block": false,
-   "rest_pts": 0,
-   "rest_note": null,
-   "gwx": null,
-   "why": [
-    "8 sportsbooks average 50% for this; FanDuel pays as if it's 51%.",
-    "Best price: FanDuel -104, DraftKings -108."
-   ]
   }
  ],
  "scratched": [],
- "credits_left": 428
+ "credits_left": 412
 }
