@@ -1,4 +1,5 @@
 import os, json, datetime as dt, requests
+import ratings
 from weather import forecast, sched, adv, golf_forecast, seed_prior, form, finals, norm, SCHED, is_fbs
 import injuries
 
@@ -145,6 +146,13 @@ def ev_cands(ev, s, f, L):
         if f == "cbb" and key[0] == "h2h":
             sp = seed_prior(ev, key[1])
             if sp: fair = 0.85 * fair + 0.15 * sp; why.append(f"Seed history gives this side about {sp:.0%}.")
+        mp = None
+        if f in ratings.RATED and key[0] in ("h2h", "spreads", "totals"):
+            try: mdl = ratings.model(f, key, ev.get("home_team"), ev.get("away_team"))
+            except Exception as e: mdl = None; print("rating error", e)
+            if mdl:
+                mp, w, note = mdl
+                fair += max(-.05, min(.05, w * (mp - fair))); why.append(note)
         if gw and gw["sig"][0] >= 2: fair *= 0.93 if fair > 0.10 else 1.05
         if wx and key[0] == "totals":
             d = PPT[sk] * sh * L["weather_weight"]
@@ -165,7 +173,7 @@ def ev_cands(ev, s, f, L):
         res.append(dict(id=f"{ev['id']}|{key[0]}|{key[1]}|{key[2]}", event_id=ev["id"], sport=sk, fam=f, sport_name=s["title"],
             event=ev.get("home_team") and f"{ev['away_team']} @ {ev['home_team']}" or s["title"],
             start=ev["commence_time"], market=key[0], pick=key[1], point=key[2], book=book, price=price, lines=lines,
-            fair_p=round(fair, 4), edge=round(fair - imp(price), 4), books=len(p), wx=wx and wx["text"], wx_shift=round(sh, 2),
+            fair_p=round(fair, 4), model_p=mp and round(mp, 4), edge=round(fair - imp(price), 4), books=len(p), wx=wx and wx["text"], wx_shift=round(sh, 2),
             status="pending", home=ev.get("home_team"), away=ev.get("away_team"), open_price=price, open_point=key[2],
             now_price=price, now_point=key[2], inj=inj, inj_block=blk, rest_pts=round(rp, 2), rest_note=rnote if rp else None,
             gwx=gw and dict(text=gw["text"], sig=gw["sig"]), why=why))
