@@ -4,10 +4,10 @@
   "cfb": 1,
   "cbb": 1,
   "nba": true,
-  "nhl": true,
-  "mlb": true,
+  "nhl": 0,
+  "mlb": 0,
   "golf": 1,
-  "tennis": false
+  "tennis": 0
  },
  "paused": false,
  "pause_until": null,
