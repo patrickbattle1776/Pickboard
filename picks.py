@@ -171,20 +171,20 @@ def ev_cands(ev, s, f, L):
             gwx=gw and dict(text=gw["text"], sig=gw["sig"]), why=why))
     return res
 
-def candidates(L, S, fams, hours, capped=False):
+def candidates(L, S, fams, hours, capped=False, window=None):
     """Pull odds only for switched-on sports that have games in the window. Checking for games is free.
     capped=True (daily slip) also stops once today's credit allowance is spent, dropping the lowest-priority sports first."""
     out, pulled, skipped = [], set(), set()
     try: sports = get("/sports")
     except Exception as e: print("sports list failed", e); return out, pulled, skipped
-    end = NOW + dt.timedelta(hours=hours)
+    start, end = window if window else (NOW, NOW + dt.timedelta(hours=hours))
     sports = sorted(sports, key=lambda s: PRIORITY.index(fam_of(s["key"])) if fam_of(s["key"]) in PRIORITY else 99)
     for s in sports:
         f = fam_of(s["key"])
         if not f or f not in fams or not s["active"] or not can_pull(S): continue
         golf = f == "golf"
         if not golf:
-            try: soon = [e for e in get(f"/sports/{s['key']}/events") if NOW < parse(e["commence_time"]) < end]
+            try: soon = [e for e in get(f"/sports/{s['key']}/events") if start < parse(e["commence_time"]) < end]
             except Exception as e: print("events failed", s["key"], e); continue
             if not soon: continue
         if capped and spent_today() + (1 if f in ("golf", "tennis") else 3) > allowance(S):
@@ -195,11 +195,20 @@ def candidates(L, S, fams, hours, capped=False):
         except Exception as e: print("skip", s["key"], e); continue
         pulled.add(f)
         for ev in events:
-            lo = NOW - dt.timedelta(days=3) if golf else NOW  # golf can still be bet during the first days of a tournament
+            lo = NOW - dt.timedelta(days=3) if golf else start  # golf can still be bet during the first days of a tournament
             if lo < parse(ev["commence_time"]) < end:
                 try: out += ev_cands(ev, s, f, L)
                 except Exception as e: print("candidate error", ev.get("id"), e)
     return out, pulled, skipped
+
+def tomorrow_window():
+    """Games starting during tomorrow (Mountain time), so there is a full day to place the bets."""
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo("America/Denver"); t = NOW.astimezone(z).date() + dt.timedelta(days=1)
+    a = dt.datetime(t.year, t.month, t.day, tzinfo=z)
+    return a.astimezone(dt.timezone.utc), (a + dt.timedelta(days=1)).astimezone(dt.timezone.utc), t
+
+TRUST = dict(nhl=0.7, mlb=0.7)  # no goalie / starting-pitcher data yet, so shrink these toward 50%
 
 def save_boards(c, pulled):
     b = load("board.json", {})
@@ -241,6 +250,7 @@ def mk_bet(legs):
 
 def daily_slip(cands, L, wk_ids):
     bar = 0.58 + L.get("bar_bump", 0)
+    cands = [dict(x, fair_p=0.5 + (x["fair_p"] - 0.5) * TRUST[x["fam"]]) if x.get("fam") in TRUST else x for x in cands]
     c = [x for x in cands if x["market"] != "outrights" and not x.get("inj_block") and x["price"] >= -200
          and f"{x['sport']}|{x['market']}" not in L["blocked"]]
     for x in c: x["ev"] = round(x["fair_p"] * dec(x["price"]) - 1, 4)
@@ -485,7 +495,7 @@ def main():
         fresh = daily.get("generated") and (NOW - parse(daily["generated"])).total_seconds() < 3 * 3600
         fams = enabled - {"golf"}  # golf is outrights only, so it lives on the weekly slip
         if fams and can_pull(S) and not fresh:
-            c, pulled, skipped = candidates(L, S, fams, 30, capped=bool(sch))  # a manual run (no schedule) ignores the daily cap
+            c, pulled, skipped = candidates(L, S, fams, 30, capped=bool(sch), window=tomorrow_window()[:2])  # slip is for tomorrow; a manual run ignores the daily cap
             if not pulled and daily.get("bets") and daily.get("date") == TODAY:  # nothing pulled: keep the slip we already have
                 daily["note"] = "Today's credit allowance is used up, so this is the earlier slip. Picks for games that have started are marked."
             else:
@@ -505,7 +515,8 @@ def main():
                 if skipped:
                     cut = ", ".join(LABEL[f] for f in sorted(skipped, key=PRIORITY.index))
                     note = (note + " " if note else "") + f"Skipped {cut} today to protect your monthly credits."
-                daily = dict(generated=NOW.isoformat(), date=TODAY, bets=bets, note=note, bar=round(bar, 3), sports=sorted(pulled))
+                tw = tomorrow_window()[2]
+                daily = dict(generated=NOW.isoformat(), date=TODAY, for_date=tw.isoformat(), for_label=tw.strftime("%A, %b %-d"), bets=bets, note=note, bar=round(bar, 3), sports=sorted(pulled))
                 if bets: notify("Daily slip:\n" + "\n".join(f"{b['label']}: " + " + ".join(label(l) for l in b["legs"]) for b in bets))
         elif paused(S): daily["note"] = "Paused. No new daily picks until you turn it back on in Options."
 
