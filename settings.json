@@ -2,7 +2,7 @@
  "sports": {
   "nfl": 1,
   "cfb": 1,
-  "cbb": 1,
+  "cbb": 0,
   "nba": true,
   "nhl": 0,
   "mlb": 0,
