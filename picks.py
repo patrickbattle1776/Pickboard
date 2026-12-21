@@ -6,6 +6,9 @@ import injuries
 K = os.environ.get("ODDS_API_KEY", ""); API = "https://api.the-odds-api.com/v4"
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOW = dt.datetime.now(dt.timezone.utc); TODAY = NOW.strftime("%Y-%m-%d")
+from zoneinfo import ZoneInfo
+BDAY = NOW.astimezone(ZoneInfo("America/Denver")).strftime("%Y-%m-%d")  # credits are counted per Mountain-time day
+DIAG = dict(finals={}, unmatched=[])
 MINE = ("draftkings", "fanduel")
 LABEL = dict(nfl="NFL", cfb="NCAA Football", cbb="NCAA Basketball", nba="NBA", nhl="NHL", mlb="MLB", golf="PGA Golf", tennis="Tennis")
 KEYS = dict(nfl="americanfootball_nfl", cfb="americanfootball_ncaaf", cbb="basketball_ncaab", nba="basketball_nba", nhl="icehockey_nhl", mlb="baseball_mlb")
@@ -54,12 +57,12 @@ def get(path, fam=None, **q):
             try: CREDITS[k] = int(float(v))
             except ValueError: pass
     if fam and CREDITS.get("last"):
-        d = BUD.setdefault("log", {}).setdefault(TODAY, {}); d[fam] = d.get(fam, 0) + CREDITS["last"]
+        d = BUD.setdefault("log", {}).setdefault(BDAY, {}); d[fam] = d.get(fam, 0) + CREDITS["last"]
     return r.json()
 
 PRIORITY = ["nfl", "cfb", "nba", "cbb", "nhl", "mlb", "tennis", "golf"]  # who gets credits first on a busy day
 
-def spent_today(): return sum(BUD.get("log", {}).get(TODAY, {}).values())
+def spent_today(): return sum(BUD.get("log", {}).get(BDAY, {}).values())
 
 def allowance(S):
     """Credits the daily slip may spend today: what's left spread evenly over the days until reset, minus a reserve for the weekly slip."""
@@ -138,13 +141,15 @@ def ev_cands(ev, s, f, L):
         blk, pen, inj = inj_risk(ev, key, sk) if f in ("nfl", "cfb", "nba", "nhl") else (False, 0, None)
         if key[0] != "totals" or key[1] == "Over": fair -= pen
         if inj: why.append("Injury watch: " + inj)
-        rp = 0
+        rp = 0; ag = 0  # ag = independent reasons that back this side beyond the sportsbook average
         if key[0] in ("h2h", "spreads") and ap:
             rp = ap if key[1] == ev["home_team"] else -ap
             fair += 0.03 * rp * L["rest_weight"]
+            if rnote and rp > 0: ag += 1
             if rnote and rp: why.append(("Rest/travel favors this side: " if rp > 0 else "Rest/travel works against this side: ") + rnote)
         if f == "cbb" and key[0] == "h2h":
             sp = seed_prior(ev, key[1])
+            if sp and sp > fair0 + 0.02: ag += 1
             if sp: fair = 0.85 * fair + 0.15 * sp; why.append(f"Seed history gives this side about {sp:.0%}.")
         mp = None
         if f in ratings.RATED and key[0] in ("h2h", "spreads", "totals"):
@@ -152,17 +157,20 @@ def ev_cands(ev, s, f, L):
             except Exception as e: mdl = None; print("rating error", e)
             if mdl:
                 mp, w, note = mdl
+                if mp >= fair0 + 0.01: ag += 1
                 fair += max(-.05, min(.05, w * (mp - fair))); why.append(note)
         if gw and gw["sig"][0] >= 2: fair *= 0.93 if fair > 0.10 else 1.05
         if wx and key[0] == "totals":
             d = PPT[sk] * sh * L["weather_weight"]
             fair += d if key[1] == "Over" else -d
+            if abs(sh) >= 1.5 and key[1] == "Under": ag += 1
             if abs(sh) >= 1.5: why.append(f"Weather ({wx['text']}) should trim scoring, which helps the Under.")
         elif wx and key[0] == "spreads" and key[2] is not None:
             fair += (1 if key[2] > 0 else -1) * 0.0024 * abs(key[2]) * min(abs(sh) / 4, 1) * L["weather_weight"]
+            if abs(sh) >= 1.5 and key[2] > 0: ag += 1
             if abs(sh) >= 1.5 and key[2] > 0: why.append(f"Weather ({wx['text']}) compresses margins, which helps the underdog.")
         if f == "nfl" and key[0] == "spreads" and key[2] is not None and key[2] > 0 and key[2] in (3, 3.5, 7, 7.5):
-            fair += 0.012 if key[2] in (3, 3.5) else 0.008
+            fair += 0.012 if key[2] in (3, 3.5) else 0.008; ag += 1
             why.append(f"Underdog at +{key[2]:g} covers the key number {3 if key[2] in (3, 3.5) else 7}, where NFL games land most often.")
         if key[0] in ("h2h", "spreads") and key[1] in teams and f in KEYS:
             fm = form(sk, key[1])
@@ -170,10 +178,14 @@ def ev_cands(ev, s, f, L):
         if len(lines) > 1:
             why.append("Best price: " + ", ".join(f"{b} {v:+d}" for b, v in sorted(lines.items(), key=lambda kv: -kv[1])) + ".")
         if key[0] != "outrights": fair = max(.02, min(.98, fair))
+        walk = None
+        if key[0] != "outrights":  # the price where this stops being worth it
+            walk = round(-(fair / (1 - fair)) * 100) if fair >= .5 else round(((1 - fair) / fair) * 100)
+            why.append(f"Walk-away price: still worth it at {walk:+d} or better. If the number moves worse, pass.")
         res.append(dict(id=f"{ev['id']}|{key[0]}|{key[1]}|{key[2]}", event_id=ev["id"], sport=sk, fam=f, sport_name=s["title"],
             event=ev.get("home_team") and f"{ev['away_team']} @ {ev['home_team']}" or s["title"],
             start=ev["commence_time"], market=key[0], pick=key[1], point=key[2], book=book, price=price, lines=lines,
-            fair_p=round(fair, 4), model_p=mp and round(mp, 4), edge=round(fair - imp(price), 4), books=len(p), wx=wx and wx["text"], wx_shift=round(sh, 2),
+            fair_p=round(fair, 4), agree=ag, walk=walk, model_p=mp and round(mp, 4), edge=round(fair - imp(price), 4), books=len(p), wx=wx and wx["text"], wx_shift=round(sh, 2),
             status="pending", home=ev.get("home_team"), away=ev.get("away_team"), open_price=price, open_point=key[2],
             now_price=price, now_point=key[2], inj=inj, inj_block=blk, rest_pts=round(rp, 2), rest_note=rnote if rp else None,
             gwx=gw and dict(text=gw["text"], sig=gw["sig"]), why=why))
@@ -263,7 +275,7 @@ def daily_slip(cands, L, wk_ids):
          and f"{x['sport']}|{x['market']}" not in L["blocked"]]
     for x in c: x["ev"] = round(x["fair_p"] * dec(x["price"]) - 1, 4)
     sc = lambda x: x["fair_p"] + 2 * x["ev"]
-    strong = sorted([x for x in c if x["fair_p"] >= bar and x["ev"] >= 0.015], key=lambda x: -sc(x))
+    strong = sorted([x for x in c if x["fair_p"] >= bar and x["ev"] >= 0.015 and x.get("agree", 0) >= 1], key=lambda x: -sc(x))
     bets = [dict(mk_bet([x]), label="Pick") for x in strong[:8]]
     legs, seen = [], set()
     for x in strong:
@@ -292,12 +304,14 @@ def daily_slip(cands, L, wk_ids):
     shadow = sorted([x for x in c if x["id"] not in picked and x["fair_p"] >= 0.5], key=lambda x: -sc(x))[:8]
     for i, b in enumerate(chosen):
         b.pop("score", None)
+        ev_ = b["ev"]; ag_ = min(l.get("agree", 0) for l in b["legs"])
+        b["conf"] = 1 if b["label"] == "Lean" else 3 if ag_ >= 2 and ev_ >= 0.04 else 2  # 1-3 confidence
         for l in b["legs"]:
             if l["id"] in wk_ids: l["why"] = l["why"] + ["Also on this week's slip."]
     note = None
     if not c: note = "No games from your switched-on sports in the next 24 hours, or nothing in range."
     elif len(chosen) < 2: note = "Not enough bets in range for a full slip today."
-    elif all(b["label"] == "Lean" for b in chosen): note = "Weak slate: nothing cleared the confidence bar, so both are Leans. Skipping is a fine choice."
+    elif all(b["label"] == "Lean" for b in chosen): note = "Weak slate: nothing cleared the confidence bar, so both are Leans. A Pick needs the odds to agree AND at least one more independent reason. Skipping is a fine choice."
     return chosen, shadow, note, bar
 
 # ---------- grading (free, ESPN) ----------
@@ -311,7 +325,8 @@ def grade(h):
             if age > (24 * 6 if p["market"] == "outrights" else 48): p["status"] = "ungraded"
             continue
         if p["sport"] not in SCHED or age < 2: continue
-        for f in finals(p["sport"]):
+        fl = finals(p["sport"]); DIAG["finals"][p["sport"]] = len(fl)
+        for f in fl:
             if not (_hit(f["home"], norm(p.get("home") or "")) and _hit(f["away"], norm(p.get("away") or ""))): continue
             sc = {"home": f["hs"], "away": f["as_"]}
             if p["market"] == "totals":
@@ -325,6 +340,9 @@ def grade(h):
             p["status"] = "won" if miss > 0 else "push" if miss == 0 else "lost"; p["miss"] = round(miss, 1)
             if p["status"] == "lost": tag_loss(p, miss)
             break
+        else:
+            if age > 4: DIAG["unmatched"].append(f"{p.get('event')} ({p['sport']})")
+            if age > 96: p["status"] = "push"; p["void"] = True; p["tag"] = "no final score found (postponed?), counted as a push"
     return h
 
 def tag_loss(p, miss):
@@ -516,7 +534,7 @@ def main():
         fams = enabled - {"golf"}  # golf is outrights only, so it lives on the weekly slip
         if fams and can_pull(S) and not fresh:
             c, pulled, skipped = candidates(L, S, fams, 30, capped=bool(sch), window=tomorrow_window()[:2])  # slip is for tomorrow; a manual run ignores the daily cap
-            if not pulled and daily.get("bets") and daily.get("date") == TODAY:  # nothing pulled: keep the slip we already have
+            if not pulled and daily.get("bets") and daily.get("for_date") == tomorrow_window()[2].isoformat():  # nothing pulled: keep the slip we already have
                 daily["note"] = "Today's credit allowance is used up, so this is the earlier slip. Picks for games that have started are marked."
             else:
                 if pulled: save_boards(c, pulled)
@@ -541,6 +559,7 @@ def main():
         elif paused(S): daily["note"] = "Paused. No new daily picks until you turn it back on in Options."
 
     cur["credits_left"] = CREDITS.get("remaining", BUD.get("left"))
+    save("diag.json", dict(run=NOW.isoformat(), schedule=sch or "manual", finals=DIAG["finals"], unmatched=DIAG["unmatched"][:10]))
     save("picks.json", cur); save("daily.json", daily); save("history.json", hist[-6000:]); save("learn.json", L)
     write_budget(S, active)
 
