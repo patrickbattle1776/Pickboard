@@ -465,13 +465,25 @@ def notify(msg):  # optional free phone push via ntfy.sh (no account)
         except Exception: pass
 
 # ---------- main ----------
+def dedupe(hist):
+    """If the daily slip was rebuilt for the same game, only the newest copy counts toward your record."""
+    best = {}
+    for h in hist:
+        if h.get("slip") == "daily" and h.get("picked"):
+            k = h["id"].split("|", 2)[-1]
+            if k not in best or h.get("bet_id", "") > best[k].get("bet_id", ""): best[k] = h
+    for h in hist:
+        if h.get("slip") == "daily" and h.get("picked") and best.get(h["id"].split("|", 2)[-1]) is not h:
+            h["picked"] = False; h["superseded"] = True
+    return hist
+
 def main():
     global BUD
     S = settings(); BUD = load("budget.json", {})
     sch = os.environ.get("SCHEDULE", "")
     morning = sch != "0 22 * * *"; evening = sch != "0 14 * * *"  # 14:00 UTC = 7am Mountain, 22:00 UTC = 3pm Mountain
     dflt = dict(weather_weight=.4, rest_weight=.4, bias=0, blocked=[], report=[], clv=dict(n=0, toward=0), bar_bump=0)
-    hist = grade(load("history.json", []))
+    hist = grade(dedupe(load("history.json", [])))
     L = learn_update(hist, {**dflt, **load("learn.json", {})})
     cur = load("picks.json", {}); daily = load("daily.json", {})
     active = None
@@ -511,7 +523,7 @@ def main():
                 wk_ids = {l["id"] for l in cur.get("singles", []) + (cur.get("parlay") or {}).get("legs", [])}
                 bets, shadow, note, bar = daily_slip(c, L, wk_ids)
                 for h in hist:  # a rebuilt slip replaces any earlier one from today
-                    if h.get("slip") == "daily" and h.get("date") == TODAY and h["status"] == "pending": h["picked"] = False; h["superseded"] = True
+                    if h.get("slip") == "daily" and h["status"] == "pending" and (h.get("date") == TODAY or h.get("start", "")[:10] == tomorrow_window()[2].isoformat()): h["picked"] = False; h["superseded"] = True
                 stamp = NOW.strftime("%Y%m%d%H%M"); known = {p["id"] for p in hist}
                 for i, b in enumerate(bets):
                     for l in b["legs"]:
