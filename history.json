@@ -978,7 +978,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "BYU Cougars",
   "away": "Indiana Hoosiers",
   "open_price": -102,
@@ -991,7 +991,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "8bf72d4cb8d7d39f79e05702829dedd9|spreads|Middle Tennessee Blue Raiders|6.5",
@@ -1624,7 +1626,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Florida Gators",
   "away": "Grand Canyon Antelopes",
   "open_price": 570,
@@ -1637,7 +1639,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "7cfa00dd7d95cc658c36519e2b15b1a8|h2h|New Haven Chargers|None",
@@ -1656,7 +1660,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Stony Brook Seawolves",
   "away": "New Haven Chargers",
   "open_price": 1060,
@@ -1669,7 +1673,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "569694346a6a1329417d03c44b96b167|h2h|Georgia St Panthers|None",
@@ -1688,7 +1694,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Pittsburgh Panthers",
   "away": "Georgia St Panthers",
   "open_price": 1600,
@@ -1701,7 +1707,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "46febb90233375d1508b22fbc8ef2996|h2h|Iona Gaels|None",
@@ -1720,7 +1728,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Saint Mary's Gaels",
   "away": "Iona Gaels",
   "open_price": 2000,
@@ -1733,7 +1741,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "dee07cb3b0e0df9eef2e82c27a259419|h2h|Arkansas-Little Rock Trojans|None",
@@ -1752,7 +1762,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Kansas St Wildcats",
   "away": "Arkansas-Little Rock Trojans",
   "open_price": 760,
@@ -1765,7 +1775,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "238b57beee0bf01dbdb5f084320d68df|h2h|Weber State Wildcats|None",
@@ -1784,7 +1796,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "UC Santa Barbara Gauchos",
   "away": "Weber State Wildcats",
   "open_price": 1520,
@@ -1797,7 +1809,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "4483fabd636292a44c56df457b39c417|h2h|N Colorado Bears|None",
@@ -1816,7 +1830,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Charleston Cougars",
   "away": "N Colorado Bears",
   "open_price": 610,
@@ -1829,7 +1843,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "f485ce5b5b3e6151975ba1e73049cfa4|h2h|Southern Jaguars|None",
@@ -1848,7 +1864,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Pacific Tigers",
   "away": "Southern Jaguars",
   "open_price": 830,
@@ -1861,7 +1877,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "7df5dea7ee260cbc71bcfef48b7cdec9|h2h|Miss Valley St Delta Devils|None",
@@ -1880,7 +1898,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Tulane Green Wave",
   "away": "Miss Valley St Delta Devils",
   "open_price": 730,
@@ -1893,7 +1911,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "19720efd136dd38aac24f0a2d023c57d|h2h|SIU-Edwardsville Cougars|None",
@@ -1912,7 +1932,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Valparaiso Beacons",
   "away": "SIU-Edwardsville Cougars",
   "open_price": 650,
@@ -1925,7 +1945,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "7c354cc49c8d3fae19d521b4e5bd4991|h2h|Drake Bulldogs|None",
@@ -1944,7 +1966,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Davidson Wildcats",
   "away": "Drake Bulldogs",
   "open_price": 164,
@@ -1957,7 +1979,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "72176a8e6b8b224341dfc0a5823657ab|h2h|San Jos\u00e9 St Spartans|None",
@@ -1976,7 +2000,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Stanford Cardinal",
   "away": "San Jos\u00e9 St Spartans",
   "open_price": 530,
@@ -1989,7 +2013,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "f419909e722f1a1e28ff8fc2b917df5e|h2h|South Dakota Coyotes|None",
@@ -2040,7 +2066,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Air Force Falcons",
   "away": "Alabama St Hornets",
   "open_price": 385,
@@ -2053,7 +2079,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "238b57beee0bf01dbdb5f084320d68df|spreads|Weber State Wildcats|19.5",
@@ -2072,7 +2100,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "UC Santa Barbara Gauchos",
   "away": "Weber State Wildcats",
   "open_price": -102,
@@ -2085,7 +2113,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "b5a3f20449e902364f7a57c85db65d2e|h2h|Missouri Tigers|None",
@@ -2104,7 +2134,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Indiana Hoosiers",
   "away": "Missouri Tigers",
   "open_price": 343,
@@ -2117,7 +2147,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "64f7304dd5a2367d4f4327d48030b96f|h2h|New Mexico Lobos|None",
@@ -2136,7 +2168,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "UC Irvine Anteaters",
   "away": "New Mexico Lobos",
   "open_price": -182,
@@ -2149,7 +2181,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "c57627f6c207ae35a4470736529aa733|h2h|Eastern Kentucky Colonels|None",
@@ -2168,7 +2202,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Eastern Kentucky Colonels",
   "away": "South Dakota St Jackrabbits",
   "open_price": 136,
@@ -2181,7 +2215,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "f419909e722f1a1e28ff8fc2b917df5e|totals|Over|55.5",
@@ -2264,7 +2300,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Southern Illinois Salukis",
   "away": "Northern Iowa Panthers",
   "open_price": 275,
@@ -2277,7 +2313,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "d6ce04ddd33fe80074403475af1f3f5a|h2h|High Point Panthers|None",
@@ -2296,7 +2334,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "LSU Tigers",
   "away": "High Point Panthers",
   "open_price": 268,
@@ -2309,7 +2347,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "f0b8fb65277e65b9cb927e32cf35f623|spreads|Northern Iowa Panthers|7.5",
@@ -2328,7 +2368,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Southern Illinois Salukis",
   "away": "Northern Iowa Panthers",
   "open_price": -102,
@@ -2341,7 +2381,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "3fdceeb92fa970c7306e08a5f73d73a7|totals|Over|156.5",
@@ -2360,7 +2402,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Air Force Falcons",
   "away": "Alabama St Hornets",
   "open_price": -106,
@@ -2373,7 +2415,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "1aa8345a100bf9aa48d06c559fa549df|totals|Under|133.5",
@@ -2392,7 +2436,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Missouri St Bears",
   "away": "Iowa State Cyclones",
   "open_price": -105,
@@ -2405,7 +2449,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612190735|ad9e7de64b9213e3108c88985fab0bfa|h2h|Dayton Flyers|None",
@@ -6699,6 +6745,240 @@
   "ev": -0.0443,
   "slip": "daily",
   "date": "2026-12-22",
+  "picked": false
+ },
+ {
+  "id": "f1af9705dbd2bbe4f1555f080ad06ba2|spreads|Los Angeles Rams|3.5",
+  "event_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
+  "sport": "americanfootball_nfl",
+  "fam": "nfl",
+  "sport_name": "NFL",
+  "event": "Los Angeles Rams @ Seattle Seahawks",
+  "start": "2026-12-26T01:15:00Z",
+  "market": "spreads",
+  "pick": "Los Angeles Rams",
+  "point": 3.5,
+  "book": "DraftKings",
+  "price": -109,
+  "lines": {
+   "DraftKings": -109,
+   "FanDuel": -110
+  },
+  "fair_p": 0.5078,
+  "agree": 1,
+  "walk": -103,
+  "model_p": 0.4432,
+  "edge": -0.0137,
+  "books": 9,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Seattle Seahawks",
+  "away": "Los Angeles Rams",
+  "open_price": -109,
+  "open_point": 3.5,
+  "now_price": -109,
+  "now_point": 3.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "9 sportsbooks average 51% for this; DraftKings pays as if it's 52%.",
+   "My own rating (season scoring margin per game): Los Angeles Rams +4.2 vs Seattle Seahawks +7.6 with home edge, so it gives this side 44%. Small weight next to the sportsbooks.",
+   "Underdog at +3.5 covers the key number 3, where NFL games land most often.",
+   "Best price: DraftKings -109, FanDuel -110.",
+   "Walk-away price: still worth it at -103 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-23",
+  "picked": false
+ },
+ {
+  "id": "bf2ce709283431569460ec0071bc947b|h2h|Louisville Cardinals|None",
+  "event_id": "bf2ce709283431569460ec0071bc947b",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Louisville Cardinals @ Auburn Tigers",
+  "start": "2026-12-30T16:30:00Z",
+  "market": "h2h",
+  "pick": "Louisville Cardinals",
+  "point": null,
+  "book": "FanDuel",
+  "price": 235,
+  "lines": {
+   "FanDuel": 235,
+   "DraftKings": 220
+  },
+  "fair_p": 0.3445,
+  "agree": 1,
+  "walk": 190,
+  "model_p": 0.7391,
+  "edge": 0.046,
+  "books": 8,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Auburn Tigers",
+  "away": "Louisville Cardinals",
+  "open_price": 235,
+  "open_point": null,
+  "now_price": 235,
+  "now_point": null,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "8 sportsbooks average 29% for this; FanDuel pays as if it's 30%.",
+   "My own rating (season scoring margin per game): Louisville Cardinals +20.6 vs Auburn Tigers +7.9 with home edge, so it gives this side 74%. Small weight next to the sportsbooks.",
+   "Best price: FanDuel +235, DraftKings +220.",
+   "Walk-away price: still worth it at +190 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-23",
+  "picked": false
+ },
+ {
+  "id": "2e4a59a16f781cbe48729602229c826b|totals|Over|45.5",
+  "event_id": "2e4a59a16f781cbe48729602229c826b",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Penn State Nittany Lions @ Kentucky Wildcats",
+  "start": "2026-12-30T20:00:00Z",
+  "market": "totals",
+  "pick": "Over",
+  "point": 45.5,
+  "book": "DraftKings",
+  "price": -102,
+  "lines": {
+   "FanDuel": -105,
+   "DraftKings": -102
+  },
+  "fair_p": 0.5253,
+  "agree": 1,
+  "walk": -111,
+  "model_p": 0.9946,
+  "edge": 0.0203,
+  "books": 3,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Kentucky Wildcats",
+  "away": "Penn State Nittany Lions",
+  "open_price": -102,
+  "open_point": 45.5,
+  "now_price": -102,
+  "now_point": 45.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "3 sportsbooks average 49% for this; DraftKings pays as if it's 50%.",
+   "Both teams' scoring averages project about 81.2 total vs the 45.5 line, which gives this side 99%. Small weight.",
+   "Best price: DraftKings -102, FanDuel -105.",
+   "Walk-away price: still worth it at -111 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-23",
+  "picked": true
+ },
+ {
+  "id": "6c1917fc0261e4f15e82c480e4eccedc|totals|Over|57.5",
+  "event_id": "6c1917fc0261e4f15e82c480e4eccedc",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Houston Cougars @ Oregon Ducks",
+  "start": "2026-12-30T02:00:00Z",
+  "market": "totals",
+  "pick": "Over",
+  "point": 57.5,
+  "book": "DraftKings",
+  "price": -105,
+  "lines": {
+   "DraftKings": -105
+  },
+  "fair_p": 0.5323,
+  "agree": 1,
+  "walk": -114,
+  "model_p": 0.9481,
+  "edge": 0.0201,
+  "books": 3,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Oregon Ducks",
+  "away": "Houston Cougars",
+  "open_price": -105,
+  "open_point": 57.5,
+  "now_price": -105,
+  "now_point": 57.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "3 sportsbooks average 49% for this; DraftKings pays as if it's 51%.",
+   "Both teams' scoring averages project about 80.3 total vs the 57.5 line, which gives this side 95%. Small weight.",
+   "Walk-away price: still worth it at -114 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-23",
+  "picked": false
+ },
+ {
+  "id": "33c9688a56ae6199caaa2686d405f3c6|totals|Over|45.5",
+  "event_id": "33c9688a56ae6199caaa2686d405f3c6",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Liberty Flames @ New Mexico Lobos",
+  "start": "2026-12-24T02:00:00Z",
+  "market": "totals",
+  "pick": "Over",
+  "point": 45.5,
+  "book": "DraftKings",
+  "price": -102,
+  "lines": {
+   "FanDuel": -105,
+   "DraftKings": -102
+  },
+  "fair_p": 0.5248,
+  "agree": 1,
+  "walk": -110,
+  "model_p": 0.7961,
+  "edge": 0.0199,
+  "books": 7,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "New Mexico Lobos",
+  "away": "Liberty Flames",
+  "open_price": -102,
+  "open_point": 45.5,
+  "now_price": -102,
+  "now_point": 45.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "7 sportsbooks average 49% for this; DraftKings pays as if it's 50%.",
+   "Both teams' scoring averages project about 57.1 total vs the 45.5 line, which gives this side 80%. Small weight.",
+   "Best price: DraftKings -102, FanDuel -105.",
+   "Walk-away price: still worth it at -110 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-23",
   "picked": false
  }
 ]
