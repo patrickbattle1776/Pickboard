@@ -1,121 +1,12 @@
 {
- "generated": "2026-12-22T22:29:22.946052+00:00",
- "date": "2026-12-22",
- "for_date": "2026-12-23",
- "for_label": "Wednesday, Dec 23",
- "bets": [
-  {
-   "kind": "single",
-   "legs": [
-    {
-     "id": "D|202612222229|3194427132e289fee47770503fb20f06|spreads|Oregon State Beavers|-1.5",
-     "event_id": "3194427132e289fee47770503fb20f06",
-     "sport": "americanfootball_ncaaf",
-     "fam": "cfb",
-     "sport_name": "NCAAF",
-     "event": "Stanford Cardinal @ Oregon State Beavers",
-     "start": "2026-12-24T00:30:00Z",
-     "market": "spreads",
-     "pick": "Oregon State Beavers",
-     "point": -1.5,
-     "book": "DraftKings",
-     "price": -108,
-     "lines": {
-      "FanDuel": -114,
-      "DraftKings": -108
-     },
-     "fair_p": 0.5522,
-     "agree": 1,
-     "walk": -123,
-     "model_p": 0.9886,
-     "edge": 0.0329,
-     "books": 3,
-     "wx": null,
-     "wx_shift": 0,
-     "status": "pending",
-     "home": "Oregon State Beavers",
-     "away": "Stanford Cardinal",
-     "open_price": -108,
-     "open_point": -1.5,
-     "now_price": -108,
-     "now_point": -1.5,
-     "inj": null,
-     "inj_block": false,
-     "rest_pts": 0,
-     "rest_note": null,
-     "gwx": null,
-     "why": [
-      "3 sportsbooks average 50% for this; DraftKings pays as if it's 52%.",
-      "My own rating (season scoring margin per game): Oregon State Beavers +18.6 vs Stanford Cardinal -16.9 with home edge, so it gives this side 99%. Small weight next to the sportsbooks.",
-      "Best price: DraftKings -108, FanDuel -114.",
-      "Walk-away price: still worth it at -123 or better. If the number moves worse, pass."
-     ],
-     "ev": 0.0635
-    }
-   ],
-   "hit_prob": 0.5522,
-   "payout_per_1": 1.93,
-   "ev": 0.0635,
-   "label": "Lean",
-   "conf": 1
-  },
-  {
-   "kind": "single",
-   "legs": [
-    {
-     "id": "D|202612222229|f035cad2bdb8b19bf0938d18f4915676|totals|Over|48.5",
-     "event_id": "f035cad2bdb8b19bf0938d18f4915676",
-     "sport": "americanfootball_ncaaf",
-     "fam": "cfb",
-     "sport_name": "NCAAF",
-     "event": "Louisiana Ragin Cajuns @ Jacksonville State Gamecocks",
-     "start": "2026-12-23T19:00:00Z",
-     "market": "totals",
-     "pick": "Over",
-     "point": 48.5,
-     "book": "FanDuel",
-     "price": -112,
-     "lines": {
-      "FanDuel": -112
-     },
-     "fair_p": 0.5437,
-     "agree": 1,
-     "walk": -119,
-     "model_p": 0.9177,
-     "edge": 0.0154,
-     "books": 3,
-     "wx": null,
-     "wx_shift": 0,
-     "status": "pending",
-     "home": "Jacksonville State Gamecocks",
-     "away": "Louisiana Ragin Cajuns",
-     "open_price": -112,
-     "open_point": 48.5,
-     "now_price": -112,
-     "now_point": 48.5,
-     "inj": null,
-     "inj_block": false,
-     "rest_pts": 0,
-     "rest_note": null,
-     "gwx": null,
-     "why": [
-      "3 sportsbooks average 50% for this; FanDuel pays as if it's 53%.",
-      "Both teams' scoring averages project about 68.0 total vs the 48.5 line, which gives this side 92%. Small weight.",
-      "Walk-away price: still worth it at -119 or better. If the number moves worse, pass."
-     ],
-     "ev": 0.0291
-    }
-   ],
-   "hit_prob": 0.5437,
-   "payout_per_1": 1.89,
-   "ev": 0.0291,
-   "label": "Lean",
-   "conf": 1
-  }
- ],
- "note": "Weak slate: nothing cleared the confidence bar, so both are Leans. A Pick needs the odds to agree AND at least one more independent reason. Skipping is a fine choice. Skipped NBA today to protect your monthly credits.",
+ "generated": "2026-12-23T22:29:47.941271+00:00",
+ "date": "2026-12-23",
+ "for_date": "2026-12-24",
+ "for_label": "Thursday, Dec 24",
+ "bets": [],
+ "note": "Not enough bets in range for a full slip today. Skipped NCAA Football today to protect your monthly credits.",
  "bar": 0.58,
  "sports": [
-  "cfb"
+  "nfl"
  ]
 }

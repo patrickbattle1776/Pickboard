@@ -16,7 +16,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Philadelphia Eagles",
   "away": "Seattle Seahawks",
   "open_price": 570,
@@ -29,7 +29,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "3f226ec5402c6ec4d84a59be80c2fa67|h2h|Philadelphia Eagles|None",
@@ -752,7 +754,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Philadelphia Eagles",
   "away": "Seattle Seahawks",
   "open_price": -111,
@@ -765,7 +767,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "3b696c07ff6a1ef461d023a73db17584|h2h|Tennessee Titans|None",
@@ -816,7 +820,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Texas Longhorns",
   "away": "Boise State Broncos",
   "open_price": 720,
@@ -829,7 +833,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "8e52a80ab735764d2b74aa0eeeac9978|h2h|Cincinnati Bearcats|None",
@@ -1140,7 +1146,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Tennessee Volunteers",
   "away": "Iowa Hawkeyes",
   "open_price": 164,
@@ -1153,7 +1159,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "caa5491e80a29e45e2c769070ec1c5eb|h2h|Texas Tech Red Raiders|None",
@@ -2523,7 +2531,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Northeastern Huskies",
   "away": "Rhode Island Rams",
   "open_price": -166,
@@ -2547,7 +2555,9 @@
   "bet_kind": "single",
   "bet_label": "Lean",
   "dup": false,
-  "superseded": true
+  "superseded": true,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612190735|7dc75447d34388632fb0c1557ee919d0|h2h|BYU Cougars|None",
@@ -2703,7 +2713,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Chattanooga Mocs",
   "away": "Mercer Bears",
   "open_price": -176,
@@ -2723,7 +2733,9 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612190735|784568b1df055bf7eb8780c110d5e910|h2h|Buffalo Bills|None",
@@ -2791,7 +2803,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Samford Bulldogs",
   "away": "Wofford Terriers",
   "open_price": -192,
@@ -2811,7 +2823,9 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612190735|83cc97ecefcdf9ec705b9483e04f40d2|h2h|West Georgia Wolves|None",
@@ -2834,7 +2848,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "West Georgia Wolves",
   "away": "West Florida Argonauts",
   "open_price": -165,
@@ -2853,7 +2867,9 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612190735|d94a023332980f94da087d07618884ff|h2h|Tennessee Volunteers|None",
@@ -2877,7 +2893,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Tennessee Volunteers",
   "away": "Iowa Hawkeyes",
   "open_price": -198,
@@ -2897,7 +2913,9 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "bd13d00f06ad222b0a1b6ea4d0add763|spreads|Atlanta Falcons|3.5",
@@ -6311,11 +6329,12 @@
   "ev": 0.0635,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": true,
+  "picked": false,
   "bet_id": "202612222229-0",
   "bet_kind": "single",
   "bet_label": "Lean",
-  "dup": false
+  "dup": false,
+  "superseded": true
  },
  {
   "id": "D|202612222229|f035cad2bdb8b19bf0938d18f4915676|totals|Over|48.5",
@@ -6413,7 +6432,8 @@
   "ev": 0.0558,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "superseded": true
  },
  {
   "id": "D|202612222229|3194427132e289fee47770503fb20f06|totals|Over|64.5",
@@ -6461,7 +6481,8 @@
   "ev": 0.0301,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "superseded": true
  },
  {
   "id": "D|202612222229|af8900e946a6840c2f6e9b3af9282d8e|totals|Over|54.5",
@@ -6557,7 +6578,8 @@
   "ev": -0.0066,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "superseded": true
  },
  {
   "id": "D|202612222229|f035cad2bdb8b19bf0938d18f4915676|h2h|Louisiana Ragin Cajuns|None",
@@ -6699,7 +6721,8 @@
   "ev": -0.0703,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "superseded": true
  },
  {
   "id": "D|202612222229|af8900e946a6840c2f6e9b3af9282d8e|spreads|Air Force Falcons|-10.0",

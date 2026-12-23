@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T14:39:54.686449+00:00",
- "left": 354,
- "used": 146,
+ "updated": "2026-12-23T22:29:47.941271+00:00",
+ "left": 351,
+ "used": 149,
  "days_left": 26,
  "reset_day": 18,
  "floor": 25,
@@ -9,7 +9,7 @@
  "per_sport": {
   "nfl": {
    "label": "NFL",
-   "est_daily": 4.77,
+   "est_daily": 5.2,
    "in_season": true
   },
   "cfb": {
@@ -73,7 +73,7 @@
    "cfb": 6
   },
   "2026-12-23": {
-   "nfl": 3,
+   "nfl": 6,
    "cfb": 3
   }
  }
