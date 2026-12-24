@@ -11,10 +11,12 @@
  "bar_bump": 0,
  "weather_n": 0,
  "rest_n": 0,
- "tags": {},
+ "tags": {
+  "no final score found (postponed?), counted as a push": 3
+ },
  "calibration": [],
  "learned": [
   "Only 0 graded bets so far. It needs about 30 before it changes any weights, so early results are mostly data-gathering."
  ],
- "learned_at": "2026-12-24T14:37:39.681575+00:00"
+ "learned_at": "2026-12-24T22:28:43.928243+00:00"
 }

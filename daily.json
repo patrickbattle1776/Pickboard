@@ -1,10 +1,121 @@
 {
- "generated": "2026-12-23T22:29:47.941271+00:00",
- "date": "2026-12-23",
- "for_date": "2026-12-24",
- "for_label": "Thursday, Dec 24",
- "bets": [],
- "note": "Not enough bets in range for a full slip today. Skipped NCAA Football today to protect your monthly credits.",
+ "generated": "2026-12-24T22:28:43.928243+00:00",
+ "date": "2026-12-24",
+ "for_date": "2026-12-25",
+ "for_label": "Friday, Dec 25",
+ "bets": [
+  {
+   "kind": "single",
+   "legs": [
+    {
+     "id": "D|202612242228|2828c07018dfafbe96aba205809cc7ac|h2h|Chicago Bears|None",
+     "event_id": "2828c07018dfafbe96aba205809cc7ac",
+     "sport": "americanfootball_nfl",
+     "fam": "nfl",
+     "sport_name": "NFL",
+     "event": "Green Bay Packers @ Chicago Bears",
+     "start": "2026-12-25T18:00:00Z",
+     "market": "h2h",
+     "pick": "Chicago Bears",
+     "point": null,
+     "book": "DraftKings",
+     "price": -169,
+     "lines": {
+      "DraftKings": -169,
+      "FanDuel": -180
+     },
+     "fair_p": 0.6309,
+     "agree": 1,
+     "walk": -171,
+     "model_p": 0.6868,
+     "edge": 0.0027,
+     "books": 9,
+     "wx": null,
+     "wx_shift": 0,
+     "status": "pending",
+     "home": "Chicago Bears",
+     "away": "Green Bay Packers",
+     "open_price": -169,
+     "open_point": null,
+     "now_price": -169,
+     "now_point": null,
+     "inj": null,
+     "inj_block": false,
+     "rest_pts": 0,
+     "rest_note": null,
+     "gwx": null,
+     "why": [
+      "9 sportsbooks average 62% for this; DraftKings pays as if it's 63%.",
+      "My own rating (season scoring margin per game): Chicago Bears +6.2 vs Green Bay Packers +1.6 with home edge, so it gives this side 69%. Small weight next to the sportsbooks.",
+      "Best price: DraftKings -169, FanDuel -180.",
+      "Walk-away price: still worth it at -171 or better. If the number moves worse, pass."
+     ],
+     "ev": 0.0042
+    }
+   ],
+   "hit_prob": 0.6309,
+   "payout_per_1": 1.59,
+   "ev": 0.0042,
+   "label": "Lean",
+   "conf": 1
+  },
+  {
+   "kind": "single",
+   "legs": [
+    {
+     "id": "D|202612242228|126f27c71e8130ef87de0d137e833d9b|totals|Under|52.5",
+     "event_id": "126f27c71e8130ef87de0d137e833d9b",
+     "sport": "americanfootball_nfl",
+     "fam": "nfl",
+     "sport_name": "NFL",
+     "event": "Buffalo Bills @ Denver Broncos",
+     "start": "2026-12-25T21:30:00Z",
+     "market": "totals",
+     "pick": "Under",
+     "point": 52.5,
+     "book": "FanDuel",
+     "price": -105,
+     "lines": {
+      "DraftKings": -111,
+      "FanDuel": -105
+     },
+     "fair_p": 0.5077,
+     "agree": 1,
+     "walk": -103,
+     "model_p": 0.6093,
+     "edge": -0.0045,
+     "books": 9,
+     "wx": null,
+     "wx_shift": 0,
+     "status": "pending",
+     "home": "Denver Broncos",
+     "away": "Buffalo Bills",
+     "open_price": -105,
+     "open_point": 52.5,
+     "now_price": -105,
+     "now_point": 52.5,
+     "inj": null,
+     "inj_block": false,
+     "rest_pts": 0,
+     "rest_note": null,
+     "gwx": null,
+     "why": [
+      "9 sportsbooks average 50% for this; FanDuel pays as if it's 51%.",
+      "Both teams' scoring averages project about 48.9 total vs the 52.5 line, which gives this side 61%. Small weight.",
+      "Best price: FanDuel -105, DraftKings -111.",
+      "Walk-away price: still worth it at -103 or better. If the number moves worse, pass."
+     ],
+     "ev": -0.0088
+    }
+   ],
+   "hit_prob": 0.5077,
+   "payout_per_1": 1.95,
+   "ev": -0.0088,
+   "label": "Lean",
+   "conf": 1
+  }
+ ],
+ "note": "Weak slate: nothing cleared the confidence bar, so both are Leans. A Pick needs the odds to agree AND at least one more independent reason. Skipping is a fine choice. Skipped NBA today to protect your monthly credits.",
  "bar": 0.58,
  "sports": [
   "nfl"
