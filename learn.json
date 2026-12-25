@@ -1,9 +1,55 @@
 {
  "weather_weight": 0.4,
  "rest_weight": 0.4,
- "bias": 0,
- "blocked": [],
- "report": [],
+ "bias": -0.0763,
+ "blocked": [
+  "americanfootball_ncaaf|h2h",
+  "basketball_ncaab|h2h"
+ ],
+ "report": [
+  {
+   "label": "NFL",
+   "n": 39,
+   "hit": 0.385,
+   "exp": 0.515
+  },
+  {
+   "label": "h2h",
+   "n": 57,
+   "hit": 0.316,
+   "exp": 0.44
+  },
+  {
+   "label": "totals",
+   "n": 24,
+   "hit": 0.542,
+   "exp": 0.518
+  },
+  {
+   "label": "injury-flagged",
+   "n": 8,
+   "hit": 0.0,
+   "exp": 0.559
+  },
+  {
+   "label": "spreads",
+   "n": 31,
+   "hit": 0.452,
+   "exp": 0.518
+  },
+  {
+   "label": "NCAAF",
+   "n": 48,
+   "hit": 0.479,
+   "exp": 0.477
+  },
+  {
+   "label": "NCAAB",
+   "n": 18,
+   "hit": 0.167,
+   "exp": 0.351
+  }
+ ],
  "clv": {
   "n": 0,
   "toward": 0
@@ -12,11 +58,33 @@
  "weather_n": 0,
  "rest_n": 0,
  "tags": {
-  "no final score found (postponed?), counted as a push": 3
+  "bad read": 5
  },
- "calibration": [],
- "learned": [
-  "Only 0 graded bets so far. It needs about 30 before it changes any weights, so early results are mostly data-gathering."
+ "calibration": [
+  {
+   "band": "0%-50%",
+   "n": 43,
+   "hit": 0.256,
+   "exp": 0.347
+  },
+  {
+   "band": "50%-60%",
+   "n": 51,
+   "hit": 0.51,
+   "exp": 0.533
+  },
+  {
+   "band": "60%-70%",
+   "n": 17,
+   "hit": 0.412,
+   "exp": 0.628
+  }
  ],
- "learned_at": "2026-12-25T14:36:18.240624+00:00"
+ "learned": [
+  "Overall 45 of 112 hit (40%); the model expected about 48%.",
+  "Weakest: injury-flagged (0% vs 56% expected, 8 bets).",
+  "When it said 60%-70%, it hit 41% but expected 63%. Confidence is being corrected.",
+  "Losses so far: 5 bad read."
+ ],
+ "learned_at": "2026-12-25T20:14:09.256804+00:00"
 }

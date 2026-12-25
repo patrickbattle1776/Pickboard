@@ -16,7 +16,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Philadelphia Eagles",
   "away": "Seattle Seahawks",
   "open_price": 570,
@@ -30,8 +30,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -8.0,
+  "tag": "bad read",
+  "review": "Missed by 8. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "3f226ec5402c6ec4d84a59be80c2fa67|h2h|Philadelphia Eagles|None",
@@ -50,7 +52,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Philadelphia Eagles",
   "away": "Houston Texans",
   "open_price": 251,
@@ -63,7 +65,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -4.0,
+  "tag": "bad read",
+  "review": "Missed by 4. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "f1af9705dbd2bbe4f1555f080ad06ba2|totals|Under|40.5",
@@ -146,7 +151,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Carolina Panthers",
   "away": "Cincinnati Bengals",
   "open_price": 100,
@@ -160,8 +165,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -9.5,
+  "tag": "bad read",
+  "review": "Missed by 9.5. An injury flag (Darren Waller Doubtful, Samaje Perine Questionable) may have mattered more than the model counted."
  },
  {
   "id": "3f226ec5402c6ec4d84a59be80c2fa67|spreads|Philadelphia Eagles|6.5",
@@ -180,7 +187,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Philadelphia Eagles",
   "away": "Houston Texans",
   "open_price": -104,
@@ -193,7 +200,8 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": 2.5
  },
  {
   "id": "126f27c71e8130ef87de0d137e833d9b|totals|Under|47.5",
@@ -244,7 +252,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Las Vegas Raiders",
   "away": "Denver Broncos",
   "open_price": 100,
@@ -258,8 +266,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -6.0,
+  "tag": "bad read",
+  "review": "Missed by 6. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "126f27c71e8130ef87de0d137e833d9b|totals|Over|47.5",
@@ -342,7 +352,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Buffalo Bills",
   "away": "Chicago Bears",
   "open_price": -105,
@@ -356,8 +366,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 3.0
  },
  {
   "id": "784568b1df055bf7eb8780c110d5e910|totals|Under|56.5",
@@ -376,7 +386,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Buffalo Bills",
   "away": "Chicago Bears",
   "open_price": -105,
@@ -390,8 +400,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -5.5,
+  "tag": "bad read",
+  "review": "Missed by 5.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "2f4b1899c1c278947920e0254b682d90|h2h|Pittsburgh Steelers|None",
@@ -424,8 +436,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 0.0
  },
  {
   "id": "784568b1df055bf7eb8780c110d5e910|h2h|Buffalo Bills|None",
@@ -444,7 +456,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Buffalo Bills",
   "away": "Chicago Bears",
   "open_price": -156,
@@ -458,8 +470,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 6.0
  },
  {
   "id": "d8cd12e7684fa2aa39f5b188ef6e62e0|spreads|New York Jets|-5.5",
@@ -478,7 +490,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Arizona Cardinals",
   "away": "New York Jets",
   "open_price": -105,
@@ -492,8 +504,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 15.5
  },
  {
   "id": "3b696c07ff6a1ef461d023a73db17584|h2h|Indianapolis Colts|None",
@@ -512,7 +524,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Tennessee Titans",
   "away": "Indianapolis Colts",
   "open_price": -116,
@@ -526,8 +538,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -6.0,
+  "tag": "bad read",
+  "review": "Missed by 6. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "3b696c07ff6a1ef461d023a73db17584|spreads|Indianapolis Colts|-1.5",
@@ -546,7 +560,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Tennessee Titans",
   "away": "Indianapolis Colts",
   "open_price": -105,
@@ -560,8 +574,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -7.5,
+  "tag": "bad read",
+  "review": "Missed by 7.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "b2759105c27a25289ea1938f290c50fd|spreads|Kansas City Chiefs|-10.5",
@@ -580,7 +596,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Kansas City Chiefs",
   "away": "New England Patriots",
   "open_price": -110,
@@ -593,7 +609,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -13.5,
+  "tag": "bad read",
+  "review": "Missed by 13.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "126f27c71e8130ef87de0d137e833d9b|spreads|Denver Broncos|2.5",
@@ -644,7 +663,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Buffalo Bills",
   "away": "Chicago Bears",
   "open_price": 135,
@@ -658,8 +677,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -6.0,
+  "tag": "bad read",
+  "review": "Missed by 6. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "e15a91cebf3480ff0b93b4fbacb09797|spreads|Tampa Bay Buccaneers|-6.5",
@@ -678,7 +699,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Tampa Bay Buccaneers",
   "away": "New Orleans Saints",
   "open_price": -110,
@@ -692,8 +713,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -18.5,
+  "tag": "bad read",
+  "review": "Missed by 18.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "784568b1df055bf7eb8780c110d5e910|spreads|Chicago Bears|3.0",
@@ -712,7 +735,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Buffalo Bills",
   "away": "Chicago Bears",
   "open_price": -109,
@@ -726,8 +749,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -3.0,
+  "tag": "bad luck",
+  "review": "Lost by 3 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "000fc688beb4fc004ecdad115d9adb1c|spreads|Cincinnati Bengals|-3.5",
@@ -746,7 +771,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Carolina Panthers",
   "away": "Cincinnati Bengals",
   "open_price": 100,
@@ -760,8 +785,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -28.5,
+  "tag": "bad read",
+  "review": "Missed by 28.5. An injury flag (Samaje Perine Questionable) may have mattered more than the model counted."
  },
  {
   "id": "171aba127aaad3dcbe32a02fc194eb32|spreads|Philadelphia Eagles|11.5",
@@ -780,7 +807,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Philadelphia Eagles",
   "away": "Seattle Seahawks",
   "open_price": -111,
@@ -794,8 +821,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 3.5
  },
  {
   "id": "3b696c07ff6a1ef461d023a73db17584|h2h|Tennessee Titans|None",
@@ -814,7 +841,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Tennessee Titans",
   "away": "Indianapolis Colts",
   "open_price": -101,
@@ -828,8 +855,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 6.0
  },
  {
   "id": "72454370ae4133ce910736bd79a3035c|h2h|Boise State Broncos|None",
@@ -848,7 +875,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Texas Longhorns",
   "away": "Boise State Broncos",
   "open_price": 720,
@@ -862,8 +889,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -26.0,
+  "tag": "bad read",
+  "review": "Missed by 26. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "8e52a80ab735764d2b74aa0eeeac9978|h2h|Cincinnati Bearcats|None",
@@ -882,7 +911,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Alabama Crimson Tide",
   "away": "Cincinnati Bearcats",
   "open_price": 440,
@@ -896,8 +925,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -10.0,
+  "tag": "bad read",
+  "review": "Missed by 10. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "be5b68d6fff3371df67b57000711f8ea|h2h|Western Michigan Broncos|None",
@@ -916,7 +947,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Texas State Bobcats",
   "away": "Western Michigan Broncos",
   "open_price": 385,
@@ -929,7 +960,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -48.0,
+  "tag": "bad read",
+  "review": "Missed by 48. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "f035cad2bdb8b19bf0938d18f4915676|h2h|Jacksonville State Gamecocks|None",
@@ -948,7 +982,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Jacksonville State Gamecocks",
   "away": "Louisiana Ragin Cajuns",
   "open_price": 130,
@@ -961,7 +995,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -6.0,
+  "tag": "bad read",
+  "review": "Missed by 6. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "ebb4c46adec63fa370e60207b51e0400|h2h|Toledo Rockets|None",
@@ -980,7 +1017,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Georgia Southern Eagles",
   "away": "Toledo Rockets",
   "open_price": 330,
@@ -993,7 +1030,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -8.0,
+  "tag": "bad read",
+  "review": "Missed by 8. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "3a3e2a092374bb4b00bc443f3feb8abc|spreads|Indiana Hoosiers|-1.5",
@@ -1012,7 +1052,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "BYU Cougars",
   "away": "Indiana Hoosiers",
   "open_price": -102,
@@ -1026,8 +1066,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -11.5,
+  "tag": "bad read",
+  "review": "Missed by 11.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "8bf72d4cb8d7d39f79e05702829dedd9|spreads|Middle Tennessee Blue Raiders|6.5",
@@ -1046,7 +1088,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "ungraded",
   "home": "Middle Tennessee Blue Raiders",
   "away": "Appalachian State Mountaineers",
   "open_price": 100,
@@ -1059,7 +1101,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found, not counted"
  },
  {
   "id": "d677fdea16b36a6b8db435d9decff508|h2h|Arizona State Sun Devils|None",
@@ -1078,7 +1122,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Washington Huskies",
   "away": "Arizona State Sun Devils",
   "open_price": 250,
@@ -1091,7 +1135,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -18.0,
+  "tag": "bad read",
+  "review": "Missed by 18. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "af8900e946a6840c2f6e9b3af9282d8e|h2h|UTSA Roadrunners|None",
@@ -1110,7 +1157,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Air Force Falcons",
   "away": "UTSA Roadrunners",
   "open_price": 270,
@@ -1123,7 +1170,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -24.0,
+  "tag": "bad read",
+  "review": "Missed by 24. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "8bf72d4cb8d7d39f79e05702829dedd9|h2h|Middle Tennessee Blue Raiders|None",
@@ -1142,7 +1192,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "ungraded",
   "home": "Middle Tennessee Blue Raiders",
   "away": "Appalachian State Mountaineers",
   "open_price": 210,
@@ -1155,7 +1205,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found, not counted"
  },
  {
   "id": "d94a023332980f94da087d07618884ff|h2h|Iowa Hawkeyes|None",
@@ -1174,7 +1226,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Tennessee Volunteers",
   "away": "Iowa Hawkeyes",
   "open_price": 164,
@@ -1188,8 +1240,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 1.0
  },
  {
   "id": "caa5491e80a29e45e2c769070ec1c5eb|h2h|Texas Tech Red Raiders|None",
@@ -1208,7 +1260,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Miami Hurricanes",
   "away": "Texas Tech Red Raiders",
   "open_price": 225,
@@ -1222,8 +1274,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -2.0,
+  "tag": "bad luck",
+  "review": "Lost by 2 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "3194427132e289fee47770503fb20f06|h2h|Stanford Cardinal|None",
@@ -1242,7 +1296,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Oregon State Beavers",
   "away": "Stanford Cardinal",
   "open_price": 114,
@@ -1255,7 +1309,8 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": 15.0
  },
  {
   "id": "1d8ed3ff037e6fa3ff36d672ef0468ee|totals|Over|45.5",
@@ -1274,7 +1329,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Tulane Green Wave",
   "away": "Wyoming Cowboys",
   "open_price": -104,
@@ -1287,7 +1342,8 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": 14.5
  },
  {
   "id": "33c9688a56ae6199caaa2686d405f3c6|totals|Under|43.5",
@@ -1306,7 +1362,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "New Mexico Lobos",
   "away": "Liberty Flames",
   "open_price": -102,
@@ -1319,7 +1375,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -10.5,
+  "tag": "bad read",
+  "review": "Missed by 10.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "8e52a80ab735764d2b74aa0eeeac9978|totals|Over|55.5",
@@ -1338,7 +1397,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Alabama Crimson Tide",
   "away": "Cincinnati Bearcats",
   "open_price": -102,
@@ -1352,8 +1411,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 8.5
  },
  {
   "id": "e69eb022c3cc916714a48e311539e72e|totals|Over|43.5",
@@ -1404,7 +1463,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "ungraded",
   "home": "Middle Tennessee Blue Raiders",
   "away": "Appalachian State Mountaineers",
   "open_price": -105,
@@ -1417,7 +1476,9 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found, not counted"
  },
  {
   "id": "8e52a80ab735764d2b74aa0eeeac9978|totals|Under|55.5",
@@ -1436,7 +1497,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Alabama Crimson Tide",
   "away": "Cincinnati Bearcats",
   "open_price": -110,
@@ -1450,8 +1511,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -8.5,
+  "tag": "bad read",
+  "review": "Missed by 8.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "ebb4c46adec63fa370e60207b51e0400|spreads|Toledo Rockets|10.5",
@@ -1470,7 +1533,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Georgia Southern Eagles",
   "away": "Toledo Rockets",
   "open_price": -105,
@@ -1483,7 +1546,8 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": 2.5
  },
  {
   "id": "ebb4c46adec63fa370e60207b51e0400|totals|Over|53.5",
@@ -1502,7 +1566,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Georgia Southern Eagles",
   "away": "Toledo Rockets",
   "open_price": -110,
@@ -1515,7 +1579,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -19.5,
+  "tag": "bad read",
+  "review": "Missed by 19.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "33c9688a56ae6199caaa2686d405f3c6|totals|Over|43.5",
@@ -1534,7 +1601,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "New Mexico Lobos",
   "away": "Liberty Flames",
   "open_price": -110,
@@ -1547,7 +1614,8 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": 10.5
  },
  {
   "id": "8e52a80ab735764d2b74aa0eeeac9978|spreads|Alabama Crimson Tide|-14.0",
@@ -1566,7 +1634,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Alabama Crimson Tide",
   "away": "Cincinnati Bearcats",
   "open_price": -105,
@@ -1580,8 +1648,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -4.0,
+  "tag": "bad read",
+  "review": "Missed by 4. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "6fd97de30fbff4a569670f4fd117c34f|totals|Over|50.5",
@@ -1600,7 +1670,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "UNLV Rebels",
   "away": "San Diego State Aztecs",
   "open_price": -110,
@@ -1613,7 +1683,8 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": 21.5
  },
  {
   "id": "f009fa70a49dbbb086cac6fd37683994|spreads|Delaware Blue Hens|-3.0",
@@ -1632,7 +1703,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Miami (OH) RedHawks",
   "away": "Delaware Blue Hens",
   "open_price": -105,
@@ -1645,7 +1716,10 @@
   "rest_note": null,
   "gwx": null,
   "week": "2026-12-18",
-  "picked": false
+  "picked": false,
+  "miss": -22.0,
+  "tag": "bad read",
+  "review": "Missed by 22. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "60a48c5a37aca1cc622e076146d2f8e7|h2h|Grand Canyon Antelopes|None",
@@ -1664,7 +1738,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Florida Gators",
   "away": "Grand Canyon Antelopes",
   "open_price": 570,
@@ -1679,7 +1753,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "7cfa00dd7d95cc658c36519e2b15b1a8|h2h|New Haven Chargers|None",
@@ -1698,7 +1772,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Stony Brook Seawolves",
   "away": "New Haven Chargers",
   "open_price": 1060,
@@ -1712,8 +1786,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -33.0,
+  "tag": "bad read",
+  "review": "Missed by 33. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "569694346a6a1329417d03c44b96b167|h2h|Georgia St Panthers|None",
@@ -1732,7 +1808,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Pittsburgh Panthers",
   "away": "Georgia St Panthers",
   "open_price": 1600,
@@ -1747,7 +1823,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "46febb90233375d1508b22fbc8ef2996|h2h|Iona Gaels|None",
@@ -1766,7 +1842,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Saint Mary's Gaels",
   "away": "Iona Gaels",
   "open_price": 2000,
@@ -1780,8 +1856,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -8.0,
+  "tag": "bad read",
+  "review": "Missed by 8. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "dee07cb3b0e0df9eef2e82c27a259419|h2h|Arkansas-Little Rock Trojans|None",
@@ -1800,7 +1878,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Kansas St Wildcats",
   "away": "Arkansas-Little Rock Trojans",
   "open_price": 760,
@@ -1815,7 +1893,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "238b57beee0bf01dbdb5f084320d68df|h2h|Weber State Wildcats|None",
@@ -1834,7 +1912,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "UC Santa Barbara Gauchos",
   "away": "Weber State Wildcats",
   "open_price": 1520,
@@ -1848,8 +1926,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -24.0,
+  "tag": "bad read",
+  "review": "Missed by 24. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "4483fabd636292a44c56df457b39c417|h2h|N Colorado Bears|None",
@@ -1868,7 +1948,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Charleston Cougars",
   "away": "N Colorado Bears",
   "open_price": 610,
@@ -1882,8 +1962,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -7.0,
+  "tag": "bad read",
+  "review": "Missed by 7. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "f485ce5b5b3e6151975ba1e73049cfa4|h2h|Southern Jaguars|None",
@@ -1902,7 +1984,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Pacific Tigers",
   "away": "Southern Jaguars",
   "open_price": 830,
@@ -1916,8 +1998,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -5.0,
+  "tag": "bad read",
+  "review": "Missed by 5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "7df5dea7ee260cbc71bcfef48b7cdec9|h2h|Miss Valley St Delta Devils|None",
@@ -1936,7 +2020,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Tulane Green Wave",
   "away": "Miss Valley St Delta Devils",
   "open_price": 730,
@@ -1951,7 +2035,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "19720efd136dd38aac24f0a2d023c57d|h2h|SIU-Edwardsville Cougars|None",
@@ -1970,7 +2054,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Valparaiso Beacons",
   "away": "SIU-Edwardsville Cougars",
   "open_price": 650,
@@ -1984,8 +2068,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -4.0,
+  "tag": "bad read",
+  "review": "Missed by 4. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "7c354cc49c8d3fae19d521b4e5bd4991|h2h|Drake Bulldogs|None",
@@ -2004,7 +2090,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Davidson Wildcats",
   "away": "Drake Bulldogs",
   "open_price": 164,
@@ -2018,8 +2104,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -11.0,
+  "tag": "bad read",
+  "review": "Missed by 11. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "72176a8e6b8b224341dfc0a5823657ab|h2h|San Jos\u00e9 St Spartans|None",
@@ -2038,7 +2126,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Stanford Cardinal",
   "away": "San Jos\u00e9 St Spartans",
   "open_price": 530,
@@ -2053,7 +2141,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "f419909e722f1a1e28ff8fc2b917df5e|h2h|South Dakota Coyotes|None",
@@ -2104,7 +2192,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Air Force Falcons",
   "away": "Alabama St Hornets",
   "open_price": 385,
@@ -2119,7 +2207,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "238b57beee0bf01dbdb5f084320d68df|spreads|Weber State Wildcats|19.5",
@@ -2138,7 +2226,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "UC Santa Barbara Gauchos",
   "away": "Weber State Wildcats",
   "open_price": -102,
@@ -2152,8 +2240,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -4.5,
+  "tag": "bad read",
+  "review": "Missed by 4.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "b5a3f20449e902364f7a57c85db65d2e|h2h|Missouri Tigers|None",
@@ -2172,7 +2262,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Indiana Hoosiers",
   "away": "Missouri Tigers",
   "open_price": 343,
@@ -2186,8 +2276,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -35.0,
+  "tag": "bad read",
+  "review": "Missed by 35. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "64f7304dd5a2367d4f4327d48030b96f|h2h|New Mexico Lobos|None",
@@ -2206,7 +2298,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "UC Irvine Anteaters",
   "away": "New Mexico Lobos",
   "open_price": -182,
@@ -2220,8 +2312,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -9.0,
+  "tag": "bad read",
+  "review": "Missed by 9. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "c57627f6c207ae35a4470736529aa733|h2h|Eastern Kentucky Colonels|None",
@@ -2240,7 +2334,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Eastern Kentucky Colonels",
   "away": "South Dakota St Jackrabbits",
   "open_price": 136,
@@ -2255,7 +2349,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "f419909e722f1a1e28ff8fc2b917df5e|totals|Over|55.5",
@@ -2338,7 +2432,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Southern Illinois Salukis",
   "away": "Northern Iowa Panthers",
   "open_price": 275,
@@ -2352,8 +2446,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -3.0,
+  "tag": "bad luck",
+  "review": "Lost by 3 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "d6ce04ddd33fe80074403475af1f3f5a|h2h|High Point Panthers|None",
@@ -2372,7 +2468,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "LSU Tigers",
   "away": "High Point Panthers",
   "open_price": 268,
@@ -2386,8 +2482,10 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -39.0,
+  "tag": "bad read",
+  "review": "Missed by 39. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "f0b8fb65277e65b9cb927e32cf35f623|spreads|Northern Iowa Panthers|7.5",
@@ -2406,7 +2504,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Southern Illinois Salukis",
   "away": "Northern Iowa Panthers",
   "open_price": -102,
@@ -2420,8 +2518,8 @@
   "gwx": null,
   "week": "2026-12-18",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 4.5
  },
  {
   "id": "3fdceeb92fa970c7306e08a5f73d73a7|totals|Over|156.5",
@@ -2440,7 +2538,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Air Force Falcons",
   "away": "Alabama St Hornets",
   "open_price": -106,
@@ -2455,7 +2553,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "1aa8345a100bf9aa48d06c559fa549df|totals|Under|133.5",
@@ -2474,7 +2572,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Missouri St Bears",
   "away": "Iowa State Cyclones",
   "open_price": -105,
@@ -2489,7 +2587,7 @@
   "week": "2026-12-18",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "D|202612190735|ad9e7de64b9213e3108c88985fab0bfa|h2h|Dayton Flyers|None",
@@ -2513,7 +2611,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Liberty Flames",
   "away": "Dayton Flyers",
   "open_price": -106,
@@ -2538,8 +2636,10 @@
   "bet_label": "Lean",
   "dup": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -4.0,
+  "tag": "bad read",
+  "review": "Missed by 4. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612190735|196a7ef8299d841014dbdbc938adbffa|h2h|Rhode Island Rams|None",
@@ -2563,7 +2663,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Northeastern Huskies",
   "away": "Rhode Island Rams",
   "open_price": -166,
@@ -2588,8 +2688,8 @@
   "bet_label": "Lean",
   "dup": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 11.0
  },
  {
   "id": "D|202612190735|7dc75447d34388632fb0c1557ee919d0|h2h|BYU Cougars|None",
@@ -2613,7 +2713,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "San Diego St Aztecs",
   "away": "BYU Cougars",
   "open_price": -200,
@@ -2635,7 +2735,7 @@
   "picked": false,
   "superseded": true,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "D|202612190735|f2b1785fd856b66d8bff2c9364f218e8|h2h|Utah Utes|None",
@@ -2659,7 +2759,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Utah Utes",
   "away": "Sam Houston St Bearkats",
   "open_price": -188,
@@ -2681,7 +2781,7 @@
   "picked": false,
   "superseded": true,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "D|202612190735|eb144fd68b70fe42e639abfb73c195cd|h2h|Atlanta Hawks|None",
@@ -2705,7 +2805,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Atlanta Hawks",
   "away": "Orlando Magic",
   "open_price": -179,
@@ -2726,8 +2826,8 @@
   "date": "2026-12-19",
   "picked": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 8.0
  },
  {
   "id": "D|202612190735|5c0f781189234f465ff6ef071176b766|h2h|Chattanooga Mocs|None",
@@ -2751,7 +2851,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Chattanooga Mocs",
   "away": "Mercer Bears",
   "open_price": -176,
@@ -2772,8 +2872,10 @@
   "date": "2026-12-19",
   "picked": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -6.0,
+  "tag": "bad read",
+  "review": "Missed by 6. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612190735|784568b1df055bf7eb8780c110d5e910|h2h|Buffalo Bills|None",
@@ -2797,7 +2899,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Buffalo Bills",
   "away": "Chicago Bears",
   "open_price": -172,
@@ -2818,8 +2920,8 @@
   "date": "2026-12-19",
   "picked": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 6.0
  },
  {
   "id": "D|202612190735|ccf762b42d80904b6f199b6f003ab18a|h2h|Samford Bulldogs|None",
@@ -2843,7 +2945,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Samford Bulldogs",
   "away": "Wofford Terriers",
   "open_price": -192,
@@ -2864,8 +2966,10 @@
   "date": "2026-12-19",
   "picked": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -2.0,
+  "tag": "bad luck",
+  "review": "Lost by 2 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "D|202612190735|83cc97ecefcdf9ec705b9483e04f40d2|h2h|West Georgia Wolves|None",
@@ -2888,7 +2992,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "West Georgia Wolves",
   "away": "West Florida Argonauts",
   "open_price": -165,
@@ -2908,8 +3012,8 @@
   "date": "2026-12-19",
   "picked": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 8.0
  },
  {
   "id": "D|202612190735|d94a023332980f94da087d07618884ff|h2h|Tennessee Volunteers|None",
@@ -2933,7 +3037,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Tennessee Volunteers",
   "away": "Iowa Hawkeyes",
   "open_price": -198,
@@ -2954,8 +3058,10 @@
   "date": "2026-12-19",
   "picked": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -1.0,
+  "tag": "bad luck",
+  "review": "Lost by 1 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "bd13d00f06ad222b0a1b6ea4d0add763|spreads|Atlanta Falcons|3.5",
@@ -3022,7 +3128,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "New York Giants",
   "away": "Cleveland Browns",
   "open_price": -144,
@@ -3041,8 +3147,8 @@
   "slip": "weekly",
   "week": "2026-12-19",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 8.0
  },
  {
   "id": "ca8982dccb6c3ae01525800317287f02|spreads|Indianapolis Colts|7.5",
@@ -3109,7 +3215,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Washington Commanders",
   "away": "Atlanta Falcons",
   "open_price": 215,
@@ -3128,8 +3234,8 @@
   "slip": "weekly",
   "week": "2026-12-19",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 1.0
  },
  {
   "id": "0f23afce92c2f0af28973c0a7533763e|h2h|Baltimore Ravens|None",
@@ -3405,7 +3511,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Detroit Red Wings",
   "away": "Tampa Bay Lightning",
   "open_price": -120,
@@ -3429,8 +3535,10 @@
   "bet_kind": "single",
   "bet_label": "Lean",
   "dup": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -3.0,
+  "tag": "bad read",
+  "review": "Missed by 3. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612192312|1cb23c83ae4af84cffcdae6b31d06e83|h2h|New York Giants|None",
@@ -3454,7 +3562,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "New York Giants",
   "away": "Cleveland Browns",
   "open_price": -144,
@@ -3479,8 +3587,8 @@
   "bet_label": "Lean",
   "dup": false,
   "superseded": true,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 8.0
  },
  {
   "id": "D|202612192312|29211b6e78461220a2833184233f70e5|h2h|Houston Texans|None",
@@ -3504,7 +3612,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Houston Texans",
   "away": "Jacksonville Jaguars",
   "open_price": -200,
@@ -3524,8 +3632,10 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -6.0,
+  "tag": "bad read",
+  "review": "Missed by 6. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612192312|784568b1df055bf7eb8780c110d5e910|h2h|Buffalo Bills|None",
@@ -3549,7 +3659,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Buffalo Bills",
   "away": "Chicago Bears",
   "open_price": -174,
@@ -3569,8 +3679,8 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 6.0
  },
  {
   "id": "D|202612192312|2f07b7208d77f22614baef264f513077|h2h|Seattle Redhawks|None",
@@ -3594,7 +3704,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Washington St Cougars",
   "away": "Seattle Redhawks",
   "open_price": -192,
@@ -3615,7 +3725,7 @@
   "date": "2026-12-19",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "D|202612192312|06068cec02adbdc76deb0ffdaf3ed39c|spreads|Anaheim Ducks|1.5",
@@ -3639,7 +3749,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Edmonton Oilers",
   "away": "Anaheim Ducks",
   "open_price": -198,
@@ -3659,8 +3769,8 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 0.5
  },
  {
   "id": "D|202612192312|b34897a0368d570291d44e176c0c2331|h2h|Minnesota Vikings|None",
@@ -3684,7 +3794,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Minnesota Vikings",
   "away": "Detroit Lions",
   "open_price": -198,
@@ -3705,8 +3815,10 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -3.0,
+  "tag": "bad luck",
+  "review": "Lost by 3 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "D|202612192312|e96c4d5944e90114f3106aeea7eb74db|spreads|Los Angeles Kings|1.5",
@@ -3730,7 +3842,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Buffalo Sabres",
   "away": "Los Angeles Kings",
   "open_price": -180,
@@ -3750,8 +3862,10 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -1.5,
+  "tag": "bad read",
+  "review": "Missed by 1.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612192312|2a96bfba1ace40135964bb5556365fd4|spreads|Montr\u00e9al Canadiens|1.5",
@@ -3775,7 +3889,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "ungraded",
   "home": "Minnesota Wild",
   "away": "Montr\u00e9al Canadiens",
   "open_price": -185,
@@ -3796,7 +3910,7 @@
   "date": "2026-12-19",
   "picked": false,
   "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "tag": "no final score found, not counted"
  },
  {
   "id": "D|202612192312|124c32e5f826762c85287a696d138fc0|spreads|Nashville Predators|1.5",
@@ -3820,7 +3934,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "New Jersey Devils",
   "away": "Nashville Predators",
   "open_price": -194,
@@ -3840,8 +3954,8 @@
   "slip": "daily",
   "date": "2026-12-19",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 2.5
  },
  {
   "id": "2f4b1899c1c278947920e0254b682d90|h2h|Baltimore Ravens|None",
@@ -3884,8 +3998,8 @@
   "slip": "weekly",
   "week": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 0.0
  },
  {
   "id": "D|202612200258|1cb23c83ae4af84cffcdae6b31d06e83|h2h|New York Giants|None",
@@ -3909,7 +4023,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "New York Giants",
   "away": "Cleveland Browns",
   "open_price": -146,
@@ -3933,8 +4047,8 @@
   "bet_kind": "single",
   "bet_label": "Lean",
   "dup": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 8.0
  },
  {
   "id": "D|202612200258|3b696c07ff6a1ef461d023a73db17584|h2h|Indianapolis Colts|None",
@@ -3958,7 +4072,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Tennessee Titans",
   "away": "Indianapolis Colts",
   "open_price": -105,
@@ -3982,8 +4096,10 @@
   "bet_kind": "single",
   "bet_label": "Lean",
   "dup": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -6.0,
+  "tag": "bad read",
+  "review": "Missed by 6. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612200258|29211b6e78461220a2833184233f70e5|h2h|Houston Texans|None",
@@ -4007,7 +4123,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Houston Texans",
   "away": "Jacksonville Jaguars",
   "open_price": -200,
@@ -4027,8 +4143,10 @@
   "slip": "daily",
   "date": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -6.0,
+  "tag": "bad read",
+  "review": "Missed by 6. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612200258|b34897a0368d570291d44e176c0c2331|h2h|Minnesota Vikings|None",
@@ -4052,7 +4170,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Minnesota Vikings",
   "away": "Detroit Lions",
   "open_price": -198,
@@ -4073,8 +4191,10 @@
   "slip": "daily",
   "date": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -3.0,
+  "tag": "bad luck",
+  "review": "Lost by 3 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "D|202612200258|000fc688beb4fc004ecdad115d9adb1c|h2h|Cincinnati Bengals|None",
@@ -4098,7 +4218,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Carolina Panthers",
   "away": "Cincinnati Bengals",
   "open_price": -172,
@@ -4119,8 +4239,10 @@
   "slip": "daily",
   "date": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -25.0,
+  "tag": "bad read",
+  "review": "Missed by 25. An injury flag (Samaje Perine Questionable) may have mattered more than the model counted."
  },
  {
   "id": "D|202612200258|fc1961ecd80ca6764043b43bd20d2888|h2h|Brooklyn Nets|None",
@@ -4144,7 +4266,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Brooklyn Nets",
   "away": "Washington Wizards",
   "open_price": -151,
@@ -4164,8 +4286,8 @@
   "slip": "daily",
   "date": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 3.0
  },
  {
   "id": "D|202612200258|2f4b1899c1c278947920e0254b682d90|h2h|Pittsburgh Steelers|None",
@@ -4209,8 +4331,8 @@
   "slip": "daily",
   "date": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 0.0
  },
  {
   "id": "D|202612200258|f8ac339a665eda5683d45e0493363148|h2h|Memphis Grizzlies|None",
@@ -4234,7 +4356,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Memphis Grizzlies",
   "away": "Phoenix Suns",
   "open_price": -168,
@@ -4255,8 +4377,10 @@
   "slip": "daily",
   "date": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -9.0,
+  "tag": "bad read",
+  "review": "Missed by 9. An injury flag (Lawson Lovering Day-To-Day) may have mattered more than the model counted."
  },
  {
   "id": "D|202612200258|e15a91cebf3480ff0b93b4fbacb09797|spreads|Tampa Bay Buccaneers|-6.5",
@@ -4279,7 +4403,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Tampa Bay Buccaneers",
   "away": "New Orleans Saints",
   "open_price": -110,
@@ -4298,8 +4422,10 @@
   "slip": "daily",
   "date": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -18.5,
+  "tag": "bad read",
+  "review": "Missed by 18.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612200258|77396e9d565860fbfd05779028223a8a|spreads|Los Angeles Rams|-3.5",
@@ -4323,7 +4449,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Los Angeles Rams",
   "away": "Dallas Cowboys",
   "open_price": -113,
@@ -4343,8 +4469,8 @@
   "slip": "daily",
   "date": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 3.5
  },
  {
   "id": "b34897a0368d570291d44e176c0c2331|h2h|Detroit Lions|None",
@@ -4369,7 +4495,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "won",
   "home": "Minnesota Vikings",
   "away": "Detroit Lions",
   "open_price": 166,
@@ -4389,8 +4515,8 @@
   "slip": "weekly",
   "week": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": 3.0
  },
  {
   "id": "2f4b1899c1c278947920e0254b682d90|spreads|Pittsburgh Steelers|-2.5",
@@ -4415,7 +4541,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Pittsburgh Steelers",
   "away": "Baltimore Ravens",
   "open_price": -115,
@@ -4435,8 +4561,10 @@
   "slip": "weekly",
   "week": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -2.5,
+  "tag": "bad luck",
+  "review": "Lost by 2.5 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "2f4b1899c1c278947920e0254b682d90|totals|Over|39.5",
@@ -4461,7 +4589,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Pittsburgh Steelers",
   "away": "Baltimore Ravens",
   "open_price": -104,
@@ -4481,8 +4609,10 @@
   "slip": "weekly",
   "week": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -13.5,
+  "tag": "bad read",
+  "review": "Missed by 13.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "b34897a0368d570291d44e176c0c2331|totals|Under|45.5",
@@ -4507,7 +4637,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "push",
+  "status": "lost",
   "home": "Minnesota Vikings",
   "away": "Detroit Lions",
   "open_price": -102,
@@ -4528,8 +4658,10 @@
   "slip": "weekly",
   "week": "2026-12-20",
   "picked": false,
-  "void": true,
-  "tag": "no final score found (postponed?), counted as a push"
+  "void": false,
+  "miss": -5.5,
+  "tag": "bad read",
+  "review": "Missed by 5.5. An injury flag (T.J. Hockenson Questionable) may have mattered more than the model counted."
  },
  {
   "id": "ca8982dccb6c3ae01525800317287f02|totals|Under|51.5",
@@ -4644,7 +4776,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Oregon State Beavers",
   "away": "Stanford Cardinal",
   "open_price": -118,
@@ -4663,7 +4795,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": true
+  "picked": true,
+  "miss": -15.0,
+  "tag": "bad read",
+  "review": "Missed by 15. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "3194427132e289fee47770503fb20f06|spreads|Oregon State Beavers|-1.5",
@@ -4688,7 +4823,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Oregon State Beavers",
   "away": "Stanford Cardinal",
   "open_price": -106,
@@ -4707,7 +4842,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": true
+  "picked": true,
+  "miss": -16.5,
+  "tag": "bad read",
+  "review": "Missed by 16.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "f035cad2bdb8b19bf0938d18f4915676|totals|Over|48.5",
@@ -4732,7 +4870,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Jacksonville State Gamecocks",
   "away": "Louisiana Ragin Cajuns",
   "open_price": -112,
@@ -4751,7 +4889,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": true
+  "picked": true,
+  "miss": 7.5
  },
  {
   "id": "81b0c9d71581164c4ad3a7649eb2eb90|totals|Over|47.5",
@@ -4820,7 +4959,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "UNLV Rebels",
   "away": "San Diego State Aztecs",
   "open_price": -126,
@@ -4839,7 +4978,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": false
+  "picked": false,
+  "miss": 22.0
  },
  {
   "id": "3194427132e289fee47770503fb20f06|totals|Over|64.5",
@@ -4864,7 +5004,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Oregon State Beavers",
   "away": "Stanford Cardinal",
   "open_price": -110,
@@ -4883,7 +5023,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": false
+  "picked": false,
+  "miss": 20.5
  },
  {
   "id": "fc7cce3ae7c73cc7151357829e11b6d5|h2h|Kansas City Chiefs|None",
@@ -5260,7 +5401,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Philadelphia Eagles",
   "away": "Houston Texans",
   "open_price": -107,
@@ -5279,7 +5420,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": -3.0,
+  "tag": "bad luck",
+  "review": "Lost by 3 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "300f25965fc41a09de342864c6acebca|totals|Over|51.5",
@@ -5348,7 +5492,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "New Mexico Lobos",
   "away": "Liberty Flames",
   "open_price": -102,
@@ -5367,7 +5511,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": 9.5
  },
  {
   "id": "68a4f15bd92b2fba6805710e62db9180|h2h|Central Michigan Chippewas|None",
@@ -5485,7 +5630,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Philadelphia Eagles",
   "away": "Houston Texans",
   "open_price": -298,
@@ -5505,7 +5650,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": 4.0
  },
  {
   "id": "be5b68d6fff3371df67b57000711f8ea|totals|Over|58.5",
@@ -5532,7 +5678,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Texas State Bobcats",
   "away": "Western Michigan Broncos",
   "open_price": -110,
@@ -5552,7 +5698,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": 23.5
  },
  {
   "id": "D|202612211625|d677fdea16b36a6b8db435d9decff508|totals|Over|49.5",
@@ -5579,7 +5726,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Washington Huskies",
   "away": "Arizona State Sun Devils",
   "open_price": -110,
@@ -5605,7 +5752,8 @@
   "bet_kind": "single",
   "bet_label": "Lean",
   "dup": false,
-  "superseded": true
+  "superseded": true,
+  "miss": 14.5
  },
  {
   "id": "D|202612211625|f009fa70a49dbbb086cac6fd37683994|totals|Over|55.5",
@@ -5632,7 +5780,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Miami (OH) RedHawks",
   "away": "Delaware Blue Hens",
   "open_price": -110,
@@ -5657,7 +5805,10 @@
   "bet_id": "202612211625-1",
   "bet_kind": "single",
   "bet_label": "Lean",
-  "dup": false
+  "dup": false,
+  "miss": -18.5,
+  "tag": "bad read",
+  "review": "Missed by 18.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612211625|ebb4c46adec63fa370e60207b51e0400|totals|Over|53.5",
@@ -5684,7 +5835,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Georgia Southern Eagles",
   "away": "Toledo Rockets",
   "open_price": -110,
@@ -5705,7 +5856,10 @@
   "ev": 0.0046,
   "slip": "daily",
   "date": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": -19.5,
+  "tag": "bad read",
+  "review": "Missed by 19.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612211625|f009fa70a49dbbb086cac6fd37683994|spreads|Miami (OH) RedHawks|2.5",
@@ -5732,7 +5886,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Miami (OH) RedHawks",
   "away": "Delaware Blue Hens",
   "open_price": -106,
@@ -5753,7 +5907,8 @@
   "ev": -0.0093,
   "slip": "daily",
   "date": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": 21.5
  },
  {
   "id": "D|202612211625|ebb4c46adec63fa370e60207b51e0400|spreads|Toledo Rockets|10.5",
@@ -5780,7 +5935,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Georgia Southern Eagles",
   "away": "Toledo Rockets",
   "open_price": -105,
@@ -5801,7 +5956,8 @@
   "ev": -0.0197,
   "slip": "daily",
   "date": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": 2.5
  },
  {
   "id": "D|202612211625|d677fdea16b36a6b8db435d9decff508|spreads|Washington Huskies|-9.5",
@@ -5828,7 +5984,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Washington Huskies",
   "away": "Arizona State Sun Devils",
   "open_price": -110,
@@ -5850,7 +6006,8 @@
   "slip": "daily",
   "date": "2026-12-21",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "miss": 8.5
  },
  {
   "id": "D|202612211625|f009fa70a49dbbb086cac6fd37683994|h2h|Delaware Blue Hens|None",
@@ -5877,7 +6034,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Miami (OH) RedHawks",
   "away": "Delaware Blue Hens",
   "open_price": -134,
@@ -5898,7 +6055,10 @@
   "ev": -0.06,
   "slip": "daily",
   "date": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": -19.0,
+  "tag": "bad read",
+  "review": "Missed by 19. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "fc7cce3ae7c73cc7151357829e11b6d5|spreads|Kansas City Chiefs|3.0",
@@ -6402,7 +6562,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Oregon State Beavers",
   "away": "Stanford Cardinal",
   "open_price": -108,
@@ -6428,7 +6588,10 @@
   "bet_kind": "single",
   "bet_label": "Lean",
   "dup": false,
-  "superseded": true
+  "superseded": true,
+  "miss": -16.5,
+  "tag": "bad read",
+  "review": "Missed by 16.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612222229|f035cad2bdb8b19bf0938d18f4915676|totals|Over|48.5",
@@ -6454,7 +6617,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Jacksonville State Gamecocks",
   "away": "Louisiana Ragin Cajuns",
   "open_price": -112,
@@ -6478,7 +6641,8 @@
   "bet_id": "202612222229-1",
   "bet_kind": "single",
   "bet_label": "Lean",
-  "dup": false
+  "dup": false,
+  "miss": 7.5
  },
  {
   "id": "D|202612222229|3194427132e289fee47770503fb20f06|h2h|Oregon State Beavers|None",
@@ -6505,7 +6669,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Oregon State Beavers",
   "away": "Stanford Cardinal",
   "open_price": -118,
@@ -6527,7 +6691,10 @@
   "slip": "daily",
   "date": "2026-12-22",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "miss": -15.0,
+  "tag": "bad read",
+  "review": "Missed by 15. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612222229|3194427132e289fee47770503fb20f06|totals|Over|64.5",
@@ -6554,7 +6721,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Oregon State Beavers",
   "away": "Stanford Cardinal",
   "open_price": -110,
@@ -6576,7 +6743,8 @@
   "slip": "daily",
   "date": "2026-12-22",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "miss": 20.5
  },
  {
   "id": "D|202612222229|af8900e946a6840c2f6e9b3af9282d8e|totals|Over|54.5",
@@ -6603,7 +6771,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Air Force Falcons",
   "away": "UTSA Roadrunners",
   "open_price": -110,
@@ -6624,7 +6792,10 @@
   "ev": 0.0164,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "miss": -16.5,
+  "tag": "bad read",
+  "review": "Missed by 16.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612222229|33c9688a56ae6199caaa2686d405f3c6|spreads|New Mexico Lobos|3.5",
@@ -6651,7 +6822,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "New Mexico Lobos",
   "away": "Liberty Flames",
   "open_price": -114,
@@ -6673,7 +6844,8 @@
   "slip": "daily",
   "date": "2026-12-22",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "miss": 17.5
  },
  {
   "id": "D|202612222229|f035cad2bdb8b19bf0938d18f4915676|h2h|Louisiana Ragin Cajuns|None",
@@ -6700,7 +6872,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Jacksonville State Gamecocks",
   "away": "Louisiana Ragin Cajuns",
   "open_price": -150,
@@ -6721,7 +6893,8 @@
   "ev": -0.0465,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "miss": 6.0
  },
  {
   "id": "D|202612222229|f035cad2bdb8b19bf0938d18f4915676|spreads|Jacksonville State Gamecocks|3.0",
@@ -6747,7 +6920,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Jacksonville State Gamecocks",
   "away": "Louisiana Ragin Cajuns",
   "open_price": -108,
@@ -6767,7 +6940,10 @@
   "ev": -0.0243,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "miss": -3.0,
+  "tag": "bad luck",
+  "review": "Lost by 3 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "D|202612222229|33c9688a56ae6199caaa2686d405f3c6|h2h|Liberty Flames|None",
@@ -6794,7 +6970,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "New Mexico Lobos",
   "away": "Liberty Flames",
   "open_price": -166,
@@ -6816,7 +6992,10 @@
   "slip": "daily",
   "date": "2026-12-22",
   "picked": false,
-  "superseded": true
+  "superseded": true,
+  "miss": -14.0,
+  "tag": "bad read",
+  "review": "Missed by 14. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612222229|af8900e946a6840c2f6e9b3af9282d8e|spreads|Air Force Falcons|-10.0",
@@ -6842,7 +7021,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Air Force Falcons",
   "away": "UTSA Roadrunners",
   "open_price": -112,
@@ -6862,7 +7041,8 @@
   "ev": -0.0443,
   "slip": "daily",
   "date": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "miss": 14.0
  },
  {
   "id": "f1af9705dbd2bbe4f1555f080ad06ba2|spreads|Los Angeles Rams|3.5",
@@ -7076,7 +7256,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "New Mexico Lobos",
   "away": "Liberty Flames",
   "open_price": -102,
@@ -7096,7 +7276,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-23",
-  "picked": false
+  "picked": false,
+  "miss": 8.5
  },
  {
   "id": "2828c07018dfafbe96aba205809cc7ac|h2h|Chicago Bears|None",
@@ -7170,7 +7351,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Philadelphia Eagles",
   "away": "Houston Texans",
   "open_price": -110,
@@ -7191,7 +7372,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-24",
-  "picked": false
+  "picked": false,
+  "miss": -5.5,
+  "tag": "bad read",
+  "review": "Missed by 5.5. An injury flag (Tank Dell Questionable) may have mattered more than the model counted."
  },
  {
   "id": "74d55d760fa01449a948b2394e5f9b75|h2h|Nebraska Cornhuskers|None",
@@ -7402,7 +7586,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Tulane Green Wave",
   "away": "Wyoming Cowboys",
   "open_price": -105,
@@ -7422,7 +7606,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-24",
-  "picked": false
+  "picked": false,
+  "miss": 13.5
  },
  {
   "id": "D|202612242228|2828c07018dfafbe96aba205809cc7ac|h2h|Chicago Bears|None",
@@ -7623,7 +7808,8 @@
   "ev": -0.055,
   "slip": "daily",
   "date": "2026-12-24",
-  "picked": false
+  "picked": false,
+  "superseded": true
  },
  {
   "id": "D|202612242228|2828c07018dfafbe96aba205809cc7ac|spreads|Chicago Bears|-3.5",
@@ -7766,7 +7952,8 @@
   "ev": -0.0411,
   "slip": "daily",
   "date": "2026-12-24",
-  "picked": false
+  "picked": false,
+  "superseded": true
  },
  {
   "id": "D|202612242228|2828c07018dfafbe96aba205809cc7ac|spreads|Green Bay Packers|3.5",
@@ -7953,5 +8140,343 @@
   "slip": "weekly",
   "week": "2026-12-25",
   "picked": true
+ },
+ {
+  "id": "0f23afce92c2f0af28973c0a7533763e|spreads|Cleveland Browns|3.0",
+  "event_id": "0f23afce92c2f0af28973c0a7533763e",
+  "sport": "americanfootball_nfl",
+  "fam": "nfl",
+  "sport_name": "NFL",
+  "event": "Cleveland Browns @ Baltimore Ravens",
+  "start": "2026-12-27T18:00:00Z",
+  "market": "spreads",
+  "pick": "Cleveland Browns",
+  "point": 3.0,
+  "book": "DraftKings",
+  "price": -104,
+  "lines": {
+   "DraftKings": -104,
+   "FanDuel": -110
+  },
+  "fair_p": 0.4912,
+  "agree": 2,
+  "walk": 104,
+  "model_p": 0.6205,
+  "edge": -0.0186,
+  "books": 9,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Baltimore Ravens",
+  "away": "Cleveland Browns",
+  "open_price": -104,
+  "open_point": 3.0,
+  "now_price": -104,
+  "now_point": 3.0,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "9 sportsbooks average 49% for this; DraftKings pays as if it's 51%.",
+   "My own rating (season scoring margin per game): Cleveland Browns -0.9 vs Baltimore Ravens -4.0 with home edge, so it gives this side 62%. Small weight next to the sportsbooks.",
+   "Underdog at +3 covers the key number 3, where NFL games land most often.",
+   "Best price: DraftKings -104, FanDuel -110.",
+   "Walk-away price: still worth it at +104 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-25",
+  "picked": false
+ },
+ {
+  "id": "be268ce293cf4fad1c0c867a3ca4c257|h2h|Baltimore Ravens|None",
+  "event_id": "be268ce293cf4fad1c0c867a3ca4c257",
+  "sport": "americanfootball_nfl",
+  "fam": "nfl",
+  "sport_name": "NFL",
+  "event": "Baltimore Ravens @ Cincinnati Bengals",
+  "start": "2027-01-01T01:15:00Z",
+  "market": "h2h",
+  "pick": "Baltimore Ravens",
+  "point": null,
+  "book": "DraftKings",
+  "price": 266,
+  "lines": {
+   "DraftKings": 266,
+   "FanDuel": 250
+  },
+  "fair_p": 0.2328,
+  "agree": 0,
+  "walk": 329,
+  "model_p": 0.2215,
+  "edge": -0.0404,
+  "books": 4,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Cincinnati Bengals",
+  "away": "Baltimore Ravens",
+  "open_price": 266,
+  "open_point": null,
+  "now_price": 266,
+  "now_point": null,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "4 sportsbooks average 27% for this; DraftKings pays as if it's 27%.",
+   "My own rating (season scoring margin per game): Baltimore Ravens -4.0 vs Cincinnati Bengals +4.4 with home edge, so it gives this side 22%. Small weight next to the sportsbooks.",
+   "Best price: DraftKings +266, FanDuel +250.",
+   "Walk-away price: still worth it at +329 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-25",
+  "picked": false
+ },
+ {
+  "id": "c19bc0f5ff3f1da6ee3a1f6bc9ea570d|spreads|Oklahoma State Cowboys|2.5",
+  "event_id": "c19bc0f5ff3f1da6ee3a1f6bc9ea570d",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Oklahoma State Cowboys @ Clemson Tigers",
+  "start": "2026-12-29T22:30:00Z",
+  "market": "spreads",
+  "pick": "Oklahoma State Cowboys",
+  "point": 2.5,
+  "book": "FanDuel",
+  "price": -105,
+  "lines": {
+   "FanDuel": -105,
+   "DraftKings": -112
+  },
+  "fair_p": 0.4988,
+  "agree": 1,
+  "walk": 100,
+  "model_p": 0.8092,
+  "edge": -0.0134,
+  "books": 7,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Clemson Tigers",
+  "away": "Oklahoma State Cowboys",
+  "open_price": -105,
+  "open_point": 2.5,
+  "now_price": -105,
+  "now_point": 2.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "7 sportsbooks average 49% for this; FanDuel pays as if it's 51%.",
+   "My own rating (season scoring margin per game): Oklahoma State Cowboys +16.2 vs Clemson Tigers +2.2 with home edge, so it gives this side 81%. Small weight next to the sportsbooks.",
+   "Best price: FanDuel -105, DraftKings -112.",
+   "Walk-away price: still worth it at +100 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-25",
+  "picked": false
+ },
+ {
+  "id": "bf2ce709283431569460ec0071bc947b|totals|Over|49.5",
+  "event_id": "bf2ce709283431569460ec0071bc947b",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Louisville Cardinals @ Auburn Tigers",
+  "start": "2026-12-30T16:30:00Z",
+  "market": "totals",
+  "pick": "Over",
+  "point": 49.5,
+  "book": "FanDuel",
+  "price": -110,
+  "lines": {
+   "FanDuel": -110
+  },
+  "fair_p": 0.509,
+  "agree": 1,
+  "walk": -104,
+  "model_p": 0.9945,
+  "edge": -0.0149,
+  "books": 3,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Auburn Tigers",
+  "away": "Louisville Cardinals",
+  "open_price": -110,
+  "open_point": 49.5,
+  "now_price": -110,
+  "now_point": 49.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "3 sportsbooks average 50% for this; FanDuel pays as if it's 52%.",
+   "Both teams' scoring averages project about 85.1 total vs the 49.5 line, which gives this side 99%. Small weight.",
+   "Walk-away price: still worth it at -104 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-25",
+  "picked": false
+ },
+ {
+  "id": "bf2ce709283431569460ec0071bc947b|spreads|Louisville Cardinals|7.5",
+  "event_id": "bf2ce709283431569460ec0071bc947b",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Louisville Cardinals @ Auburn Tigers",
+  "start": "2026-12-30T16:30:00Z",
+  "market": "spreads",
+  "pick": "Louisville Cardinals",
+  "point": 7.5,
+  "book": "FanDuel",
+  "price": -114,
+  "lines": {
+   "FanDuel": -114,
+   "DraftKings": -115
+  },
+  "fair_p": 0.5131,
+  "agree": 1,
+  "walk": -105,
+  "model_p": 0.8664,
+  "edge": -0.0196,
+  "books": 7,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Auburn Tigers",
+  "away": "Louisville Cardinals",
+  "open_price": -114,
+  "open_point": 7.5,
+  "now_price": -114,
+  "now_point": 7.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "7 sportsbooks average 50% for this; FanDuel pays as if it's 53%.",
+   "My own rating (season scoring margin per game): Louisville Cardinals +20.6 vs Auburn Tigers +7.9 with home edge, so it gives this side 87%. Small weight next to the sportsbooks.",
+   "Best price: FanDuel -114, DraftKings -115.",
+   "Walk-away price: still worth it at -105 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-25",
+  "picked": false
+ },
+ {
+  "id": "D|202612252014|e69eb022c3cc916714a48e311539e72e|totals|Over|42.5",
+  "event_id": "e69eb022c3cc916714a48e311539e72e",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Virginia Cavaliers @ Northwestern Wildcats",
+  "start": "2026-12-26T17:00:00Z",
+  "market": "totals",
+  "pick": "Over",
+  "point": 42.5,
+  "book": "DraftKings",
+  "price": -112,
+  "lines": {
+   "FanDuel": -115,
+   "DraftKings": -112
+  },
+  "fair_p": 0.504,
+  "agree": 1,
+  "walk": -102,
+  "model_p": 0.9987,
+  "edge": -0.0243,
+  "books": 7,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Northwestern Wildcats",
+  "away": "Virginia Cavaliers",
+  "open_price": -112,
+  "open_point": 42.5,
+  "now_price": -112,
+  "now_point": 42.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "7 sportsbooks average 50% for this; DraftKings pays as if it's 53%.",
+   "Both teams' scoring averages project about 84.6 total vs the 42.5 line, which gives this side 100%. Small weight.",
+   "Best price: DraftKings -112, FanDuel -115.",
+   "Walk-away price: still worth it at -102 or better. If the number moves worse, pass."
+  ],
+  "ev": -0.046,
+  "slip": "daily",
+  "date": "2026-12-25",
+  "picked": true,
+  "bet_id": "202612252014-0",
+  "bet_kind": "single",
+  "bet_label": "Lean",
+  "dup": false
+ },
+ {
+  "id": "D|202612252014|59f9bd5bf7d7825ad41dc7ac9d7a331d|totals|Over|50.5",
+  "event_id": "59f9bd5bf7d7825ad41dc7ac9d7a331d",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "James Madison Dukes @ Pittsburgh Panthers",
+  "start": "2026-12-26T19:00:00Z",
+  "market": "totals",
+  "pick": "Over",
+  "point": 50.5,
+  "book": "FanDuel",
+  "price": -115,
+  "lines": {
+   "FanDuel": -115,
+   "DraftKings": -115
+  },
+  "fair_p": 0.5048,
+  "agree": 1,
+  "walk": -102,
+  "model_p": 0.9982,
+  "edge": -0.0301,
+  "books": 3,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Pittsburgh Panthers",
+  "away": "James Madison Dukes",
+  "open_price": -115,
+  "open_point": 50.5,
+  "now_price": -115,
+  "now_point": 50.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "3 sportsbooks average 51% for this; FanDuel pays as if it's 53%.",
+   "Both teams' scoring averages project about 91.4 total vs the 50.5 line, which gives this side 100%. Small weight.",
+   "Best price: FanDuel -115, DraftKings -115.",
+   "Walk-away price: still worth it at -102 or better. If the number moves worse, pass."
+  ],
+  "ev": -0.0562,
+  "slip": "daily",
+  "date": "2026-12-25",
+  "picked": true,
+  "bet_id": "202612252014-1",
+  "bet_kind": "single",
+  "bet_label": "Lean",
+  "dup": false
  }
 ]
