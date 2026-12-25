@@ -6325,7 +6325,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Chicago Bears",
   "away": "Green Bay Packers",
   "open_price": -105,
@@ -6346,7 +6346,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "miss": 9.5
  },
  {
   "id": "2828c07018dfafbe96aba205809cc7ac|spreads|Chicago Bears|-3.5",
@@ -6373,7 +6374,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Chicago Bears",
   "away": "Green Bay Packers",
   "open_price": -107,
@@ -6394,7 +6395,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "miss": -1.5,
+  "tag": "bad luck",
+  "review": "Lost by 1.5 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "c19bc0f5ff3f1da6ee3a1f6bc9ea570d|totals|Over|51.5",
@@ -7304,7 +7308,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Chicago Bears",
   "away": "Green Bay Packers",
   "open_price": -172,
@@ -7324,7 +7328,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-24",
-  "picked": false
+  "picked": false,
+  "miss": 2.0
  },
  {
   "id": "3f226ec5402c6ec4d84a59be80c2fa67|totals|Over|35.5",
@@ -7634,7 +7639,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Chicago Bears",
   "away": "Green Bay Packers",
   "open_price": -169,
@@ -7659,7 +7664,8 @@
   "bet_id": "202612242228-0",
   "bet_kind": "single",
   "bet_label": "Lean",
-  "dup": false
+  "dup": false,
+  "miss": 2.0
  },
  {
   "id": "D|202612242228|126f27c71e8130ef87de0d137e833d9b|totals|Under|52.5",
@@ -7835,7 +7841,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Chicago Bears",
   "away": "Green Bay Packers",
   "open_price": -104,
@@ -7855,7 +7861,10 @@
   "ev": -0.0147,
   "slip": "daily",
   "date": "2026-12-24",
-  "picked": false
+  "picked": false,
+  "miss": -1.5,
+  "tag": "bad luck",
+  "review": "Lost by 1.5 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "D|202612242228|126f27c71e8130ef87de0d137e833d9b|spreads|Buffalo Bills|-3.0",
@@ -7979,7 +7988,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Chicago Bears",
   "away": "Green Bay Packers",
   "open_price": -116,
@@ -8000,7 +8009,8 @@
   "ev": -0.0509,
   "slip": "daily",
   "date": "2026-12-24",
-  "picked": false
+  "picked": false,
+  "miss": 1.5
  },
  {
   "id": "cf5cefa5556bcd0156bd394171ef6c8e|totals|Under|42.5",
