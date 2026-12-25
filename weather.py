@@ -166,24 +166,32 @@ def form(sport, team):
     return f"{team.split()[-1]} are {wins}-{len(r) - wins} in their last {len(r)} (average margin {m:+.1f})"
 
 _fin = {}
+FIN_ERR = {}
 def finals(sport):
-    """Completed games from the last week with final scores (ESPN, free, no odds credits)."""
+    """Completed games from the last two weeks with final scores (ESPN, free, no odds credits). One request per day, which is the most reliable way to ask."""
     if sport not in _fin:
-        b = dt.date.today() + dt.timedelta(days=1); a = b - dt.timedelta(days=7)
-        path = SCHED[sport]; out = []
-        try:
-            j = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard",
-                params={"dates": f"{a:%Y%m%d}-{b:%Y%m%d}", "limit": 600, **_extra(path)}, timeout=30).json()
-        except Exception: j = {}
-        for e in j.get("events", []):
+        path = SCHED[sport]; out, seen, errs = [], set(), []
+        today = dt.date.today()
+        for i in range(-1, 14):
+            d = today - dt.timedelta(days=i)
             try:
-                if not e["status"]["type"]["completed"]: continue
-                cs = e["competitions"][0]["competitors"]
-                h = next(t for t in cs if t["homeAway"] == "home"); v = next(t for t in cs if t["homeAway"] == "away")
-                out.append(dict(home=norm(h["team"]["displayName"]), away=norm(v["team"]["displayName"]),
-                                hs=float(h.get("score") or 0), as_=float(v.get("score") or 0)))
-            except Exception: continue
-        _fin[sport] = out
+                r = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard",
+                    params={"dates": f"{d:%Y%m%d}", "limit": 400, **_extra(path)}, timeout=30)
+                r.raise_for_status(); j = r.json()
+            except Exception as ex:
+                errs.append(f"{d:%m/%d} {type(ex).__name__}"); continue
+            for e in j.get("events", []):
+                try:
+                    if e.get("id") in seen: continue
+                    seen.add(e.get("id"))
+                    st = e["status"]["type"]; cs = e["competitions"][0]["competitors"]
+                    h = next(t for t in cs if t["homeAway"] == "home"); v = next(t for t in cs if t["homeAway"] == "away")
+                    nm = dict(home=norm(h["team"]["displayName"]), away=norm(v["team"]["displayName"]))
+                    if st.get("name") in ("STATUS_POSTPONED", "STATUS_CANCELED"): out.append(dict(nm, hs=0.0, as_=0.0, void=True)); continue
+                    if not st["completed"]: continue
+                    out.append(dict(nm, hs=float(h.get("score") or 0), as_=float(v.get("score") or 0)))
+                except Exception: continue
+        _fin[sport] = out; FIN_ERR[sport] = errs[:6]
     return _fin[sport]
 
 _div = {}

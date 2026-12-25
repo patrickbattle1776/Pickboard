@@ -1,6 +1,6 @@
 import os, json, datetime as dt, requests
 import ratings
-from weather import forecast, sched, adv, golf_forecast, seed_prior, form, finals, norm, SCHED, is_fbs
+from weather import forecast, sched, adv, golf_forecast, seed_prior, form, finals, norm, SCHED, is_fbs, FIN_ERR
 import injuries
 
 K = os.environ.get("ODDS_API_KEY", ""); API = "https://api.the-odds-api.com/v4"
@@ -318,6 +318,9 @@ def daily_slip(cands, L, wk_ids):
 def _hit(a, b): return bool(a) and bool(b) and (a in b or b in a)
 
 def grade(h):
+    for p in h:  # picks that earlier got a stand-in result because no score was found get another try
+        if p.get("void") and p["status"] in ("push", "ungraded") and (NOW - parse(p["start"])).total_seconds() < 24 * 3600 * 13:
+            p["status"] = "pending"; p["void"] = False; p.pop("tag", None)
     for p in h:
         if p["status"] != "pending": continue
         age = (NOW - parse(p["start"])).total_seconds() / 3600
@@ -328,6 +331,7 @@ def grade(h):
         fl = finals(p["sport"]); DIAG["finals"][p["sport"]] = len(fl)
         for f in fl:
             if not (_hit(f["home"], norm(p.get("home") or "")) and _hit(f["away"], norm(p.get("away") or ""))): continue
+            if f.get("void"): p["status"] = "push"; p["void"] = True; p["tag"] = "game postponed or canceled, counted as a push"; break
             sc = {"home": f["hs"], "away": f["as_"]}
             if p["market"] == "totals":
                 raw = sc["home"] + sc["away"] - p["point"]
@@ -342,7 +346,7 @@ def grade(h):
             break
         else:
             if age > 4: DIAG["unmatched"].append(f"{p.get('event')} ({p['sport']})")
-            if age > 96: p["status"] = "push"; p["void"] = True; p["tag"] = "no final score found (postponed?), counted as a push"
+            if age > 96: p["status"] = "ungraded"; p["void"] = True; p["tag"] = "no final score found, not counted"
     return h
 
 def tag_loss(p, miss):
@@ -559,7 +563,7 @@ def main():
         elif paused(S): daily["note"] = "Paused. No new daily picks until you turn it back on in Options."
 
     cur["credits_left"] = CREDITS.get("remaining", BUD.get("left"))
-    save("diag.json", dict(run=NOW.isoformat(), schedule=sch or "manual", finals=DIAG["finals"], unmatched=DIAG["unmatched"][:10]))
+    save("diag.json", dict(run=NOW.isoformat(), schedule=sch or "manual", finals=DIAG["finals"], unmatched=DIAG["unmatched"][:10], errors={k: v for k, v in FIN_ERR.items() if v}))
     save("picks.json", cur); save("daily.json", daily); save("history.json", hist[-6000:]); save("learn.json", L)
     write_budget(S, active)
 
