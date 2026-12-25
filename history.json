@@ -3639,7 +3639,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Edmonton Oilers",
   "away": "Anaheim Ducks",
   "open_price": -198,
@@ -3658,7 +3658,9 @@
   "ev": -0.0375,
   "slip": "daily",
   "date": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612192312|b34897a0368d570291d44e176c0c2331|h2h|Minnesota Vikings|None",
@@ -3682,7 +3684,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Minnesota Vikings",
   "away": "Detroit Lions",
   "open_price": -198,
@@ -3702,7 +3704,9 @@
   "ev": -0.0387,
   "slip": "daily",
   "date": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612192312|e96c4d5944e90114f3106aeea7eb74db|spreads|Los Angeles Kings|1.5",
@@ -3726,7 +3730,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Buffalo Sabres",
   "away": "Los Angeles Kings",
   "open_price": -180,
@@ -3745,7 +3749,9 @@
   "ev": -0.0315,
   "slip": "daily",
   "date": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612192312|2a96bfba1ace40135964bb5556365fd4|spreads|Montr\u00e9al Canadiens|1.5",
@@ -3814,7 +3820,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "New Jersey Devils",
   "away": "Nashville Predators",
   "open_price": -194,
@@ -3833,7 +3839,9 @@
   "ev": -0.045,
   "slip": "daily",
   "date": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "2f4b1899c1c278947920e0254b682d90|h2h|Baltimore Ravens|None",
@@ -4044,7 +4052,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Minnesota Vikings",
   "away": "Detroit Lions",
   "open_price": -198,
@@ -4064,7 +4072,9 @@
   "ev": -0.0386,
   "slip": "daily",
   "date": "2026-12-20",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "D|202612200258|000fc688beb4fc004ecdad115d9adb1c|h2h|Cincinnati Bengals|None",
@@ -4359,7 +4369,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Minnesota Vikings",
   "away": "Detroit Lions",
   "open_price": 166,
@@ -4378,7 +4388,9 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "2f4b1899c1c278947920e0254b682d90|spreads|Pittsburgh Steelers|-2.5",
@@ -4495,7 +4507,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Minnesota Vikings",
   "away": "Detroit Lions",
   "open_price": -102,
@@ -4515,7 +4527,9 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": false
+  "picked": false,
+  "void": true,
+  "tag": "no final score found (postponed?), counted as a push"
  },
  {
   "id": "ca8982dccb6c3ae01525800317287f02|totals|Under|51.5",
@@ -7800,5 +7814,144 @@
   "slip": "daily",
   "date": "2026-12-24",
   "picked": false
+ },
+ {
+  "id": "cf5cefa5556bcd0156bd394171ef6c8e|totals|Under|42.5",
+  "event_id": "cf5cefa5556bcd0156bd394171ef6c8e",
+  "sport": "americanfootball_nfl",
+  "fam": "nfl",
+  "sport_name": "NFL",
+  "event": "Washington Commanders @ Minnesota Vikings",
+  "start": "2026-12-27T01:00:00Z",
+  "market": "totals",
+  "pick": "Under",
+  "point": 42.5,
+  "book": "DraftKings",
+  "price": -103,
+  "lines": {
+   "DraftKings": -103,
+   "FanDuel": -110
+  },
+  "fair_p": 0.4982,
+  "agree": 1,
+  "walk": 101,
+  "model_p": 0.5525,
+  "edge": -0.0092,
+  "books": 5,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Minnesota Vikings",
+  "away": "Washington Commanders",
+  "open_price": -103,
+  "open_point": 42.5,
+  "now_price": -103,
+  "now_point": 42.5,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "5 sportsbooks average 49% for this; DraftKings pays as if it's 51%.",
+   "Both teams' scoring averages project about 40.8 total vs the 42.5 line, which gives this side 55%. Small weight.",
+   "Best price: DraftKings -103, FanDuel -110.",
+   "Walk-away price: still worth it at +101 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-25",
+  "picked": false
+ },
+ {
+  "id": "5baeead62b33b3045724e68cfa228992|h2h|Wake Forest Demon Deacons|None",
+  "event_id": "5baeead62b33b3045724e68cfa228992",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Texas Longhorns @ Wake Forest Demon Deacons",
+  "start": "2027-01-02T01:00:00Z",
+  "market": "h2h",
+  "pick": "Wake Forest Demon Deacons",
+  "point": null,
+  "book": "FanDuel",
+  "price": 146,
+  "lines": {
+   "DraftKings": 140,
+   "FanDuel": 146
+  },
+  "fair_p": 0.4476,
+  "agree": 1,
+  "walk": 123,
+  "model_p": 0.8052,
+  "edge": 0.0411,
+  "books": 8,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Wake Forest Demon Deacons",
+  "away": "Texas Longhorns",
+  "open_price": 146,
+  "open_point": null,
+  "now_price": 146,
+  "now_point": null,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "8 sportsbooks average 40% for this; FanDuel pays as if it's 41%.",
+   "My own rating (season scoring margin per game): Wake Forest Demon Deacons +28.1 vs Texas Longhorns +16.8 with home edge, so it gives this side 81%. Small weight next to the sportsbooks.",
+   "Best price: FanDuel +146, DraftKings +140.",
+   "Walk-away price: still worth it at +123 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-25",
+  "picked": false
+ },
+ {
+  "id": "5baeead62b33b3045724e68cfa228992|spreads|Wake Forest Demon Deacons|3.0",
+  "event_id": "5baeead62b33b3045724e68cfa228992",
+  "sport": "americanfootball_ncaaf",
+  "fam": "cfb",
+  "sport_name": "NCAAF",
+  "event": "Texas Longhorns @ Wake Forest Demon Deacons",
+  "start": "2027-01-02T01:00:00Z",
+  "market": "spreads",
+  "pick": "Wake Forest Demon Deacons",
+  "point": 3.0,
+  "book": "DraftKings",
+  "price": -102,
+  "lines": {
+   "DraftKings": -102
+  },
+  "fair_p": 0.5319,
+  "agree": 1,
+  "walk": -114,
+  "model_p": 0.8526,
+  "edge": 0.027,
+  "books": 7,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Wake Forest Demon Deacons",
+  "away": "Texas Longhorns",
+  "open_price": -102,
+  "open_point": 3.0,
+  "now_price": -102,
+  "now_point": 3.0,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "7 sportsbooks average 48% for this; DraftKings pays as if it's 50%.",
+   "My own rating (season scoring margin per game): Wake Forest Demon Deacons +28.1 vs Texas Longhorns +16.8 with home edge, so it gives this side 85%. Small weight next to the sportsbooks.",
+   "Walk-away price: still worth it at -114 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-25",
+  "picked": true
  }
 ]
