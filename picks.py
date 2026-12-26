@@ -234,21 +234,46 @@ def pickem_totals_on():
     """Splash pick'ems are spreads only until the college season thins out in early December, then totals are added."""
     return (NOW.month, NOW.day) >= (12, 6) or NOW.month <= 2
 
-def pickem_picks(c):
-    """Top 5 across NFL and FBS: one pick per game, ranked by chance to cover. Prices don't matter in a pick'em, only being right."""
+def pickem_picks(c, tue=None):
+    """Always 5 picks. Top 5 across NFL and FBS ranked by chance to cover; a spread pick and a total pick in the same game are both allowed.
+    If the clean slate has fewer than 5, it relaxes step by step (injury-flagged picks, then games a few days further out) so you still get 5."""
     ok = ("spreads", "totals") if pickem_totals_on() else ("spreads",)
-    best = {}
-    for x in c:
-        if x["fam"] not in ("nfl", "cfb") or x["market"] not in ok or x.get("point") is None or x.get("inj_block"): continue
-        k = (x["event_id"], x["market"])
-        if k not in best or (x["books"], x["fair_p"]) > (best[k]["books"], best[k]["fair_p"]): best[k] = x  # the line most books agree on, then the better side
-    per = {}
-    for x in best.values():
-        if x["event_id"] not in per or x["fair_p"] > per[x["event_id"]]["fair_p"]: per[x["event_id"]] = x
-    top = sorted(per.values(), key=lambda x: -x["fair_p"])[:5]
-    keep = ("id", "event_id", "event", "start", "market", "pick", "point", "fair_p", "books", "sport", "fam", "home", "away", "sport_name", "inj", "rest_note", "wx")
-    out = [dict({k: x.get(k) for k in keep}, status="pending", why=[w for w in x["why"] if not w.startswith(("Walk-away", "Best price"))]) for x in top]
-    return out, (f"Only {len(out)} games with lines in the next week." if len(out) < 5 else None)
+    try: stale = (NOW.date() - dt.date.fromisoformat((tue or {}).get("date", "1970-01-01"))).days > 6
+    except Exception: stale = True
+    tl = {} if stale else (tue or {}).get("lines", {})  # only trust a snapshot from this week
+    def adj(x):
+        """Rate the pick at Tuesday's line, which is the line Splash is still using, if we saved it."""
+        k = f"{x['event_id']}|{x['market']}|{x['pick']}"
+        if k not in tl or tl[k] == x["point"]: return x
+        sd = (ratings.SD if x["market"] == "spreads" else ratings.SDT)[x["fam"]]
+        d = (tl[k] - x["point"]) if (x["market"] == "spreads" or x["pick"] == "Under") else (x["point"] - tl[k])  # positive = Tuesday's line was easier for this side
+        mv = f"Line moved since Tuesday: {tl[k]:+g} to {x['point']:+g}. Splash still has Tuesday's number, so this is rated at {tl[k]:+g}." if x["market"] == "spreads" else \
+             f"Total moved since Tuesday: {tl[k]:g} to {x['point']:g}. Splash still has Tuesday's number, so this is rated at {tl[k]:g}."
+        return dict(x, fair_p=max(.02, min(.98, x["fair_p"] + d / (sd * 2.5066))), point=tl[k], fri_point=x["point"], why=[mv] + x["why"], tue_line=True)
+    def build(hours, blocked):
+        best = {}
+        for x in map(adj, c):
+            if x["fam"] not in ("nfl", "cfb") or x["market"] not in ok or x.get("point") is None: continue
+            if x.get("inj_block") and not blocked: continue
+            if parse(x["start"]) > NOW + dt.timedelta(hours=hours): continue
+            k = (x["event_id"], x["market"])
+            if k not in best or (x["books"], x["fair_p"]) > (best[k]["books"], best[k]["fair_p"]): best[k] = x  # the line most books agree on, then the better side
+        return sorted(best.values(), key=lambda x: -x["fair_p"])[:5]
+    note = None
+    top = build(96, False)
+    if len(top) < 5:
+        top, note = build(96, True), "Not enough clean picks, so this includes a pick with an injury flag."
+        if len(top) < 5: top, note = build(168, True), "Not enough games this weekend, so this reaches a few days further out. Skip any that aren't on your sheet."
+    if len(top) < 5: note = f"Only {len(top)} games with lines right now. Check back after the next refresh."
+    keep = ("id", "event_id", "event", "start", "market", "pick", "point", "fri_point", "tue_line", "fair_p", "books", "sport", "fam", "home", "away", "sport_name", "inj", "rest_note", "wx")
+    out = []
+    for x in top:
+        sd = (ratings.SD if x["market"] == "spreads" else ratings.SDT)[x["fam"]]
+        slack = (x["fair_p"] - 0.5) * sd * 2.5066   # points of line cushion: each point of line is worth about 1/(sd*2.5) of probability
+        be = x["point"] - slack if x["market"] == "spreads" else x["point"] + slack if x["pick"] == "Over" else x["point"] - slack
+        out.append(dict({k: x.get(k) for k in keep}, breakeven=None if x.get("tue_line") else round(be * 2) / 2, status="pending",
+                        why=[w for w in x["why"] if not w.startswith(("Walk-away", "Best price"))]))
+    return out, note
 
 def save_boards(c, pulled):
     b = load("board.json", {})
@@ -543,6 +568,12 @@ def main():
             c, pulled, _ = candidates(L, S, wk, 192)
             if c:
                 save_boards(c, pulled)
+                snap = {}
+                for x in c:  # Splash locks its lines on Tuesday, so remember Tuesday's consensus NFL/FBS spreads and totals
+                    if x["fam"] in ("nfl", "cfb") and x["market"] in ("spreads", "totals") and x.get("point") is not None:
+                        k = f"{x['event_id']}|{x['market']}|{x['pick']}"
+                        if k not in snap or x["books"] > snap[k][1]: snap[k] = (x["point"], x["books"])
+                save("tue_lines.json", dict(date=TODAY, lines={k: v[0] for k, v in snap.items()}))
                 singles, parlay, board = choose(c, L)
                 cur = dict(generated=NOW.isoformat(), singles=singles, parlay=parlay, board=board, scratched=[])
                 known = {p["id"] for p in hist}; ids = {p["id"] for p in singles} | {l["id"] for l in (parlay or {}).get("legs", [])}
@@ -585,12 +616,12 @@ def main():
     # ---- pick'ems (Splash): top 5 for the slate. Own files, never mixed into the daily/weekly learning ----
     pk = load("pickem.json", {}); pkh = grade(load("pickem_history.json", []))
     age = (NOW - parse(pk["generated"])).total_seconds() / 3600 if pk.get("generated") else 1e9
-    due = (not sch and age > 2) or (bool(sch) and morning and NOW.weekday() in (1, 4) and age > 12) or age > 96
+    due = (not sch and age > 2) or (bool(sch) and morning and NOW.weekday() == 4 and age > 12) or age > 1e8  # Friday 7 AM Mountain run, before the Saturday 10 AM lock
     if due and not paused(S) and can_pull(S):
         try:
-            c, pulled, _ = candidates(L, S, {"nfl", "cfb"}, 192, markets="spreads,totals")
+            c, pulled, _ = candidates(L, S, {"nfl", "cfb"}, 168, markets="spreads,totals")
             if pulled:
-                top, note = pickem_picks(c)
+                top, note = pickem_picks(c, load("tue_lines.json", {}))
                 pk = dict(generated=NOW.isoformat(), totals=pickem_totals_on(), picks=top, note=note)
                 keep = {p["id"] for p in top}; known = {h["id"]: h for h in pkh}
                 for h in pkh:
