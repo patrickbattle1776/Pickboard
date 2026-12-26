@@ -1,7 +1,7 @@
 {
  "weather_weight": 0.4,
  "rest_weight": 0.4,
- "bias": -0.0445,
+ "bias": -0.0574,
  "blocked": [
   "americanfootball_nfl|spreads",
   "americanfootball_ncaaf|h2h",
@@ -16,15 +16,15 @@
   },
   {
    "label": "h2h",
-   "n": 64,
-   "hit": 0.359,
+   "n": 65,
+   "hit": 0.354,
    "exp": 0.452
   },
   {
    "label": "totals",
-   "n": 30,
-   "hit": 0.6,
-   "exp": 0.515
+   "n": 33,
+   "hit": 0.545,
+   "exp": 0.514
   },
   {
    "label": "injury-flagged",
@@ -40,9 +40,9 @@
   },
   {
    "label": "NCAAF",
-   "n": 48,
-   "hit": 0.479,
-   "exp": 0.477
+   "n": 52,
+   "hit": 0.442,
+   "exp": 0.478
   },
   {
    "label": "NCAAB",
@@ -55,24 +55,24 @@
   "n": 0,
   "toward": 0
  },
- "bar_bump": 0,
+ "bar_bump": 0.0,
  "weather_n": 0,
  "rest_n": 0,
  "tags": {
-  "bad read": 5
+  "bad read": 6
  },
  "calibration": [
   {
    "band": "0%-50%",
-   "n": 47,
-   "hit": 0.255,
-   "exp": 0.354
+   "n": 49,
+   "hit": 0.245,
+   "exp": 0.359
   },
   {
    "band": "50%-60%",
-   "n": 64,
-   "hit": 0.531,
-   "exp": 0.528
+   "n": 66,
+   "hit": 0.515,
+   "exp": 0.527
   },
   {
    "band": "60%-70%",
@@ -82,10 +82,9 @@
   }
  ],
  "learned": [
-  "Overall 59 of 134 hit (44%); the model expected about 48%.",
-  "Best so far: totals (60% vs 52% expected, 30 bets).",
+  "Overall 59 of 138 hit (43%); the model expected about 48%.",
   "Weakest: injury-flagged (36% vs 55% expected, 14 bets).",
-  "Losses so far: 5 bad read."
+  "Losses so far: 6 bad read."
  ],
- "learned_at": "2026-12-26T14:20:39.074587+00:00"
+ "learned_at": "2026-12-26T22:23:54.827143+00:00"
 }
