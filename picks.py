@@ -191,7 +191,7 @@ def ev_cands(ev, s, f, L):
             gwx=gw and dict(text=gw["text"], sig=gw["sig"]), why=why))
     return res
 
-def candidates(L, S, fams, hours, capped=False, window=None):
+def candidates(L, S, fams, hours, capped=False, window=None, markets=None):
     """Pull odds only for switched-on sports that have games in the window. Checking for games is free.
     capped=True (daily slip) also stops once today's credit allowance is spent, dropping the lowest-priority sports first."""
     out, pulled, skipped = [], set(), set()
@@ -211,7 +211,7 @@ def candidates(L, S, fams, hours, capped=False, window=None):
             skipped.add(f); continue  # over today's allowance
         try:
             events = get(f"/sports/{s['key']}/odds", fam=f, regions="us", oddsFormat="american",
-                         markets="outrights" if golf else "h2h" if f == "tennis" else "h2h,spreads,totals")
+                         markets="outrights" if golf else "h2h" if f == "tennis" else (markets or "h2h,spreads,totals"))
         except Exception as e: print("skip", s["key"], e); continue
         pulled.add(f)
         for ev in events:
@@ -229,6 +229,26 @@ def tomorrow_window():
     return a.astimezone(dt.timezone.utc), (a + dt.timedelta(days=1)).astimezone(dt.timezone.utc), t
 
 TRUST = dict(nhl=0.7, mlb=0.7)  # no goalie / starting-pitcher data yet, so shrink these toward 50%
+
+def pickem_totals_on():
+    """Splash pick'ems are spreads only until the college season thins out in early December, then totals are added."""
+    return (NOW.month, NOW.day) >= (12, 6) or NOW.month <= 2
+
+def pickem_picks(c):
+    """Top 5 across NFL and FBS: one pick per game, ranked by chance to cover. Prices don't matter in a pick'em, only being right."""
+    ok = ("spreads", "totals") if pickem_totals_on() else ("spreads",)
+    best = {}
+    for x in c:
+        if x["fam"] not in ("nfl", "cfb") or x["market"] not in ok or x.get("point") is None or x.get("inj_block"): continue
+        k = (x["event_id"], x["market"])
+        if k not in best or (x["books"], x["fair_p"]) > (best[k]["books"], best[k]["fair_p"]): best[k] = x  # the line most books agree on, then the better side
+    per = {}
+    for x in best.values():
+        if x["event_id"] not in per or x["fair_p"] > per[x["event_id"]]["fair_p"]: per[x["event_id"]] = x
+    top = sorted(per.values(), key=lambda x: -x["fair_p"])[:5]
+    keep = ("id", "event_id", "event", "start", "market", "pick", "point", "fair_p", "books", "sport", "fam", "home", "away", "sport_name", "inj", "rest_note", "wx")
+    out = [dict({k: x.get(k) for k in keep}, status="pending", why=[w for w in x["why"] if not w.startswith(("Walk-away", "Best price"))]) for x in top]
+    return out, (f"Only {len(out)} games with lines in the next week." if len(out) < 5 else None)
 
 def save_boards(c, pulled):
     b = load("board.json", {})
@@ -561,6 +581,25 @@ def main():
                 daily = dict(generated=NOW.isoformat(), date=TODAY, for_date=tw.isoformat(), for_label=tw.strftime("%A, %b %-d"), bets=bets, note=note, bar=round(bar, 3), sports=sorted(pulled))
                 if bets: notify("Daily slip:\n" + "\n".join(f"{b['label']}: " + " + ".join(label(l) for l in b["legs"]) for b in bets))
         elif paused(S): daily["note"] = "Paused. No new daily picks until you turn it back on in Options."
+
+    # ---- pick'ems (Splash): top 5 for the slate. Own files, never mixed into the daily/weekly learning ----
+    pk = load("pickem.json", {}); pkh = grade(load("pickem_history.json", []))
+    age = (NOW - parse(pk["generated"])).total_seconds() / 3600 if pk.get("generated") else 1e9
+    due = (not sch and age > 2) or (bool(sch) and morning and NOW.weekday() in (1, 4) and age > 12) or age > 96
+    if due and not paused(S) and can_pull(S):
+        try:
+            c, pulled, _ = candidates(L, S, {"nfl", "cfb"}, 192, markets="spreads,totals")
+            if pulled:
+                top, note = pickem_picks(c)
+                pk = dict(generated=NOW.isoformat(), totals=pickem_totals_on(), picks=top, note=note)
+                keep = {p["id"] for p in top}; known = {h["id"]: h for h in pkh}
+                for h in pkh:
+                    if h["status"] == "pending" and h["id"] not in keep: h["picked"] = False
+                for p in top:
+                    if p["id"] in known: known[p["id"]]["picked"] = True
+                    else: pkh.append(dict(p, slip="pickem", picked=True, week=TODAY))
+        except Exception as e: print("pickem failed", e)
+    save("pickem.json", pk); save("pickem_history.json", pkh[-800:])
 
     cur["credits_left"] = CREDITS.get("remaining", BUD.get("left"))
     save("diag.json", dict(run=NOW.isoformat(), schedule=sch or "manual", finals=DIAG["finals"], unmatched=DIAG["unmatched"][:10], errors={k: v for k, v in FIN_ERR.items() if v}))

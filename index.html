@@ -36,7 +36,7 @@ hr{border:0;border-top:1px solid var(--line);margin:8px 0}
 const $=s=>document.querySelector(s),pc=x=>(x*100).toFixed(0)+"%",od=a=>a>0?"+"+a:a,dec=a=>a>0?1+a/100:1+100/-a;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const FAM=[["nfl","NFL"],["cfb","NCAA Football"],["cbb","NCAA Basketball"],["golf","PGA Golf"],["nba","NBA"],["nhl","NHL"],["mlb","MLB"],["tennis","Tennis"]];
-const TABS=[["daily","Daily"],["week","Weekly"],["sports","Sports"],["slip","My slip"],["hist","History"],["placed","Placed"],["opt","Options"]];
+const TABS=[["daily","Daily"],["week","Weekly"],["pick","Pick'ems"],["hist","History"],["opt","Options"]];
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let P={},D={},H=[],LN={},BD={},BUD={},S={sports:{nfl:1,cfb:1,cbb:1,nba:1,nhl:1,mlb:1,golf:1,tennis:0},paused:false,pause_until:null,reset_day:18,floor:25};
 let tab="daily",sp="nfl",hv="daily",sel=new Set(),msg="";
@@ -52,7 +52,7 @@ if(p.now_price!=null&&(p.now_price!==p.open_price||p.now_point!==p.open_point))a
 const why=p=>p.why&&p.why.length?`<details><summary>Why</summary><ul class="w">${p.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>`:"";
 /* ---------- placed bets (saved on this device) ---------- */
 const PL={get(){try{return JSON.parse(LS.get("placed")||"[]")}catch(e){return[]}},set(a){LS.set("placed",JSON.stringify(a))}};
-const pbtn=l=>{const k=l.join("~"),on=PL.get().some(b=>b.k===k);return`<button class="pb${on?" on":""}" data-pl="${esc(k)}">${on?"Placed - tap to undo":l.length>1?"I bet this parlay":"I bet this"}</button>`};
+const pbtn=l=>"";const pbtn_old=l=>{const k=l.join("~"),on=PL.get().some(b=>b.k===k);return`<button class="pb${on?" on":""}" data-pl="${esc(k)}">${on?"Placed - tap to undo":l.length>1?"I bet this parlay":"I bet this"}</button>`};
 const status=L=>{if(!L.length)return"unknown";const st=L.map(x=>x.status);return st.includes("lost")?"lost":st.includes("pending")?"pending":st.includes("scratched")?"scratched":st.includes("ungraded")?"ungraded":st.every(x=>x==="push")?"push":"won"};
 const units=(L,s)=>s==="won"?L.filter(x=>x.status!=="push").reduce((a,x)=>a*dec(x.price),1)-1:s==="lost"?-1:0;
 /* ---------- budget ---------- */
@@ -87,7 +87,7 @@ function slip(){const b=boardAll(),L=b.filter(x=>sel.has(x.id));let h=`<h2>Pick 
 if(L.length){const p=L.reduce((a,x)=>a*x.fair_p,1),d=L.reduce((a,x)=>a*dec(x.price),1),ev=p*d-1;
 h+=`<div class="c"><div class="r"><b>Chance all ${L.length} hit</b><span class="p">${pc(p)}</span></div><div class="m">$1 pays about $${d.toFixed(2)}. Expected value per $1: ${ev>=0?"+":""}${ev.toFixed(2)}. ${ev>=0?"The price beats the model.":"Books are charging more than the true odds here."} ${L.length>1?"Same-game legs are correlated, so treat this as rough.":""}</div>${pbtn(L.map(x=>x.id))}</div>`}
 return h+(b.length?b.map(x=>card(x,1)).join(""):`<div class="c">The board fills after the first run.</div>`)}
-let DG={};
+let DG={},PK={},PH=[];
 function diagLine(){if(!DG.run)return "";const f=Object.entries(DG.finals||{}).map(([k,v])=>k.split("_").pop()+" "+v).join(", ");return `<p class="note">Last check ${new Date(DG.run).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})} (${DG.schedule=="manual"?"manual":"scheduled"}). Final scores found: ${f||"none needed"}.${(DG.unmatched||[]).length?" Couldn't match: "+DG.unmatched.join("; ")+".":""}${Object.keys(DG.errors||{}).length?" Score lookup errors: "+Object.entries(DG.errors).map(([k,v])=>k.split("_").pop()+" "+v.join(", ")).join("; ")+".":""}</p>`}
 const mname={h2h:"Moneyline",spreads:"Spread",totals:"Total",outrights:"Golf winner"};
 const impl=o=>o<0?-o/(-o+100):100/(o+100);
@@ -95,6 +95,13 @@ function breakdown(a,rec){const g=a.filter(x=>x.s==="won"||x.s==="lost");if(!g.l
 const be=g.reduce((t,x)=>t+x.L.reduce((m,l)=>m*impl(l.price),1),0)/g.length;
 const by=f=>{const m={};g.forEach(x=>{const k=f(x);(m[k]=m[k]||[]).push(x)});return Object.entries(m).map(([k,v])=>`${esc(k)}: ${rec(v)}`).join(" &middot; ")};
 return `<div class="c"><div class="m">Win rate ${pc(w/g.length)}. Break-even at the prices you were given: ${pc(be)}.</div><div class="m" style="margin-top:6px"><b>By market:</b> ${by(x=>x.L.length>1?"Parlay":mname[x.L[0].market]||x.L[0].market)}</div><div class="m"><b>By sport:</b> ${by(x=>x.L.length>1?"Parlay":x.L[0].sport_name||"?")}</div><div class="m">Small samples mean little until 30+ bets.</div></div>`}
+function pickem(){const ps=PK.picks||[];
+let h=`<h2>Pick'ems: top 5</h2><p class="note">${PK.generated?"Built "+ago(PK.generated)+". ":""}NFL and FBS college football only. One pick per game, ranked by the chance each one covers. ${PK.totals?"Spreads and totals are both in play now.":"Spreads only right now. Totals are added in December."} Check Splash's line before you lock in: these lines come from the sportsbooks and can differ by half a point.</p>`;
+if(PK.note)h+=`<div class="c">${esc(PK.note)}</div>`;
+h+=ps.length?ps.map((p,i)=>`<div class="c"><div class="r"><span><span class="tag">#${i+1}</span><b>${name(p)}</b></span><span class="p">${pc(p.fair_p)}</span></div><div class="m">${started(p)?'<span class="tag lean">Started</span>':""}${esc(p.event)} &middot; ${when(p.start)} &middot; ${p.market==="totals"?"Total":"Spread"} &middot; ${p.books} books${p.inj?" &middot; Injury watch: "+esc(p.inj):""}</div>${why(p)}</div>`).join(""):`<div class="c">No pick'ems yet. They build on Tuesdays and Fridays, or whenever you run refresh by hand.</div>`;
+const g=PH.filter(p=>p.picked!==false&&["won","lost","push"].includes(p.status)),w=g.filter(p=>p.status==="won").length,l=g.filter(p=>p.status==="lost").length,pu=g.length-w-l;
+if(g.length){h+=`<h2>Results</h2><div class="c"><b>Pick'em record: ${w}-${l}${pu?"-"+pu:""}${w+l?" ("+pc(w/(w+l))+")":""}</b></div>`+[...g].reverse().slice(0,10).map(p=>`<div class="c"><div class="r"><b>${name(p)}</b><span class="${p.status}">${p.status}</span></div><div class="m">${esc(p.event)}</div></div>`).join("")}
+return h}
 function hist(){const un=(v)=>v>=0?"+"+v.toFixed(2):v.toFixed(2);
 const wk=H.filter(p=>p.slip!=="daily"&&p.picked!==false),dl=H.filter(p=>p.slip==="daily"&&p.picked);
 const bets=(()=>{const m={};dl.forEach(p=>(m[p.bet_id]=m[p.bet_id]||[]).push(p));return Object.entries(m).map(([id,L])=>({id,L,s:status(L),label:L[0].bet_label,date:L[0].date}))})();
@@ -103,7 +110,7 @@ const wkb=wk.map(p=>({L:[p],s:p.status}));
 let h=`<div class="sub"><button class="${hv==="daily"?"on":""}" data-hv="daily">Daily slip</button><button class="${hv==="weekly"?"on":""}" data-hv="weekly">Weekly slip</button></div>`;
 h+=diagLine();
 const R=LN.learned||[],cal=LN.calibration||[];
-h+=`<div class="c"><b>${hv==="daily"?"Daily":"Weekly"} record: ${rec(hv==="daily"?bets:wkb)}</b><div class="m">1 unit per bet at the price when it was made. Placed bets are on their own tab.</div></div>`;
+h+=`<div class="c"><b>${hv==="daily"?"Daily":"Weekly"} record: ${rec(hv==="daily"?bets:wkb)}</b><div class="m">1 unit per bet at the price when it was made. </div></div>`;
 h+=breakdown(hv==="daily"?bets:wkb,rec);
 if(R.length)h+=`<h2>What I learned</h2><div class="c"><ul class="w" style="margin:0">${R.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="m" style="margin-top:6px">Weather weight ${LN.weather_weight}, rest/travel weight ${LN.rest_weight}. Daily bar +${pc(LN.bar_bump||0)}.${(LN.blocked||[]).length?" Paused for missing too often: "+LN.blocked.map(esc).join(", ")+".":""}</div>${cal.length?`<div class="m" style="margin-top:6px">Calibration: ${cal.map(c=>`${c.band} said, hit ${pc(c.hit)} (${c.n})`).join(" &middot; ")}</div>`:""}</div>`;
 if(hv==="daily"){h+=bets.length?[...bets].reverse().map(b=>{const t=b.L.length>1?`Parlay, ${b.L.length} legs`:name(b.L[0]);return`<div class="c"><div class="r"><b><span class="tag${b.label==="Lean"?" lean":""}">${esc(b.label)}</span>${t}</b><span class="${b.s}">${b.s}</span></div>
@@ -138,7 +145,7 @@ msg=w.ok?"Saved. It takes effect on the next run.":"Could not save ("+w.status+"
 if(tab==="opt")draw()}
 const PRE={all:["nfl","cfb","cbb","golf","nba","nhl","mlb","tennis"],foot:["nfl","cfb","golf"],mm:["cbb"],none:[]};
 /* ---------- wiring ---------- */
-function draw(){head();$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-t="${k}">${l}</button>`).join("");$("#v").innerHTML=({daily,week,sports,slip,hist,placed,opt})[tab]()}
+function draw(){head();$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-t="${k}">${l}</button>`).join("");$("#v").innerHTML=({daily,week,pick:pickem,hist,opt})[tab]()}
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const y=scrollY;
 if(t.dataset.t){tab=t.dataset.t;draw();scrollTo(0,0);return}
 if(t.dataset.sp){sp=t.dataset.sp;draw();return}if(t.dataset.hv){hv=t.dataset.hv;draw();return}
@@ -154,7 +161,8 @@ if(t.id==="pz"){S.paused=t.checked;persist();draw();return}
 if(t.id==="pu"){S.pause_until=t.value||null;persist();return}
 if(t.id==="rd"){S.reset_day=Math.max(1,Math.min(28,+t.value||18));persist()}});
 const J=u=>fetch(u+"?t="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).catch(()=>null);
-Promise.all(["picks","daily","history","learn","board","budget","settings","diag"].map(f=>J(f+".json"))).then(([a,d,h,l,b,u,s,dg])=>{
+Promise.all(["picks","daily","history","learn","board","budget","settings","diag","pickem","pickem_history"].map(f=>J(f+".json"))).then(([a,d,h,l,b,u,s,dg,pk,ph])=>{
+PK=pk||{};PH=ph||[];
 DG=dg||{};
 P=a||{};D=d||{};H=h||[];LN=l||{};BD=b||{};BUD=u||{};
 if(s&&s.sports)S={...S,...s,sports:{...S.sports,...s.sports}};
