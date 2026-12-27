@@ -3102,7 +3102,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Atlanta Falcons",
   "away": "Tampa Bay Buccaneers",
   "open_price": -105,
@@ -3121,7 +3121,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "miss": -13.5,
+  "tag": "bad read",
+  "review": "Missed by 13.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "1cb23c83ae4af84cffcdae6b31d06e83|h2h|New York Giants|None",
@@ -3279,7 +3282,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Baltimore Ravens",
   "away": "Cleveland Browns",
   "open_price": -116,
@@ -3297,7 +3300,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "miss": 3.0
  },
  {
   "id": "bd13d00f06ad222b0a1b6ea4d0add763|h2h|Atlanta Falcons|None",
@@ -3321,7 +3325,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Atlanta Falcons",
   "away": "Tampa Bay Buccaneers",
   "open_price": 168,
@@ -3339,7 +3343,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "miss": -17.0,
+  "tag": "bad read",
+  "review": "Missed by 17. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "ca8982dccb6c3ae01525800317287f02|h2h|Indianapolis Colts|None",
@@ -4764,7 +4771,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Baltimore Ravens",
   "away": "Cleveland Browns",
   "open_price": 109,
@@ -4784,7 +4791,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": false
+  "picked": false,
+  "miss": -3.0,
+  "tag": "bad luck",
+  "review": "Lost by 3 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "3194427132e289fee47770503fb20f06|h2h|Oregon State Beavers|None",
@@ -8232,7 +8242,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "push",
   "home": "Baltimore Ravens",
   "away": "Cleveland Browns",
   "open_price": -104,
@@ -8253,7 +8263,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-25",
-  "picked": false
+  "picked": false,
+  "miss": 0.0
  },
  {
   "id": "be268ce293cf4fad1c0c867a3ca4c257|h2h|Baltimore Ravens|None",
@@ -8576,7 +8587,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Miami Dolphins",
   "away": "Los Angeles Chargers",
   "open_price": 184,
@@ -8596,7 +8607,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-26",
-  "picked": false
+  "picked": false,
+  "miss": -2.0,
+  "tag": "bad luck",
+  "review": "Lost by 2 against the number. The read held up; it fell the wrong way."
  },
  {
   "id": "bd13d00f06ad222b0a1b6ea4d0add763|totals|Over|41.5",
@@ -8623,7 +8637,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Atlanta Falcons",
   "away": "Tampa Bay Buccaneers",
   "open_price": -105,
@@ -8643,7 +8657,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-26",
-  "picked": false
+  "picked": false,
+  "miss": -6.5,
+  "tag": "bad read",
+  "review": "Missed by 6.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "0f23afce92c2f0af28973c0a7533763e|totals|Over|41.5",
@@ -8670,7 +8687,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Baltimore Ravens",
   "away": "Cleveland Browns",
   "open_price": -103,
@@ -8690,7 +8707,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-26",
-  "picked": false
+  "picked": false,
+  "miss": 1.5
  },
  {
   "id": "c96a3e9e40569b4ed5a546dff131c61d|h2h|Washington Commanders|None",
@@ -8953,7 +8971,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Atlanta Falcons",
   "away": "Tampa Bay Buccaneers",
   "open_price": -164,
@@ -8978,7 +8996,8 @@
   "bet_id": "202612262223-0",
   "bet_kind": "single",
   "bet_label": "Lean",
-  "dup": false
+  "dup": false,
+  "miss": 17.0
  },
  {
   "id": "D|202612262223|29425f5c68826d615277cf9be2b82e00|h2h|Las Vegas Raiders|None",
@@ -9105,7 +9124,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Baltimore Ravens",
   "away": "Cleveland Browns",
   "open_price": -154,
@@ -9126,7 +9145,8 @@
   "ev": -0.0874,
   "slip": "daily",
   "date": "2026-12-26",
-  "picked": false
+  "picked": false,
+  "miss": 3.0
  },
  {
   "id": "D|202612262223|669a7b568c2a64f9a136dadb0eda1da8|h2h|New York Jets|None",
@@ -9153,7 +9173,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "New York Jets",
   "away": "New England Patriots",
   "open_price": -138,
@@ -9175,7 +9195,8 @@
   "ev": -0.1104,
   "slip": "daily",
   "date": "2026-12-26",
-  "picked": false
+  "picked": false,
+  "miss": 34.0
  },
  {
   "id": "d9a186d988a3ede2a33e504f4890fe52|h2h|Miami Dolphins|None",
