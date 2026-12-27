@@ -3189,7 +3189,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Indianapolis Colts",
   "away": "Cincinnati Bengals",
   "open_price": -105,
@@ -3208,7 +3208,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "miss": -10.5,
+  "tag": "bad read",
+  "review": "Missed by 10.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "5931eee49f5f2656a5344e1388a68816|h2h|Atlanta Falcons|None",
@@ -3360,7 +3363,7 @@
   "books": 4,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Indianapolis Colts",
   "away": "Cincinnati Bengals",
   "open_price": 370,
@@ -3378,7 +3381,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "miss": -18.0,
+  "tag": "bad read",
+  "review": "Missed by 18. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "81b0c9d71581164c4ad3a7649eb2eb90|h2h|Illinois Fighting Illini|None",
@@ -3402,7 +3408,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "North Carolina Tar Heels",
   "away": "Illinois Fighting Illini",
   "open_price": 205,
@@ -3420,7 +3426,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "miss": 21.0
  },
  {
   "id": "91cd365f6b05c2b79cfade8a41549b89|h2h|Minnesota Golden Gophers|None",
@@ -3444,7 +3451,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "UCF Knights",
   "away": "Minnesota Golden Gophers",
   "open_price": 136,
@@ -3462,7 +3469,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-19",
-  "picked": false
+  "picked": false,
+  "miss": -21.0,
+  "tag": "bad read",
+  "review": "Missed by 21. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "e69eb022c3cc916714a48e311539e72e|h2h|Virginia Cavaliers|None",
@@ -4706,7 +4716,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Indianapolis Colts",
   "away": "Cincinnati Bengals",
   "open_price": -105,
@@ -4726,7 +4736,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": false
+  "picked": false,
+  "miss": -12.5,
+  "tag": "bad read",
+  "review": "Missed by 12.5. An injury flag (Samaje Perine Questionable) may have mattered more than the model counted."
  },
  {
   "id": "0f23afce92c2f0af28973c0a7533763e|h2h|Cleveland Browns|None",
@@ -4935,7 +4948,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "North Carolina Tar Heels",
   "away": "Illinois Fighting Illini",
   "open_price": -110,
@@ -4954,7 +4967,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-20",
-  "picked": false
+  "picked": false,
+  "miss": 1.5
  },
  {
   "id": "6fd97de30fbff4a569670f4fd117c34f|h2h|UNLV Rebels|None",
@@ -5558,7 +5572,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Central Michigan Chippewas",
   "away": "Marshall Thundering Herd",
   "open_price": 145,
@@ -5577,7 +5591,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-21",
-  "picked": false
+  "picked": false,
+  "miss": -17.0,
+  "tag": "bad read",
+  "review": "Missed by 17. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "126f27c71e8130ef87de0d137e833d9b|spreads|Buffalo Bills|-3.0",
@@ -6155,7 +6172,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Indianapolis Colts",
   "away": "Cincinnati Bengals",
   "open_price": -105,
@@ -6176,7 +6193,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "miss": -10.5,
+  "tag": "bad read",
+  "review": "Missed by 10.5. An injury flag (Drew Ogletree Questionable, Chase Brown Questionable) may have mattered more than the model counted."
  },
  {
   "id": "cf5cefa5556bcd0156bd394171ef6c8e|h2h|Washington Commanders|None",
@@ -6203,7 +6223,7 @@
   "books": 9,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Minnesota Vikings",
   "away": "Washington Commanders",
   "open_price": 275,
@@ -6224,7 +6244,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-22",
-  "picked": false
+  "picked": false,
+  "miss": 7.0
  },
  {
   "id": "126f27c71e8130ef87de0d137e833d9b|totals|Under|52.5",
@@ -8071,7 +8092,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Minnesota Vikings",
   "away": "Washington Commanders",
   "open_price": -103,
@@ -8091,7 +8112,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-25",
-  "picked": false
+  "picked": false,
+  "miss": 15.5
  },
  {
   "id": "5baeead62b33b3045724e68cfa228992|h2h|Wake Forest Demon Deacons|None",
@@ -9294,6 +9316,101 @@
   ],
   "slip": "weekly",
   "week": "2026-12-26",
+  "picked": false
+ },
+ {
+  "id": "b1c4ec04c3398a9efa25492000858384|h2h|Jacksonville Jaguars|None",
+  "event_id": "b1c4ec04c3398a9efa25492000858384",
+  "sport": "americanfootball_nfl",
+  "fam": "nfl",
+  "sport_name": "NFL",
+  "event": "Jacksonville Jaguars @ Dallas Cowboys",
+  "start": "2026-12-28T01:20:00Z",
+  "market": "h2h",
+  "pick": "Jacksonville Jaguars",
+  "point": null,
+  "book": "DraftKings",
+  "price": -175,
+  "lines": {
+   "DraftKings": -175,
+   "FanDuel": -180
+  },
+  "fair_p": 0.6073,
+  "agree": 1,
+  "walk": -155,
+  "model_p": 0.7441,
+  "edge": -0.0291,
+  "books": 9,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Dallas Cowboys",
+  "away": "Jacksonville Jaguars",
+  "open_price": -175,
+  "open_point": null,
+  "now_price": -175,
+  "now_point": null,
+  "inj": "Travis Hunter Questionable",
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "9 sportsbooks average 62% for this; DraftKings pays as if it's 64%.",
+   "Injury watch: Travis Hunter Questionable",
+   "My own rating (season scoring margin per game): Jacksonville Jaguars +10.2 vs Dallas Cowboys -0.6 with home edge, so it gives this side 74%. Small weight next to the sportsbooks.",
+   "Best price: DraftKings -175, FanDuel -180.",
+   "Walk-away price: still worth it at -155 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-27",
+  "picked": false
+ },
+ {
+  "id": "c8945d476449633912cf51a346ac98ca|h2h|New York Giants|None",
+  "event_id": "c8945d476449633912cf51a346ac98ca",
+  "sport": "americanfootball_nfl",
+  "fam": "nfl",
+  "sport_name": "NFL",
+  "event": "New York Giants @ Dallas Cowboys",
+  "start": "2027-01-03T18:00:00Z",
+  "market": "h2h",
+  "pick": "New York Giants",
+  "point": null,
+  "book": "DraftKings",
+  "price": 121,
+  "lines": {
+   "DraftKings": 121,
+   "FanDuel": 110
+  },
+  "fair_p": 0.4189,
+  "agree": 0,
+  "walk": 139,
+  "model_p": 0.4307,
+  "edge": -0.0336,
+  "books": 4,
+  "wx": null,
+  "wx_shift": 0,
+  "status": "pending",
+  "home": "Dallas Cowboys",
+  "away": "New York Giants",
+  "open_price": 121,
+  "open_point": null,
+  "now_price": 121,
+  "now_point": null,
+  "inj": null,
+  "inj_block": false,
+  "rest_pts": 0,
+  "rest_note": null,
+  "gwx": null,
+  "why": [
+   "4 sportsbooks average 45% for this; DraftKings pays as if it's 45%.",
+   "My own rating (season scoring margin per game): New York Giants -1.0 vs Dallas Cowboys -0.6 with home edge, so it gives this side 43%. Small weight next to the sportsbooks.",
+   "Best price: DraftKings +121, FanDuel +110.",
+   "Walk-away price: still worth it at +139 or better. If the number moves worse, pass."
+  ],
+  "slip": "weekly",
+  "week": "2026-12-27",
   "picked": false
  }
 ]
