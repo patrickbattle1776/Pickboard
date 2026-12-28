@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-27T22:25:49.568479+00:00",
- "left": 279,
- "used": 221,
- "days_left": 22,
+ "updated": "2026-12-28T14:41:45.765804+00:00",
+ "left": 269,
+ "used": 231,
+ "days_left": 21,
  "reset_day": 18,
  "floor": 25,
  "overhead": 1,
  "per_sport": {
   "nfl": {
    "label": "NFL",
-   "est_daily": 7.33,
+   "est_daily": 7.1,
    "in_season": true
   },
   "cfb": {
    "label": "NCAA Football",
-   "est_daily": 6.67,
+   "est_daily": 6.5,
    "in_season": true
   },
   "cbb": {
    "label": "NCAA Basketball",
-   "est_daily": 0.67,
+   "est_daily": 0.6,
    "in_season": true
   },
   "nba": {
    "label": "NBA",
-   "est_daily": 1.0,
+   "est_daily": 0.9,
    "in_season": true
   },
   "nhl": {
    "label": "NHL",
-   "est_daily": 0.67,
+   "est_daily": 0.6,
    "in_season": true
   },
   "mlb": {
@@ -39,7 +39,7 @@
   },
   "golf": {
    "label": "PGA Golf",
-   "est_daily": 2.22,
+   "est_daily": 2.0,
    "in_season": true
   },
   "tennis": {
@@ -91,6 +91,10 @@
   "2026-12-27": {
    "nfl": 7,
    "cfb": 7
+  },
+  "2026-12-28": {
+   "nfl": 5,
+   "cfb": 5
   }
  }
 }
