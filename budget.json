@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T14:40:12.451500+00:00",
- "left": 229,
- "used": 271,
+ "updated": "2026-12-30T22:29:56.339843+00:00",
+ "left": 225,
+ "used": 275,
  "days_left": 19,
  "reset_day": 18,
  "floor": 25,
@@ -9,12 +9,12 @@
  "per_sport": {
   "nfl": {
    "label": "NFL",
-   "est_daily": 7.08,
+   "est_daily": 7.25,
    "in_season": true
   },
   "cfb": {
    "label": "NCAA Football",
-   "est_daily": 6.58,
+   "est_daily": 6.75,
    "in_season": true
   },
   "cbb": {
@@ -101,8 +101,8 @@
    "cfb": 7
   },
   "2026-12-30": {
-   "nfl": 5,
-   "cfb": 5
+   "nfl": 7,
+   "cfb": 7
   }
  }
 }

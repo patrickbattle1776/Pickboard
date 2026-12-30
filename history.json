@@ -7199,7 +7199,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Auburn Tigers",
   "away": "Louisville Cardinals",
   "open_price": 235,
@@ -7219,7 +7219,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-23",
-  "picked": false
+  "picked": false,
+  "miss": -44.0,
+  "tag": "bad read",
+  "review": "Missed by 44. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "2e4a59a16f781cbe48729602229c826b|totals|Over|45.5",
@@ -8406,7 +8409,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Auburn Tigers",
   "away": "Louisville Cardinals",
   "open_price": -110,
@@ -8425,7 +8428,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-25",
-  "picked": false
+  "picked": false,
+  "miss": 28.5
  },
  {
   "id": "bf2ce709283431569460ec0071bc947b|spreads|Louisville Cardinals|7.5",
@@ -8452,7 +8456,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Auburn Tigers",
   "away": "Louisville Cardinals",
   "open_price": -114,
@@ -8472,7 +8476,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-25",
-  "picked": false
+  "picked": false,
+  "miss": -36.5,
+  "tag": "bad read",
+  "review": "Missed by 36.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "D|202612252014|e69eb022c3cc916714a48e311539e72e|totals|Over|42.5",
@@ -9768,7 +9775,7 @@
   "books": 3,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Auburn Tigers",
   "away": "Louisville Cardinals",
   "open_price": -110,
@@ -9787,7 +9794,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-28",
-  "picked": false
+  "picked": false,
+  "miss": -35.5,
+  "tag": "bad read",
+  "review": "Missed by 35.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "93abbd32f55bb5a1000a9fb5cb0081dd|totals|Over|44.5",
@@ -10236,7 +10246,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Auburn Tigers",
   "away": "Louisville Cardinals",
   "open_price": -108,
@@ -10256,7 +10266,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-29",
-  "picked": false
+  "picked": false,
+  "miss": -31.5,
+  "tag": "bad read",
+  "review": "Missed by 31.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "2e4a59a16f781cbe48729602229c826b|totals|Over|44.5",
@@ -10708,7 +10721,7 @@
   "books": 6,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Auburn Tigers",
   "away": "Louisville Cardinals",
   "open_price": -106,
@@ -10728,7 +10741,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-30",
-  "picked": true
+  "picked": true,
+  "miss": -29.5,
+  "tag": "bad read",
+  "review": "Missed by 29.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "497a309c88d6879588346836f8b74c4f|totals|Over|38.5",
@@ -10802,7 +10818,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Auburn Tigers",
   "away": "Louisville Cardinals",
   "open_price": -110,
@@ -10822,7 +10838,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-30",
-  "picked": false
+  "picked": false,
+  "miss": 27.5
  },
  {
   "id": "2e4a59a16f781cbe48729602229c826b|totals|Over|43.5",
