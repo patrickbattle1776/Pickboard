@@ -7492,7 +7492,7 @@
   "books": 8,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Nebraska Cornhuskers",
   "away": "Florida Gators",
   "open_price": 126,
@@ -7512,7 +7512,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-24",
-  "picked": true
+  "picked": true,
+  "miss": 4.0
  },
  {
   "id": "4ccfae94cd012a831b8e7b9fbcbe8b02|totals|Over|49.5",
@@ -7583,7 +7584,7 @@
   "books": 5,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "lost",
   "home": "Nebraska Cornhuskers",
   "away": "Florida Gators",
   "open_price": -105,
@@ -7602,7 +7603,10 @@
   ],
   "slip": "weekly",
   "week": "2026-12-24",
-  "picked": true
+  "picked": true,
+  "miss": -7.5,
+  "tag": "bad read",
+  "review": "Missed by 7.5. Nothing flagged explains it. The model leaned on the market consensus, and the market was wrong."
  },
  {
   "id": "2e4a59a16f781cbe48729602229c826b|h2h|Penn State Nittany Lions|None",
@@ -10488,7 +10492,7 @@
   "books": 7,
   "wx": null,
   "wx_shift": 0,
-  "status": "pending",
+  "status": "won",
   "home": "Nebraska Cornhuskers",
   "away": "Florida Gators",
   "open_price": -105,
@@ -10508,7 +10512,8 @@
   ],
   "slip": "weekly",
   "week": "2026-12-29",
-  "picked": false
+  "picked": false,
+  "miss": 6.5
  },
  {
   "id": "419106b9bcc9f7ef39cfc2d1ee9a3f87|spreads|Tampa Bay Buccaneers|3.5",
