@@ -1,7 +1,7 @@
 {
  "weather_weight": 0.4,
  "rest_weight": 0.4,
- "bias": -0.0141,
+ "bias": -0.0178,
  "blocked": [
   "americanfootball_ncaaf|h2h",
   "basketball_ncaab|h2h"
@@ -9,20 +9,20 @@
  "report": [
   {
    "label": "NFL",
-   "n": 88,
-   "hit": 0.511,
-   "exp": 0.504
+   "n": 90,
+   "hit": 0.5,
+   "exp": 0.501
   },
   {
    "label": "h2h",
-   "n": 87,
-   "hit": 0.414,
-   "exp": 0.45
+   "n": 88,
+   "hit": 0.409,
+   "exp": 0.447
   },
   {
    "label": "totals",
-   "n": 52,
-   "hit": 0.558,
+   "n": 55,
+   "hit": 0.545,
    "exp": 0.516
   },
   {
@@ -39,9 +39,9 @@
   },
   {
    "label": "NCAAF",
-   "n": 80,
-   "hit": 0.487,
-   "exp": 0.485
+   "n": 82,
+   "hit": 0.488,
+   "exp": 0.486
   },
   {
    "label": "NCAAB",
@@ -58,20 +58,20 @@
  "weather_n": 0,
  "rest_n": 0,
  "tags": {
-  "bad read": 9,
+  "bad read": 10,
   "bad luck": 1
  },
  "calibration": [
   {
    "band": "0%-50%",
-   "n": 69,
-   "hit": 0.333,
+   "n": 71,
+   "hit": 0.324,
    "exp": 0.374
   },
   {
    "band": "50%-60%",
-   "n": 100,
-   "hit": 0.54,
+   "n": 102,
+   "hit": 0.539,
    "exp": 0.528
   },
   {
@@ -82,9 +82,9 @@
   }
  ],
  "learned": [
-  "Overall 91 of 193 hit (47%); the model expected about 49%.",
+  "Overall 92 of 197 hit (47%); the model expected about 48%.",
   "Weakest: NCAAB (17% vs 35% expected, 18 bets).",
-  "Losses so far: 9 bad read, 1 bad luck."
+  "Losses so far: 10 bad read, 1 bad luck."
  ],
- "learned_at": "2026-12-31T22:27:56.643821+00:00"
+ "learned_at": "2027-01-01T14:39:48.660583+00:00"
 }
