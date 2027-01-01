@@ -1,7 +1,7 @@
 {
  "weather_weight": 0.4,
  "rest_weight": 0.4,
- "bias": -0.0178,
+ "bias": -0.0152,
  "blocked": [
   "americanfootball_ncaaf|h2h",
   "basketball_ncaab|h2h"
@@ -21,9 +21,9 @@
   },
   {
    "label": "totals",
-   "n": 55,
-   "hit": 0.545,
-   "exp": 0.516
+   "n": 56,
+   "hit": 0.554,
+   "exp": 0.515
   },
   {
    "label": "injury-flagged",
@@ -39,8 +39,8 @@
   },
   {
    "label": "NCAAF",
-   "n": 82,
-   "hit": 0.488,
+   "n": 83,
+   "hit": 0.494,
    "exp": 0.486
   },
   {
@@ -70,8 +70,8 @@
   },
   {
    "band": "50%-60%",
-   "n": 102,
-   "hit": 0.539,
+   "n": 103,
+   "hit": 0.544,
    "exp": 0.528
   },
   {
@@ -82,9 +82,9 @@
   }
  ],
  "learned": [
-  "Overall 92 of 197 hit (47%); the model expected about 48%.",
+  "Overall 93 of 198 hit (47%); the model expected about 48%.",
   "Weakest: NCAAB (17% vs 35% expected, 18 bets).",
   "Losses so far: 10 bad read, 1 bad luck."
  ],
- "learned_at": "2027-01-01T14:39:48.660583+00:00"
+ "learned_at": "2027-01-01T22:26:33.675219+00:00"
 }

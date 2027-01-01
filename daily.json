@@ -1,10 +1,122 @@
 {
- "generated": "2026-12-31T22:27:56.643821+00:00",
- "date": "2026-12-31",
- "for_date": "2027-01-01",
- "for_label": "Friday, Jan 1",
- "bets": [],
- "note": "No games from your switched-on sports in the next 24 hours, or nothing in range. Skipped NCAA Football today to protect your monthly credits.",
+ "generated": "2027-01-01T22:26:33.675219+00:00",
+ "date": "2027-01-01",
+ "for_date": "2027-01-02",
+ "for_label": "Saturday, Jan 2",
+ "bets": [
+  {
+   "kind": "single",
+   "legs": [
+    {
+     "id": "D|202701012226|500a7e732e1d2743b1e412c987f7a7be|totals|Over|54.5",
+     "event_id": "500a7e732e1d2743b1e412c987f7a7be",
+     "sport": "americanfootball_ncaaf",
+     "fam": "cfb",
+     "sport_name": "NCAAF",
+     "event": "Memphis Tigers @ Louisiana Tech Bulldogs",
+     "start": "2027-01-02T21:00:00Z",
+     "market": "totals",
+     "pick": "Over",
+     "point": 54.5,
+     "book": "FanDuel",
+     "price": -110,
+     "lines": {
+      "FanDuel": -110,
+      "DraftKings": -115
+     },
+     "fair_p": 0.5386,
+     "agree": 1,
+     "walk": -117,
+     "model_p": 0.9938,
+     "edge": 0.0147,
+     "books": 7,
+     "wx": null,
+     "wx_shift": 0,
+     "status": "pending",
+     "home": "Louisiana Tech Bulldogs",
+     "away": "Memphis Tigers",
+     "open_price": -110,
+     "open_point": 54.5,
+     "now_price": -110,
+     "now_point": 54.5,
+     "inj": null,
+     "inj_block": false,
+     "rest_pts": 0,
+     "rest_note": null,
+     "gwx": null,
+     "why": [
+      "7 sportsbooks average 50% for this; FanDuel pays as if it's 52%.",
+      "Both teams' scoring averages project about 89.5 total vs the 54.5 line, which gives this side 99%. Small weight.",
+      "Best price: FanDuel -110, DraftKings -115.",
+      "Walk-away price: still worth it at -117 or better. If the number moves worse, pass."
+     ],
+     "ev": 0.0282
+    }
+   ],
+   "hit_prob": 0.5386,
+   "payout_per_1": 1.91,
+   "ev": 0.0282,
+   "label": "Lean",
+   "conf": 1
+  },
+  {
+   "kind": "single",
+   "legs": [
+    {
+     "id": "D|202701012226|497a309c88d6879588346836f8b74c4f|spreads|Wisconsin Badgers|1.5",
+     "event_id": "497a309c88d6879588346836f8b74c4f",
+     "sport": "americanfootball_ncaaf",
+     "fam": "cfb",
+     "sport_name": "NCAAF",
+     "event": "Oklahoma Sooners @ Wisconsin Badgers",
+     "start": "2027-01-02T17:00:00Z",
+     "market": "spreads",
+     "pick": "Wisconsin Badgers",
+     "point": 1.5,
+     "book": "DraftKings",
+     "price": -105,
+     "lines": {
+      "DraftKings": -105
+     },
+     "fair_p": 0.5256,
+     "agree": 1,
+     "walk": -111,
+     "model_p": 0.7827,
+     "edge": 0.0134,
+     "books": 3,
+     "wx": null,
+     "wx_shift": 0,
+     "status": "pending",
+     "home": "Wisconsin Badgers",
+     "away": "Oklahoma Sooners",
+     "open_price": -105,
+     "open_point": 1.5,
+     "now_price": -105,
+     "now_point": 1.5,
+     "inj": null,
+     "inj_block": false,
+     "rest_pts": 0,
+     "rest_note": null,
+     "gwx": null,
+     "why": [
+      "3 sportsbooks average 50% for this; DraftKings pays as if it's 51%.",
+      "My own rating (season scoring margin per game): Wisconsin Badgers +15.6 vs Oklahoma Sooners +7.1 with home edge, so it gives this side 78%. Small weight next to the sportsbooks.",
+      "Walk-away price: still worth it at -111 or better. If the number moves worse, pass."
+     ],
+     "ev": 0.0262
+    }
+   ],
+   "hit_prob": 0.5256,
+   "payout_per_1": 1.95,
+   "ev": 0.0262,
+   "label": "Lean",
+   "conf": 1
+  }
+ ],
+ "note": "Weak slate: nothing cleared the confidence bar, so both are Leans. A Pick needs the odds to agree AND at least one more independent reason. Skipping is a fine choice.",
  "bar": 0.58,
- "sports": []
+ "sports": [
+  "cfb",
+  "nfl"
+ ]
 }
